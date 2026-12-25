@@ -1,0 +1,21 @@
+{
+ "name": "제작형 방치 카드 게임",
+ "short_name": "방치 카드",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#2b2540",
+ "theme_color": "#1f1a30",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

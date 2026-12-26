@@ -478,6 +478,14 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
 .dexsay{flex:none;min-height:36px;margin-top:9px;color:var(--soft);line-height:18px;word-break:keep-all}.dexsay b{color:#fff}
 @media (max-width:599px),(max-height:480px){.dex{padding:8px}.tome{padding:9px 10px;height:100%}.tome>header{margin-bottom:8px}#dexPages{grid-template-columns:repeat(4,1fr)}#dexPages button{height:30px}.prize{margin:9px 0 8px}.leafs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.leafs b{letter-spacing:-.5px}.dexsay{margin-top:6px}}
 @media (max-height:480px){#dexPages{grid-template-columns:repeat(8,1fr)}.tome{width:100%;padding:7px 10px}.tome>header{margin-bottom:5px}.prize{margin:6px 0;gap:3px 12px}.prize .btn{min-height:28px;margin-bottom:4px}.leafs{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}.dexsay{min-height:18px;margin-top:4px}.dexsay br{display:none}}
+/* 돌아왔을 때의 배낭 */
+.packbox{width:min(400px,100%);max-height:100%;overflow:auto;padding:16px;text-align:center;background:var(--night);box-shadow:0 0 0 3px var(--moon),0 8px 0 3px #0007;color:var(--soft);scrollbar-width:thin}.packbox:focus{outline:0}
+.packbox>img{display:block;margin:0 auto}.packbox h2{margin:6px 0 4px;font:var(--f15);color:#fff}.loot{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:7px;margin:13px 0 11px}.loot>p{grid-column:1/-1}
+.loot span{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 5px;background:var(--deep);animation:reveal .24s steps(5) backwards}.loot img{width:32px;height:32px;image-rendering:pixelated}.loot b{color:#fff}.loot i{font-style:normal;white-space:nowrap;letter-spacing:-.5px}
+#packNews{margin:0 0 14px;padding:0;list-style:none;line-height:20px;word-break:keep-all}#packNews em{color:var(--moon)}
+.packbox .row{display:flex;gap:8px}.packbox .row .btn{flex:1}.packbox .row .key{height:34px;box-shadow:0 4px 0 var(--deep)}#btnBag{width:100%;justify-content:center;margin-top:13px}#btnBag:disabled,.bagkey:disabled{color:#a297c6;background:var(--deep)}
+@media (max-height:480px){.packbox{width:min(620px,100%);padding:8px 14px 12px}.packbox>img{display:none}.packbox h2{margin:0 0 2px}.loot{margin:7px 0 6px;gap:5px;grid-template-columns:repeat(auto-fill,minmax(62px,1fr))}.loot span{padding:3px 2px 2px;gap:1px}.loot img{width:16px;height:16px}#packNews{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px;margin-bottom:8px;line-height:17px}#btnBag{margin-top:10px;height:28px}}
+.bagkey{width:100%;justify-content:center;margin-top:9px}
 /* 이어 할 기록을 고르거나, 다른 곳에서 이어서 하고 있을 때 */
 .gate{position:fixed;inset:0;z-index:75;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;overflow:auto;padding:16px;background:#120e1fd9}.gate[hidden]{display:none}.gate>div:focus{outline:0}
 .gate>div{width:max-content;max-width:100%;padding:18px 18px 20px;text-align:center;background:var(--night);box-shadow:0 0 0 3px var(--moon),0 8px 0 3px #0007}
@@ -490,6 +498,7 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
 @media (max-width:1449px){.track .lk{display:none}}
 @media (min-width:1240px) and (max-width:1319px),(min-width:2200px){.sound input[type=range]{width:52px}}   /* 해금 비용이 다 보이게 */
 @media (min-width:1240px) and (max-width:1579px),(min-width:2200px){#txtSound,#txtCloud,#btnDex span{display:none}}
+@media (min-width:1240px) and (max-width:1279px){.top{gap:13px}}
 @media (max-width:1239px){.track li:not(.next){display:none}.track i{display:inline}}
 @media (max-width:1180px) and (min-width:821px) and (min-height:481px){
   .stage{grid-template-columns:auto auto minmax(200px,1fr) auto}.note{grid-column:1/-1;flex-direction:row;align-items:center;height:56px;padding:4px 10px}.log{height:36px}
@@ -940,6 +949,10 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
     <p class="dexsay" id="dexSay" aria-live="polite"></p>
   </div>
 </div>
+<div class="dex" id="pack" role="dialog" aria-modal="true" aria-labelledby="packT" hidden>
+  <div class="packbox" tabindex="-1"><img class="px" data-spr="bag" width="48" height="44" alt=""><h2 id="packT"></h2><p id="packSub"></p><div class="loot" id="loot"></div><ul id="packNews"></ul>
+    <div class="row"><button type="button" class="btn" id="btnUnpack"></button><button type="button" class="key" id="btnPackEnd">닫기</button></div><button type="button" class="key" id="btnBag"></button></div>
+</div>
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT" hidden><div tabindex="-1"></div></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="flash" aria-hidden="true"></div>
@@ -1261,6 +1274,9 @@ const DEX = {
   cat:  { name: '고양이', ids: Object.keys(PETS),         key: 'exploreCut', v: 0.01, text: '탐험 시간', minus: 1 },
   mon:  { name: '몬스터', ids: Object.keys(MONSTERS),     key: 'encLuck',    v: 0.02, text: '희귀 이상 조우' },
 };
+
+/* 고양이 배낭 [임의]. 화면을 보지 않는 동안에는 미가공 카드를 이만큼 주우면 탐험을 멈추고 집에서 쉰다. 보고 있을 때는 제한이 없다 */
+const BAG = [{ size: 100 }, { size: 150, cost: 3000 }, { size: 200, cost: 10000 }, { size: 300, cost: 30000 }];
 
 /* ============================================================
  * 2. 도트 그림
@@ -4061,7 +4077,7 @@ const Sprite = (() => {
  *    화면·소리는 Bus 이벤트를 듣고 따라온다.
  * ============================================================ */
 const SAVE_KEY = 'idle-card-proto-v1';
-const SAVE_VER = 11;                // 카드 종류나 장소, 칸이 늘 때마다 1 올린다. 서버 기록의 수가 더 크면 읽지 않고 새로고침을 권한다
+const SAVE_VER = 12;                // 카드 종류나 장소, 칸이 늘 때마다 1 올린다. 서버 기록의 수가 더 크면 읽지 않고 새로고침을 권한다
 let S;                              // 저장되는 게임 상태 전부
 let rng = Math.random;
 let quiet = false;                  // 탭이 가려진 동안 밀린 시간을 몰아서 계산할 때 true
@@ -4102,6 +4118,7 @@ const newState = () => withPlace({
   /* 고물상. mode: 상점에서 볼 곳, cells: 기계 칸, deals: 장사꾼의 물건, t: 물건을 바꾼 뒤 흐른 시간 */
   junk: { mode: 'STALL', cells: Array(JUNK.cells).fill(null), deals: [], t: 0 },
   dex: { seen: { cheese_cat: 1 }, got: {} },   // 도감. seen: 찾은 등급(1 일반, 2 희귀, 4 에픽, 8 전설, 16 신화의 합), got: 쪽마다 받은 보상 단계
+  bag: { level: 0, n: 0, got: {} }, // 배낭. n, got: 이번에 자리를 비운 동안 주운 장수와 종류
   unlocked: {}, book: {},           // book: 만들어 본 장비 (종류, 종류__등급)
   buffs: [],
   pity: { encounter: { LEGENDARY: 0, MYTHIC: 0 }, appraise: { LEGENDARY: 0, MYTHIC: 0 } },   // 조우용과 감정용을 분리
@@ -4172,6 +4189,22 @@ const Cards = {
 const stackKey = c => c.type === 'RAW' ? c.item_id : c.stackable ? `${c.item_id}__${c.grade}` : c.uid;
 const isEquip = c => ['WEAPON', 'ARMOR', 'ACCESSORY'].includes(c.type);
 const isOption = c => c.type in OPTION_DUR;
+
+/* ── 고양이 배낭: 자리를 비운 동안에만 쓴다 ── */
+let gone = false;                   // 화면을 보지 않는 동안 true
+const bagSize = () => BAG[S.bag.level].size, bagFull = () => gone && S.bag.n >= bagSize();
+/** 배낭이 차서 집에서 쉬는 중인가. 싸우던 것과 요양은 마저 한다 */
+const atHome = () => bagFull() && S.fsm.state === 'EXPLORING' && !S.fsm.enc;
+function leave() { gone = true; S.bag.n = 0; S.bag.got = {}; S.bag.rest = 0; }
+function comeBack() { gone = false; }
+/** 주운 미가공 카드 { 품목: 장수 } 를 인벤토리에 넣는다 */
+function bring(got) {
+  for (const id in got) { addCard(Cards.raw(id, got[id])); if (gone) { S.bag.n += got[id]; S.bag.got[id] = (S.bag.got[id] || 0) + got[id]; } }
+}
+function growBag() {
+  const next = BAG[S.bag.level + 1]; if (!next || S.gold < next.cost) return false;
+  S.gold -= next.cost; S.bag.level++; Bus.emit('bagUp', next.size); touch(); return true;
+}
 
 /* ── 도감 ── */
 const DEX_PAGE = Object.fromEntries(Object.entries(DEX).flatMap(([p, d]) => d.ids.map(id => [id, p])));
@@ -4410,7 +4443,7 @@ function spinReels(enc) {
 function payout(f) {
   const got = {};
   for (const r of f.reels.list) got[r.item_id] = (got[r.item_id] || 0) + r.qty;
-  for (const id in got) addCard(Cards.raw(id, got[id]));
+  bring(got);
   Bus.emit('payout', f.enc, got, f.reels);
 }
 
@@ -4418,7 +4451,7 @@ function payout(f) {
 const INSTANT = {
   GATHER(r) {
     const id = PLACES[S.place.item_id].special, n = REWARD.GATHER.qty[r];
-    addCard(Cards.raw(id, n));
+    bring({ [id]: n });
     return { got: { [id]: n } };
   },
   SHRINE(r) {
@@ -4430,7 +4463,7 @@ const INSTANT = {
   SCAVENGE(r) {
     const got = {}, table = Object.fromEntries(Object.entries(REWARD.SCAVENGE.table).filter(([k]) => !ITEMS[k].after || S.unlocked[ITEMS[k].after]));
     for (let i = 0; i < REWARD.SCAVENGE.qty[r]; i++) { const id = pick(table); got[id] = (got[id] || 0) + 1; }
-    for (const id in got) addCard(Cards.raw(id, got[id]));
+    bring(got);
     return { got };
   },
   REPAIR(r) {
@@ -5144,6 +5177,11 @@ const STEP = 50;
 let backlog = 0;
 function step(dt) {
   S.age += dt; if (!quiet) S.act += dt;
+  if (atHome()) {                                                      // 집에서 쉬는 동안: 버프와 요리는 줄지 않고, 요양할 때만큼 지나면 HP가 다 찬다
+    if ((S.bag.rest += dt) >= restTime()) S.pet.hp = petStats().maxHp;
+    if (S.room.next || S.going) { arrive(); relieve(); }
+    return chores(dt);
+  }
   if (S.buffs.length) {
     S.buffs.forEach(b => { b.left -= dt; });
     if (S.buffs.some(b => b.left <= 0)) { S.buffs = S.buffs.filter(b => b.left > 0); clampHp(); touch(); }
@@ -5151,8 +5189,10 @@ function step(dt) {
   const meal = S.pet.slots.DISH;                                       // 요리 칸: 놓여 있는 동안 줄어들고, 다 먹으면 사라진다
   if (meal && (meal.left -= dt) <= 0) { S.pet.slots.DISH = null; clampHp(); Bus.emit('mealEnd', meal); touch(); }
   FSM[S.fsm.state].tick(S.fsm, dt);
-  tickLens(dt); tickShop(dt); tickGarden(dt); tickRoom(dt); tickJunk(dt);
+  chores(dt);
 }
+/** 고양이가 어디 있든 흐르는 일 */
+function chores(dt) { tickLens(dt); tickShop(dt); tickGarden(dt); tickRoom(dt); tickJunk(dt); }
 function advance(ms) {
   backlog += ms;
   while (backlog >= STEP) { backlog -= STEP; step(STEP); }
@@ -5169,7 +5209,7 @@ const Save = {
   merge(s) {
     if (!s || s.v !== 1) return null;
     const base = newState(), { place, ...rest } = s;         // 첫 버전 저장본에는 산 하나만 place 로 들어 있다
-    const g = withPlace({ ...base, ...rest, pet: { ...base.pet, ...s.pet, slots: { ...base.pet.slots, ...s.pet?.slots } }, lens: { ...base.lens, ...s.lens }, forge: s.forge?.cells ? s.forge : base.forge, stat: { ...base.stat, ...s.stat }, work: { ...base.work, ...s.work }, room: { ...base.room, ...s.room }, home: { ...base.home, ...s.home }, junk: { ...base.junk, ...s.junk },
+    const g = withPlace({ ...base, ...rest, pet: { ...base.pet, ...s.pet, slots: { ...base.pet.slots, ...s.pet?.slots } }, lens: { ...base.lens, ...s.lens }, forge: s.forge?.cells ? s.forge : base.forge, stat: { ...base.stat, ...s.stat }, work: { ...base.work, ...s.work }, room: { ...base.room, ...s.room }, home: { ...base.home, ...s.home }, junk: { ...base.junk, ...s.junk }, bag: { ...base.bag, level: s.bag?.level || 0 },
       places: { ...base.places, ...(place ? { mountain: place } : null), ...s.places } });
     g.dex = { seen: { ...s.dex?.seen }, got: { ...s.dex?.got } }; if (!s.dex) dexFill(g);
     if (!s.forge?.cells) for (const c of Object.values(s.forge || {})) if (c?.qty) { const k = stackKey(c); if (g.inv[k]) g.inv[k].qty += c.qty; else g.inv[k] = c; }   // 예전 대장간 칸의 재료는 인벤토리로
@@ -6155,7 +6195,7 @@ function buildUI() {
   $('#heap').onclick = e => { const b = e.target.closest('button'); if (b) loadJunk(b.dataset.pin); };
   $('#btnJunk').onclick = runJunk; $('#btnDump').onclick = clearJunk; $('#btnReroll').onclick = reroll;
   $('#deals').onclick = e => { const b = e.target.closest('[data-deal]'); if (b) trade(+b.dataset.deal); };
-  Dex.build();
+  Dex.build(); Pack.build();
   $('#btnTool').onclick = upgradeTool;
   $('#filters').innerHTML = Object.entries(FILTERS).map(([k, f]) => `<button type="button" data-k="${k}" aria-pressed="${k === filter}">${f.name}</button>`).join('');
   $('#filters').onclick = e => { const b = e.target.closest('button'); if (b) setFilter(b.dataset.k); };
@@ -6724,12 +6764,38 @@ const Dex = (() => {
   return { build, render, show, close, nameOf, news, get shown() { return !box.hidden; }, get page() { return page; } };
 })();
 
+/* ── 고양이 배낭: 자리를 비웠다 돌아오면 주워 온 것을 펼쳐 보인다 ── */
+const bagLabel = () => { const next = BAG[S.bag.level + 1]; return next ? `배낭 ${next.size}장으로 늘리기 ${fmt(next.cost)}G` : `배낭 ${bagSize()}장, 다 늘렸어요`; };
+const Pack = (() => {
+  const box = $('#pack'); let back = null;
+  const paint = () => { if (box.hidden) return; const next = BAG[S.bag.level + 1], b = $('#btnBag'); setText(b, bagLabel()); b.disabled = !next || S.gold < next.cost; };
+  /** a: { min 비운 분, sold 번 골드, met 조우, broke 부서진 장비 이름, news 알릴 것들, full 배낭이 찼는가 } */
+  function show(a) {
+    const got = Object.entries(S.bag.got).sort((x, y) => y[1] - x[1]), n = S.bag.n, raws = rawIds().length;
+    const h = Math.floor(a.min / 60), m = Math.floor(a.min % 60);
+    setText($('#packT'), '다녀왔어요!'); setText($('#packSub'), `${[h && `${h}시간`, (m || !h) && `${m}분`].filter(Boolean).join(' ')} 동안 조우 ${fmt(a.met)}번, 배낭 ${Math.min(n, bagSize())}/${bagSize()}장`);
+    $('#loot').innerHTML = got.length ? got.map(([id, q], i) => `<span style="animation-delay:${Math.min(i * 45, 500)}ms" title="${ITEMS[id].raw}">${imgOf(id, 'raw')}<b>×${fmt(q)}</b><i>${ITEMS[id].raw}</i></span>`).join('') : '<p>주워 온 카드가 없어요</p>';
+    $('#packNews').innerHTML = [a.full && `배낭이 차서 ${petName()}이 집에서 쉬고 있었어요`, a.sold && `상점에서 <em>+${fmt(a.sold)}G</em> 벌었어요`, ...a.news, a.broke.length && `부서진 장비: ${a.broke.join(', ')}`].filter(Boolean).map(t => `<li>${t}</li>`).join('');
+    setText($('#btnUnpack'), raws ? '모두 감정' : '확인'); back = document.activeElement; box.hidden = false; paint(); $('.packbox').focus({ preventScroll: true }); Sfx.play('snap');
+  }
+  function close() { if (box.hidden) return; box.hidden = true; back?.focus?.({ preventScroll: true }); }
+  function build() {
+    $('#btnUnpack').onclick = () => { close(); if (rawIds().length) { setTab('lens'); appraiseAll(); } }; $('#btnPackEnd').onclick = close; $('#btnBag').onclick = growBag;
+    box.addEventListener('click', e => { if (e.target === box) close(); });
+    box.addEventListener('keydown', e => {
+      e.stopPropagation(); if (e.key === 'Escape') return close(); if (e.key !== 'Tab') return;
+      const f = $$('button:not(:disabled)', box), at = document.activeElement; if (e.shiftKey ? at === f[0] || at === $('.packbox') : at === f.at(-1)) { e.preventDefault(); (e.shiftKey ? f.at(-1) : f[0]).focus(); }
+    });
+  }
+  return { build, show, close, paint, get shown() { return !box.hidden; } };
+})();
+
 const World = (() => {
   const box = $('#map');
   const go = id => { if (!placeOpen(id)) return tryUnlock(id); if (id !== S.at || S.going) travel(id); close(); Drag.clear(); };
   function render() {
     if (box.hidden) return;
-    const key = [S.at, S.going, ...Object.keys(PLACES).map(placeOpen), S.gold >= (nextUnlock()?.cost ?? 0)].join(); if (box._key === key) return; box._key = key;
+    const bag = BAG[S.bag.level + 1], key = [S.bag.level, !!bag && S.gold >= bag.cost, S.at, S.going, ...Object.keys(PLACES).map(placeOpen), S.gold >= (nextUnlock()?.cost ?? 0)].join(); if (box._key === key) return; box._key = key;
     box.innerHTML = '<p>어디로 갈까요?</p><div></div>';
     for (const [id, p] of Object.entries(PLACES)) {
       const cell = document.createElement('div'), el = makeCard(), open = placeOpen(id), u = UNLOCKS.find(x => x.id === id), t = document.createElement('p');
@@ -6737,8 +6803,9 @@ const World = (() => {
       cell.className = open ? id === S.at ? 'here' : '' : 'shut';
       setText(el._p.tag, id === S.at ? '지금 여기' : id === S.going ? '곧 출발' : open ? '갈 수 있음' : '잠김');
       setHTML(t, open ? `${p.about}<br><span>${p.danger}</span>` : `${fmt(u.cost)}G로 해금<br><span>${p.about}</span>`);
-      cell.append(el, t); box.lastChild.append(cell);
+      cell.append(el, t); $('div', box).append(cell);
     }
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'key bagkey'; b.textContent = bagLabel(); b.disabled = !bag || S.gold < bag.cost; b.onclick = e => { e.stopPropagation(); growBag(); }; box.append(b);   // 자리를 비울 때 쓰는 배낭
   }
   function open() {
     box.hidden = false; box._key = null; render();
@@ -7002,7 +7069,7 @@ let dirty = true;
 Bus.on('dirty', () => { dirty = true; });
 function render() {
   dirty = false;
-  renderInv(); renderPet(); renderLens(); renderForge(); renderWork(); renderGarden(); renderRoom(); renderHome(); renderShop(); renderJunk(); Dex.render(); renderTabs(); renderInfo(); World.render();
+  renderInv(); renderPet(); renderLens(); renderForge(); renderWork(); renderGarden(); renderRoom(); renderHome(); renderShop(); renderJunk(); Dex.render(); Pack.paint(); renderTabs(); renderInfo(); World.render();
   Enc.update();
   Drag.refresh();
 }
@@ -7402,6 +7469,11 @@ show('found', (id, grade, first) => { const r = rankOf(grade); if (first || r >=
 show('dexUp', (p, n) => {
   render(); const d = DEX[p], q = Fx.center($('#btnPrize')), t = `${d.name} 도감 ${n}단계! ${d.text} ${d.minus ? '-' : '+'}${pct(d.v * n, 1)}`;
   Sfx.play('levelup', Math.min(4, n - 1)); if (q.w) Fx.burst(q.x, q.y, 34, { colors: ['#ffd25e', '#ffffff', '#ff8fa6'], kind: 'star', v: 280, life: 0.9 }); toast(t); log(t, 'LEGENDARY');
+});
+
+show('bagUp', n => {
+  render(); const p = [$('#btnBag'), $('.bagkey')].map(x => x && Fx.center(x)).find(x => x?.w), t = `이제 배낭에 ${n}장까지 담아 와요`;
+  Sfx.play('levelup', 1); if (p) Fx.burst(p.x, p.y, 24, { colors: ['#ffd25e', '#ffffff'], kind: 'star', v: 240, life: 0.8 }); toast(t); log(t, 'RARE');
 });
 
 /* 고물상 */
@@ -8161,7 +8233,7 @@ function adopt(g) {
     S = g; Drag.clear(); render(); live();
   } catch { S = was; render(); return false; }
   goldShown = S.gold; setText($('#goldNum'), goldText(S.gold)); recent.length = sales.length = 0; $('#log').textContent = '';
-  Enc.hide(); World.close(); Dex.close(); Machine.sync(); if (was.at !== S.at) Scene.go(was.at); if (S.fsm.enc) Enc.show(S.fsm.enc);
+  Enc.hide(); World.close(); Dex.close(); Pack.close(); comeBack(); Machine.sync(); if (was.at !== S.at) Scene.go(was.at); if (S.fsm.enc) Enc.show(S.fsm.enc);
   $('#app').dataset.craft = 'forge'; $('#app').dataset.side = 'work'; setTab('lens'); paintWide(); fitRows(true); fitGarden(); Scene.resize();
   backlog = 0; clock = Date.now(); away = null; Save.write(); touch();
   return true;
@@ -8182,17 +8254,21 @@ function buildSound() {
 
 /* ── 시간: 실제 흐른 만큼 진행한다. 탭이 가려져도 돌아오면 그동안의 몫을 계산한다 ── */
 let clock = Date.now(), away = null;
+Bus.on('break', c => { if (away) away.broke.push(`${GRADE[c.grade].name} ${cardName(c)}`); });
 function tick() {
   if (Cloud.stopped) { if (Cloud.mode !== 'check') clock = Date.now(); return; }
   if (Date.now() - clock > 90000 && Cloud.first()) return;
   const now = Date.now(), dt = Math.min(Math.max(0, now - clock), 8 * 3600e3); clock = now;
   quiet = document.hidden || dt > 1500;
-  if (quiet && !away) away = { at: now - dt, ...S.stat };
+  if (quiet && !away) { away = { at: now - dt, broke: [], ...S.stat }; leave(); }
   advance(dt * speed);
   quiet = document.hidden;
   if (!quiet && away) {
-    const min = (now - away.at) / 60000, sold = S.stat.earned - away.earned, met = S.stat.met - away.met, grown = yardOpen() ? ripeOnes().length : 0;
-    if (min > 0.4 && met) toast(`자리를 비운 ${min < 1 ? '사이' : `${Math.floor(min)}분 동안`} 조우 ${met}번${sold ? `, 판매 +${fmt(sold)}G` : ''}${grown ? `, 다 자란 밭 ${grown}곳` : ''}${eggReady() ? ', 알이 깨어나려 해요' : ''}`);
+    const min = (now - away.at) / 60000, sold = S.stat.earned - away.earned, met = S.stat.met - away.met, grown = yardOpen() ? ripeOnes().length : 0, full = bagFull();
+    comeBack();
+    const news = [grown && `다 자란 밭 ${grown}곳`, eggReady() && '알이 깨어나려 해요'].filter(Boolean);
+    if (min >= 3 && (met || sold)) Pack.show({ min, sold, met, full, news, broke: away.broke });
+    else if (min > 0.4 && met) toast(`자리를 비운 ${min < 1 ? '사이' : `${Math.floor(min)}분 동안`} 조우 ${met}번${sold ? `, 판매 +${fmt(sold)}G` : ''}${news.length ? `, ${news.join(', ')}` : ''}`);
     away = null; Enc.sync(); Machine.sync(); touch();
   }
 }
@@ -8224,7 +8300,7 @@ const store = () => { if (!Cloud.stopped) Save.write(); };       // 다른 곳�
 setInterval(store, 3000);
 /* 되돌아가면 아까운 일은 바로 저장한다. 새로고침할 때는 마지막 저장이 늦게 닿을 수 있다 */
 let saveSoon = 0;
-for (const k of ['unlocked', 'forged', 'made', 'merged', 'upgraded', 'travel', 'cooked', 'harvested', 'ate', 'hatched', 'sewn', 'swapped', 'stoked', 'built', 'widened', 'pressed', 'scrapped', 'traded', 'restocked', 'dexUp']) Bus.on(k, () => { clearTimeout(saveSoon); saveSoon = setTimeout(store, 60); });
+for (const k of ['unlocked', 'forged', 'made', 'merged', 'upgraded', 'travel', 'cooked', 'harvested', 'ate', 'hatched', 'sewn', 'swapped', 'stoked', 'built', 'widened', 'pressed', 'scrapped', 'traded', 'restocked', 'dexUp', 'bagUp']) Bus.on(k, () => { clearTimeout(saveSoon); saveSoon = setTimeout(store, 60); });
 addEventListener('pagehide', store);
 document.addEventListener('visibilitychange', () => { if (document.hidden) { store(); Cloud.leave(); } else { Cloud.back(); tick(); } });
 Cloud.build();

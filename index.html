@@ -294,6 +294,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 .cells .slot:not(.full){cursor:pointer}.hint-of::before{outline-color:#b9aede}.hint-of>.ph img{animation:beckon 1.6s steps(4) infinite}@keyframes beckon{50%{transform:translateY(-2px)}}.lack::before{outline-color:#8c4a5e}.lack>.ph img{opacity:.5;animation:none}
 .forge .yield,.garden .yield,.room .yield,.home .yield{margin-top:10px;grid-template:"card text text" 1fr "card clear btn" auto/54px auto 1fr;gap:3px 8px}
 #forgeOut,#potOut,#sewOut,#joinOut,#junkOut{--cw:54px;--ch:62px}:is(#forgeOut,#potOut,#sewOut,#joinOut,#junkOut) :is(.c-tag,.c-name,.c-paws,.c-pips,.c-qty){display:none}:is(#forgeOut,#potOut,#sewOut,#joinOut,#junkOut) .c-win{left:2px;right:2px;top:2px;height:38px}
+.btn[hidden]{display:none}.btn.soft:not(:disabled){color:#fff;background:var(--lift);box-shadow:0 4px 0 #120e1f,inset 0 0 0 2px var(--moon)}#btnRise{grid-area:btn;white-space:nowrap}#btnShelf{width:100%;margin-top:11px;flex:none}.shelftext{margin-top:7px;color:var(--soft)}.shelftext em{color:var(--moon)}
 .how{display:none}.make-text{grid-area:text}.make-text em{color:#fff}.clear{grid-area:clear;padding:0 8px;color:var(--soft);background:var(--deep)}.clear[hidden]{display:none}
 /* 조합법: 재료가 모인 줄이 밝다 */
 .recipebook{display:flex;flex-direction:column;min-height:0;flex:0 1 auto;margin-top:10px}.recipebook h3{margin:0 0 4px;font:var(--f12);color:#a297c6;flex:none}
@@ -610,7 +611,7 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
   [data-tab=forge] .mat.forge{display:grid;grid-template:"rig cells cells cells out" 58px "text text clear btn btn" 34px "book book book book book" 30px/46px minmax(0,1fr) auto 36px 56px;gap:5px 5px;align-content:center;align-items:center}
   .rig{grid-area:rig;width:46px;height:58px;margin:0;padding:0;background:none}.rig[aria-expanded=true]{background:none}.rig .t,.rig::after{display:none}.rig .pic{width:46px;height:54px;background:linear-gradient(var(--gw) 0 0) 0 0/100% 46px no-repeat var(--g)}.rig .pic{border:0;padding-bottom:8px}.rig[aria-expanded=true] .pic{outline:2px solid var(--moon);outline-offset:1px}.forge .cells .slot{--cw:42px}
   /* 도구함을 펴지 않았을 때: 조합법 줄 없이 칸을 크게 */
-  [data-tab=forge] .mat.forge:not(.tools){--fw:52px;grid-template:"rig cells cells cells" 72px "out text clear btn" 50px/var(--fw) minmax(0,1fr) auto 92px;gap:7px 6px}.forge:not(.tools) .recipebook{display:none}.forge:not(.tools) .how:not([hidden]){display:flex;grid-area:clear;height:34px;padding:0 9px}
+  [data-tab=forge] .mat.forge:not(.tools){--fw:52px;grid-template:"rig cells cells cells" 72px "out text clear btn" 50px/var(--fw) minmax(0,1fr) auto minmax(92px,auto);gap:7px 6px}.forge:not(.tools) .recipebook{display:none}.forge:not(.tools) .how:not([hidden]){display:flex;grid-area:clear;height:34px;padding:0 9px}
   .forge:not(.tools) :is(.rig,.rig .pic){width:var(--fw)}.forge:not(.tools) .rig{height:72px}.forge:not(.tools) .rig .pic{height:72px;padding-bottom:14px;background:linear-gradient(var(--gw) 0 0) 0 0/100% 58px no-repeat var(--g)}.forge.none:not(.tools) .pic{padding:0}
   .forge:not(.tools) .cells .slot{--cw:var(--fw)!important;--ch:72px}.forge:not(.tools) .cells .c-win{height:56px}.forge:not(.tools) .cells .c-dur{top:54px}.forge:not(.tools) #forgeOut{--cw:var(--fw)!important;--ch:50px}.forge:not(.tools) #forgeOut .c-win{height:46px}.forge:not(.tools) :is(#btnForge,.clear){min-height:36px;height:36px}
   .cells{grid-area:cells;max-width:330px}.cells .slot{--cw:50px;--ch:58px}.cells .c-win{height:42px}.cells .c-dur{top:40px}
@@ -645,13 +646,16 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
   .mat.lens .recent,.mat.shop .recent{display:none}
   .toolopts{gap:4px;line-height:16px;word-break:keep-all}
   .gradetable{display:none}
-  .mat.shop>header{height:18px;margin-bottom:5px;justify-content:space-between}.mat.shop h2{display:none}.nextsell{margin:0}.nextunlock{display:block}
+  /* 상점: 맨 윗줄에 판정, 다음 해금, 진열대 강화 */
+  [data-tab=shop] .mat.shop{display:grid;grid-template:"head up" 27px "bar bar" 4px "body body" auto/minmax(0,1fr) auto;gap:5px 8px;align-content:center}.mat.shop>header{grid-area:head}.sellbar{grid-area:bar;margin:0}.shelf{grid-area:body}#btnShelf{grid-area:up;width:auto;min-height:24px;height:24px;margin:0;padding:0 9px;font:var(--f12);align-self:start;box-shadow:0 3px 0 var(--moon-d)}#btnShelf:disabled{box-shadow:0 3px 0 var(--deep)}.shelftext,.nextunlock .lab{display:none}.shop:not([data-nook=STALL]) #btnShelf{display:none}
+  #btnRise{min-height:36px;padding:0 9px;font:var(--f12)}
+  .mat.shop>header{height:24px;margin:0;justify-content:space-between;gap:8px}.mat.shop h2{display:none}.nextsell{margin:0}.nextunlock{display:block}
   .shelf{grid-template-columns:repeat(6,54px);justify-content:space-between;gap:0}
   /* 고물상: 왼쪽에 세 자리를 세로로, 오른쪽에 고른 자리 */
-  .has-junk[data-tab=shop] .mat.shop{display:grid;grid-template:"side head" 18px "side bar" 4px "side body" 102px/46px minmax(0,1fr);gap:4px 9px;align-content:center}
+  .has-junk[data-tab=shop] .mat.shop{display:grid;grid-template:"side head up" 27px "side bar bar" 4px "side body body" 92px/46px minmax(0,1fr) auto;gap:4px 9px;align-content:center}
   .has-junk .shop>header{grid-area:head;margin:0}.has-junk .sellbar{grid-area:bar;margin:0}.has-junk .shelf{grid-area:body;grid-template-columns:repeat(6,minmax(0,50px));align-self:start;padding-top:3px}.has-junk .shelf .slot{--cw:44px}.has-junk .shelf .cell p{letter-spacing:-.5px;padding:4px 0 0}
   #stalls{grid-area:side;grid-template:none/1fr;grid-auto-rows:minmax(0,1fr);gap:4px;height:132px;margin:0;align-self:center}#stalls button{height:auto;padding:0}
-  .has-junk .shop:not([data-nook=STALL])>header{display:none}.shop .nook{grid-area:1/2/4/3;margin:0;align-self:center}
+  .has-junk .shop:not([data-nook=STALL])>header{display:none}.shop .nook{grid-area:1/2/4/4;margin:0;align-self:center}
   [data-nook=JUNK] .n-junk{display:grid;grid-template:"cells cells out" 58px "text clear btn" 34px "book book book" 30px/minmax(0,1fr) auto 64px;gap:5px;align-content:center;align-items:center}
   .shop .yield{display:contents}#junkOut{grid-area:out;--cw:56px;--ch:58px}#junkOut .c-win{height:42px}#btnJunk{grid-area:btn;min-height:32px;padding:0 4px}.shop .clear{padding:0 5px}.shop .cells{justify-content:flex-start;gap:4px}.shop .cells .slot{--cw:40px;--ch:58px}
   .n-trade,.n-ask{justify-content:space-between}.n-ask .deals{min-height:102px;align-content:start}.trader{gap:7px;height:26px}.trader img{width:29px;height:25px}.trader b{display:none}.trader .key{height:26px;font:var(--f12)}
@@ -660,7 +664,7 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
   .shelf .cell p{flex-direction:column;align-items:center;height:auto;line-height:15px;padding-top:4px}
   .closed{gap:7px;padding:6px}.closed img{display:none}.closed p{line-height:16px}
   /* 장착·진열·도구 칸은 이름을 뺀 중간 크기 */
-  .shelf .slot,#toolSlot{--cw:54px;--ch:62px}
+  .shelf .slot,#toolSlot{--cw:54px;--ch:62px}.shelf .slot{--ch:56px}
   .shelf .c-tag,#toolSlot .c-tag,.shelf .c-name,#toolSlot .c-name{display:none}
   .shelf .c-win,#toolSlot .c-win{left:2px;right:2px;top:2px;height:38px}#toolSlot .c-paws{left:0;right:0;bottom:1px;justify-content:center}
   .shelf .c-dur{top:36px;left:3px;right:3px}
@@ -744,7 +748,9 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
 @media (max-width:820px) and (min-height:481px){.forge:not(.tools) .cells .c-win img{width:48px;height:48px;margin:-24px 0 0 -24px}.forge:not(.tools) .has-dur .c-win img{margin-top:-26px}.forge:not(.tools) :is(.rig,.cells .ph) img{width:48px;height:48px}}
 @media (min-width:389px) and (max-width:820px) and (min-height:481px){[data-tab=forge] .mat.forge:not(.tools){--fw:56px}}
 @media (max-height:480px) and (max-width:719px){[data-tab=forge] .mat.forge:not(.tools){--fw:47px}}
-@media (max-height:480px) and (max-width:599px){[data-tab=forge] .mat.forge:not(.tools){--fw:40px;grid-template-columns:var(--fw) minmax(0,1fr) auto 62px;column-gap:5px}}
+@media (max-height:480px) and (max-width:599px){[data-tab=forge] .mat.forge:not(.tools){--fw:40px;grid-template-columns:var(--fw) minmax(0,1fr) auto minmax(62px,auto);column-gap:5px}.btn .to,.nextsell{display:none}.forge:not(.tools) .how.how:not([hidden]){display:none}#app:not(.has-junk) .mat.shop .shelf .slot{--cw:40px}}
+@media (max-height:480px) and (max-width:719px){.nextsell,#btnShelf .to{display:none}.mat.shop .shelf{grid-template-columns:repeat(6,minmax(0,1fr))}#app:not(.has-junk) .shelf .slot{--cw:48px}}
+@media (max-width:389px){.has-junk #btnShelf .to{display:none}}
 @media (max-height:480px) and (max-width:599px){[data-tab=forge] .mat.forge.tools{grid-template-columns:38px minmax(0,1fr) auto 32px 48px;column-gap:4px}.rig,.rig .pic{width:38px}.forge .cells .slot{--cw:31px}#forgeOut{--cw:48px}.space{display:none}.home .pot .slot{--cw:33px}.spot .slot{--cw:50px}.spot .c-win img,.oven img,.spot .ph img{width:32px;height:32px;margin:-24px 0 0 -16px}#btnNest{padding:0 2px}}
 @media (max-width:599px),(max-height:480px){.recipes{padding:7px 8px 0}.r-tabs{margin-bottom:5px}.r-list{grid-template-columns:1fr 1fr;gap:4px}.r-item{grid-template:"pic name" 17px "pic mats" 20px/32px minmax(0,1fr);gap:0 5px;padding:4px 4px 4px 4px}.r-item .pic{width:32px;height:32px}.r-item .pic img{width:24px;height:24px}.r-item b>em{display:none}.mats{gap:7px}.mats i{gap:2px}.mats i:not(.lack) .have{display:none}.r-end{height:20px}}
 @media (max-width:389px){#btnTool{font:var(--f12)}.toolopts{gap:0;justify-content:space-between}.toolopts .tiny{--cw:37px}.pity>span{display:none}[data-n='3'] .reel{width:35px}[data-n='3'] .strip img{width:35px;padding:4px 1px 16px 2px}[data-n='3'].machine{gap:2px;padding:3px}}
@@ -870,6 +876,7 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
         <button type="button" class="key clear" id="btnClear" hidden>비우기</button>
         <button type="button" class="key how" id="btnHow">제작법</button>
         <button type="button" class="btn" id="btnForge">제작</button>
+        <button type="button" class="btn rise" id="btnRise" hidden></button>
       </div>
       <div class="recipebook"><h3>조합법</h3><div class="book" id="book" role="group" aria-label="조합법"></div></div>
       <table class="gradetable" id="gradeTable" aria-label="등급별 장비 능력치와 보석 칸 수"></table>
@@ -950,6 +957,8 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
       <div class="n-stall">
         <div class="sellbar" id="sellBar"><i></i></div>
         <div class="shelf" id="shelf"></div>
+        <button type="button" class="btn" id="btnShelf"></button>
+        <p class="shelftext" id="shelfText"></p>
       </div>
       <div class="nook n-junk">
         <div class="cells" id="press" role="group" aria-label="고물 기계 칸"></div>
@@ -1264,6 +1273,7 @@ const TOOL_COST = [600, 2500, 10000, 40000];             // 다음 등급으로 
 const SHOP_SLOTS = 6;
 const LOW_DUR = { ratio: 0.5, mul: 0.8 };
 const SELL_CAP = 0.90;
+const SHELF = { cost: [2000, 8000, 30000, 80000], sell: 0.1 };   // 진열대 강화: 다음 등급까지의 골드, 한 등급마다 판매 확률 +10% [임의]
 const UNLOCKS = [
   { id: 'shop',           name: '상점',      cost: 500,   ready: true, why: '카드를 팔 수 있어요' },
   { id: 'mine',           name: '광산',      cost: 1500,  ready: true, why: '광석과 보석이 나오고 몬스터는 더 세요' },
@@ -4602,7 +4612,7 @@ const newState = () => withPlace({
   forge: { cells: Array(CELLS).fill(null), pin: null },   // 대장간의 조합 칸과 펼쳐 둔 조합법 (장비 이름 또는 fuse:장비__등급)
   /* 제작 도구. kind: 지금 앞 칸에 올린 종류, on: 종류마다 쓰는 도구(이름__등급), own: 가진 도구와 개수. 인벤토리에는 들어가지 않는다 */
   kit: { kind: 'WEAPON', on: { WEAPON: 'anvil_wood__NORMAL', ARMOR: null, ACCESSORY: null }, own: { anvil_wood__NORMAL: 1 } },
-  shop: { t: 0, slots: Array(SHOP_SLOTS).fill(null) },
+  shop: { t: 0, slots: Array(SHOP_SLOTS).fill(null), grade: 'NORMAL' },   // grade: 진열대 등급
   work: { mode: 'OPTION', kind: null, feed: { ore: null, wood: null, gem: null }, merge: Array(MERGE_QTY).fill(null) },   // 공방 작업대
   garden: { plots: Array(PLOTS).fill(null), t: Array(PLOTS).fill(0) },   // 밭에 심은 씨앗 카드와 자란 시간(ms)
   pot: { cells: Array(POT).fill(null), pin: null },                      // 부엌의 조합 칸과 펼쳐 둔 요리법
@@ -5239,16 +5249,23 @@ function pickFor(id, k = 'cell') {
   const r = own.find(r => r >= low) ?? own.at(-1);
   return r == null ? null : `inv:${id}__${GRADES[r]}`;
 }
+/** 지금 올라가 있는 도구의 다음 등급. have: 모은 개수, ready: 바로 합칠 수 있음, craft: 같은 등급으로 하나 더 만들 재료가 있음, boss: 우두머리에게서만 */
+function rigNext() {
+  const r = rigNow(); if (!r || r.grade === 'MYTHIC') return null;
+  const key = `${r.item_id}__${r.grade}`, d = RIGS[r.item_id], have = Math.min(FUSE_QTY, S.kit.own[key] || 0), base = { key, id: r.item_id, grade: r.grade, up: GRADES[rankOf(r.grade) + 1], have };
+  if (d.boss) return { ...base, boss: d.boss, level: d.at[rankOf(r.grade) + 1] };
+  return { ...base, ready: have >= FUSE_QTY, craft: Object.entries(d.make).every(([id, n]) => (S.inv[`${id}__${r.grade}`]?.qty || 0) >= n) };
+}
 /** 조합법을 누르면 재료를 한꺼번에 올린다. 다섯 장이 다 되는 가장 낮은 등급으로 채우고, 채운 채로 다시 누르면 다음 등급으로 바꾼다.
  *  한 등급으로 다 안 되면 낮은 것부터 섞고, 그래도 모자라면 있는 만큼만 올린다. { n 올린 장수, lack { 재료: 모자란 장수 }, grade, next } */
-function autoFill(pin, k = 'cell') {
+function autoFill(pin, k = 'cell', want = null) {
   const T = TABLE[k], F = T.at(), fuse = pin.startsWith('fuse:'), had = inCells(k); if (!T.open() || !fuse && !T.book[pin]) return null;
   const same = F.pin === pin && (had.length === F.cells.length || fuse && had.length === FUSE_QTY), was = same ? GRADES[Math.min(...had.map(c => rankOf(c.grade)))] : null, again = F.pin === pin;
   F.cells = Array(F.cells.length).fill(null); had.forEach(addCard); F.pin = pin; if (k === 'cell') useKind(kindOf(pin.replace('fuse:', '').split('__')[0]));
   const put = src => { F.cells[F.cells.indexOf(null)] = takeFrom(src, 1); }, lack = {}; let grade = null, next = null;
   if (fuse) (fuseSets(k).find(x => fuseKey(x) === pin)?.cards || []).slice(0, FUSE_QTY).forEach(c => put(`inv:${stackKey(c)}`));
   else {
-    const need = Object.entries(T.book[pin]), full = GRADES.filter(g => need.every(([id, n]) => (S.inv[`${id}__${g}`]?.qty || 0) >= n)), i = (full.indexOf(was) + 1) % (full.length || 1);
+    const need = Object.entries(T.book[pin]), full = GRADES.filter(g => need.every(([id, n]) => (S.inv[`${id}__${g}`]?.qty || 0) >= n)), i = full.includes(want) ? full.indexOf(want) : (full.indexOf(was) + 1) % (full.length || 1);
     if (full.length) { grade = full[i]; next = full[i + 1] || null; for (const [id, n] of need) for (let j = 0; j < n; j++) put(`inv:${id}__${grade}`); }
     else for (const [id, n] of need) for (let j = 0; j < n; j++) { const src = pickFor(id, k); if (src) put(src); else lack[id] = (lack[id] || 0) + 1; }
   }
@@ -5618,9 +5635,14 @@ function sellPrice(c) {
   return Math.max(1, Math.round((cardValue(c) + sub * 0.8) * (0.5 + 0.5 * durRatio(c)) * (1 + effect('price'))));
 }
 function sellChance(c) {
-  let p = GRADE[c.grade].sell * (1 + effect('sell'));
+  let p = GRADE[c.grade].sell * (1 + effect('sell') + shelfPower());
   if (isEquip(c) && durRatio(c) < LOW_DUR.ratio) p *= LOW_DUR.mul;
   return Math.min(SELL_CAP, p);
+}
+const shelfPower = (g = S.shop.grade) => rankOf(g) * SHELF.sell, shelfCost = () => SHELF.cost[rankOf(S.shop.grade)] ?? null;
+function upgradeShelf() {
+  const cost = shelfCost(); if (!S.unlocked.shop || cost == null || S.gold < cost) return false;
+  S.gold -= cost; S.shop.grade = GRADES[rankOf(S.shop.grade) + 1]; Bus.emit('shelfUp', S.shop.grade); touch(); return true;
 }
 const shopCycle = () => TIME.SHOP / haste('shopCut');
 function tickShop(dt) {
@@ -5905,7 +5927,7 @@ const Save = {
   merge(s) {
     if (!s || s.v !== 1) return null;
     const base = newState(), { place, ...rest } = s;         // 첫 버전 저장본에는 산 하나만 place 로 들어 있다
-    const g = withPlace({ ...base, ...rest, pet: { ...base.pet, ...s.pet, slots: { ...base.pet.slots, ...s.pet?.slots } }, lens: { ...base.lens, ...s.lens }, forge: s.forge?.cells ? s.forge : base.forge, stat: { ...base.stat, ...s.stat }, work: { ...base.work, ...s.work }, room: { ...base.room, ...s.room }, home: { ...base.home, ...s.home }, junk: { ...base.junk, ...s.junk }, kit: s.kit ? { ...base.kit, ...s.kit } : oldKit(s.boss), ask: { ...base.ask, ...s.ask, love: { ...s.ask?.love } }, boss: { ...base.boss, ...s.boss }, bag: s.bag?.out ? { ...base.bag, ...s.bag } : { ...base.bag, level: s.bag?.level || 0 },
+    const g = withPlace({ ...base, ...rest, pet: { ...base.pet, ...s.pet, slots: { ...base.pet.slots, ...s.pet?.slots } }, lens: { ...base.lens, ...s.lens }, forge: s.forge?.cells ? s.forge : base.forge, stat: { ...base.stat, ...s.stat }, work: { ...base.work, ...s.work }, room: { ...base.room, ...s.room }, home: { ...base.home, ...s.home }, junk: { ...base.junk, ...s.junk }, shop: { ...base.shop, ...s.shop }, kit: s.kit ? { ...base.kit, ...s.kit } : oldKit(s.boss), ask: { ...base.ask, ...s.ask, love: { ...s.ask?.love } }, boss: { ...base.boss, ...s.boss }, bag: s.bag?.out ? { ...base.bag, ...s.bag } : { ...base.bag, level: s.bag?.level || 0 },
       places: { ...base.places, ...(place ? { mountain: place } : null), ...s.places } });
     g.dex = { seen: { ...s.dex?.seen }, got: { ...s.dex?.got } }; if (!s.dex) dexFill(g);
     if (!s.kit) for (const k in g.kit.own) { const r = rigOf(k); g.dex.seen[r.item_id] |= 1 << rankOf(r.grade); }
@@ -6845,6 +6867,7 @@ function buildUI() {
   UI.toolOpts = [];
   UI.cells = S.forge.cells.map((_, i) => newSlot('', `cell:${i}`)); $('#cells').append(...UI.cells);
   $('#book').onclick = e => { const b = e.target.closest('button'); if (!b) return; const { rig, rise, foe, pin } = b.dataset; if (rise) return void riseRig(rise); Sfx.play('ui'); if (foe) return void setTimeout(World.open, 0, foe); if (rig) { useRig(rig); return openRigs(false); } rigBox = false; autoFill(pin); };
+  $('#btnShelf').onclick = upgradeShelf; $('#btnRise').onclick = () => { const x = rigNext(); if (!x) return; if (x.boss) { Sfx.play('ui'); return void setTimeout(World.open, 0, x.boss); } if (x.ready) riseRig(x.key); else autoFill(x.id, 'cell', x.grade); };
   $('#btnHow').onclick = () => Recipes.toggle(); $('#btnForge').onclick = craft; $('#btnClear').onclick = () => clearCells();
   UI.plots = S.garden.plots.map((_, i) => {
     const el = document.createElement('div'), slot = newSlot('', `plot:${i}`, imgOf('s_plot')), bar = document.createElement('i'), p = document.createElement('p');
@@ -7196,6 +7219,9 @@ function renderForge() {
     { type: K.kind, go: '제작', known, ask: rigBox ? '어떤 도구를 쓸까요?' : now ? RIGS[now.item_id].name : `${josa(word, '이', '가')} 없어요`, book: rigBox ? '고르면 앞 칸에 올라가요' : now ? rigText(now) : '먼저 만드세요', none: '맞는 조합이 없어요', note: `같은 장비, 같은 등급 ${FUSE_QTY}개를 넣으면 한 등급 올라가요` });
   if (lack) { setText($('#fName'), `${josa(RIG_KIND[lack], '이', '가')} 필요해요`); setHTML($('#fText'), S.kit.on[lack] ? '앞 칸의 도구를 바꾸세요' : '도구함에서 만드세요'); }
   if (rigBox) setHTML($('#book'), rigLines());
+  /* 칸이 비어 있을 때는 제작 자리에 도구 강화가 보인다 */
+  const up = !inCells().length && !pin && !rigBox && rigNext(), rise = $('#btnRise'); rise.hidden = !up; $('#btnForge').hidden = !!up;
+  if (up) { setHTML(rise, up.boss ? `우두머리 ${up.level}단계` : `<span class="to">${ro(GRADE[up.up].name)} </span>강화 ${up.have}/${FUSE_QTY}`); rise.disabled = !up.boss && !up.ready && !up.craft; rise.classList.toggle('soft', !!up.boss || !up.ready); rise.title = up.boss ? `우두머리 ${up.level}단계를 이기면 강화돼요` : up.ready ? '셋을 합쳐요' : up.craft ? '같은 도구를 하나 더 만들 재료를 올려요' : `같은 등급의 ${RIGS[up.id].name} ${FUSE_QTY}개가 모이면 강화해요`; }
   $('#matForge').classList.toggle('tools', rigBox); $('#btnHow').hidden = !$('#btnClear').hidden;       // 휴대폰에서는 도구함을 펼칠 때만 아래 줄이 나온다
   setText($('#matForge .recipebook h3'), rigBox ? '도구함' : '조합법');
   /* 큰 PC 화면: 장비마다 등급별 능력치 */
@@ -7360,10 +7386,13 @@ function renderShop() {
     setSlot(slot, c, `shop:${i}`); const price = c ? `${fmt(sellPrice(c))}G` : '', odds = c ? pct(sellChance(c), 1) : '';
     setHTML(p, c ? `<b>${price}</b><span>${odds}</span>` : ''); p.classList.toggle('long', price.length + odds.length > 9);
   });
+  const cost = shelfCost(), up = $('#btnShelf'); up.hidden = !open; up.disabled = cost == null || S.gold < cost;
+  setHTML(up, cost == null ? '진열대 신화 등급' : `<span class="to">${ro(GRADE[GRADES[rankOf(S.shop.grade) + 1]].name)} </span>강화 ${fmt(cost)}G`);
+  setHTML($('#shelfText'), open ? `${GRADE[S.shop.grade].name} 진열대${shelfPower() ? `, 판매 확률 <em>+${pct(shelfPower())}</em>` : cost ? '. 강화하면 더 잘 팔려요' : ''}` : '');
   setHTML($('#sales'), sales.join(''));
   const next = nextUnlock(), can = !!next?.ready && S.gold >= next.cost;
   setHTML($('#track'), UNLOCKS.map(x => { const cls = S.unlocked[x.id] ? 'done' : x === next ? can ? 'next can' : 'next' : ''; return `<li class="${cls}"><button type="button" data-id="${x.id}" class="${cls}">${cls === 'done' ? '' : `<img class="px lk" alt="잠김" src="${Sprite.url('lock')}">`}${cls.startsWith('next') ? '<i>다음 해금</i>' : ''}${x.name}${cls === 'done' ? '' : ` ${fmt(x.cost)}G`}</button></li>`; }).join(''));
-  setHTML($('#nextUnlock'), open && next ? `<button type="button" class="${can ? 'can' : ''}" data-id="${next.id}">${can ? '' : '다음 해금 '}<b>${next.name} ${fmt(next.cost)}G${can ? '로 해금' : ''}</b></button>` : '');
+  setHTML($('#nextUnlock'), open && next ? `<button type="button" class="${can ? 'can' : ''}" data-id="${next.id}">${can ? '' : '<span class="lab">다음 해금 </span>'}<b>${next.name} ${fmt(next.cost)}G${can ? '로 해금' : ''}</b></button>` : '');
 }
 function tryUnlock(id) {
   const u = UNLOCKS.find(x => x.id === id), next = nextUnlock(); if (!u || S.unlocked[id]) return;
@@ -7972,7 +8001,7 @@ function live() {
 
   Ring(S.lens.card ? S.lens.t / appraiseTime() : -1);
   const left = (shopCycle() - S.shop.t) / 1000;
-  $('#sellBar').style.setProperty('--v', S.shop.t / shopCycle()); setText($('#nextSell'), S.unlocked.shop ? `다음 판정 ${Math.ceil(left)}초` : '');
+  $('#sellBar').style.setProperty('--v', S.shop.t / shopCycle()); setText($('#nextSell'), S.unlocked.shop ? `${small() ? '' : '다음 '}판정 ${Math.ceil(left)}초` : '');
   if (askOpen()) { const k = S.ask.list.length; setText($('#gLeft'), k < ASK.slots ? `${mmss(ASK.every - S.ask.t)} 뒤 새 손님` : '카드를 건네면 골드를 줘요'); }
   if (junkOpen()) setText($('#tLeft'), `${mmss(TRADE.refresh - S.junk.t)} 뒤 새 물건`);
   if (goldShown !== S.gold) { const d = S.gold - goldShown; goldShown = Math.abs(d) < 1 ? S.gold : goldShown + d * 0.18 + Math.sign(d) * 0.5; if ((d > 0) !== (S.gold - goldShown > 0)) goldShown = S.gold; setText($('#goldNum'), goldText(goldShown)); }
@@ -8164,6 +8193,10 @@ show('forged', (c, used, fresh, fuse, perk) => {
 show('upgraded', t => {
   const p = Fx.center($('#glass')); Sfx.play('levelup'); Fx.flash('#ffffff'); Fx.graded(p.x, p.y, t.grade, 1);
   log(`${ro(cardName(t))} 강화했어요. 도구 옵션 칸이 ${t.slots.length}개예요`, t.grade);
+});
+show('shelfUp', g => {
+  const el = $('#shelf'), p = junkSpot(el); Sfx.play('levelup'); Fx.flash('#ffffff'); Fx.graded(p.x, p.y, g, 1); if (el.offsetParent) Fx.replay(el, 'in');
+  const t = `${josa(GRADE[g].name, '이', '가')} 된 진열대, 판매 확률 +${pct(shelfPower(g))}`; toast(t); log(t, g);
 });
 /* 공방: 옵션 카드 제작과 합성 */
 /** 만든 카드가 결과 자리에서 튀어나온다. host: 카드를 얹을 판, out: 결과 자리, stay: 오래 보여 준다 */
@@ -9168,7 +9201,7 @@ const store = () => { if (!Cloud.stopped) Save.write(); };       // 다른 곳�
 setInterval(store, 3000);
 /* 되돌아가면 아까운 일은 바로 저장한다. 새로고침할 때는 마지막 저장이 늦게 닿을 수 있다 */
 let saveSoon = 0;
-for (const k of ['unlocked', 'forged', 'made', 'merged', 'upgraded', 'travel', 'cooked', 'harvested', 'ate', 'hatched', 'sewn', 'swapped', 'stoked', 'built', 'widened', 'pressed', 'scrapped', 'traded', 'restocked', 'dexUp', 'bagUp', 'bossWin', 'rigUp']) Bus.on(k, () => { clearTimeout(saveSoon); saveSoon = setTimeout(store, 60); });
+for (const k of ['unlocked', 'forged', 'made', 'merged', 'upgraded', 'travel', 'cooked', 'harvested', 'ate', 'hatched', 'sewn', 'swapped', 'stoked', 'built', 'widened', 'pressed', 'scrapped', 'traded', 'restocked', 'dexUp', 'bagUp', 'bossWin', 'rigUp', 'shelfUp']) Bus.on(k, () => { clearTimeout(saveSoon); saveSoon = setTimeout(store, 60); });
 addEventListener('pagehide', store);
 document.addEventListener('visibilitychange', () => { if (document.hidden) { store(); Cloud.leave(); } else { Cloud.back(); tick(); } });
 Cloud.build();

@@ -420,7 +420,7 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
 .closed .bar{width:150px;color:var(--soft)}.closed .bar::after{box-shadow:none;background:linear-gradient(#ffe9ad 0 4px,var(--moon) 4px) 0 0/calc(100%*var(--v,0)) 100% no-repeat var(--deep)}
 
 /* ── 고물상: 상점 판에서 진열대, 고물, 교환을 바꿔 본다 ── */
-#stalls button[hidden]{display:none}#stalls{grid-template-columns:repeat(var(--n,4),1fr);margin-bottom:9px}#stalls[hidden]{display:none}.n-stall{display:contents}
+#stalls button[hidden],#btnTest[hidden]{display:none}#stalls{grid-template-columns:repeat(var(--n,4),1fr);margin-bottom:9px}#stalls[hidden]{display:none}.n-stall{display:contents}
 .shop:not([data-nook=STALL]) :is(.n-stall,.recent,.nextsell),.shop:not([data-nook]) .nook{display:none}[data-nook=JUNK] .n-junk,[data-nook=TRADE] .n-trade,[data-nook=ASK] .n-ask{display:flex}
 .shop .nook{margin-top:3px}.shop .cells .slot{--cw:44px;--ch:52px}.shop .yield{margin-top:10px;grid-template:"card text text" 1fr "card clear btn" auto/54px auto 1fr;gap:3px 8px}
 .trader{display:flex;align-items:center;gap:9px;flex:none}.trader p{flex:1;min-width:0;color:var(--soft);line-height:17px}.trader p{white-space:nowrap}.trader b{display:block;color:#fff}.trader .key{flex:none;padding:0 8px}.trader .key:disabled{color:#a297c6}
@@ -752,7 +752,7 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
       <button type="button" class="key" id="btnSound" aria-pressed="true"><img class="px" id="icoSound" width="22" height="16" alt=""><span id="txtSound">사운드 ON</span></button>
       <input type="range" id="vol" min="0" max="100" step="5" aria-label="볼륨">
     </div>
-    <button type="button" class="key" id="btnTest" aria-expanded="false" aria-controls="test">테스트</button>
+    <button type="button" class="key" id="btnTest" hidden aria-expanded="false" aria-controls="test">테스트</button>
   </header>
 
   <section class="stage" id="stage" aria-label="탐험">
@@ -8638,7 +8638,10 @@ const Cloud = (() => {
  * 15. 테스트 도구와 시작
  *     신화 0.5%처럼 드문 연출을 바로 확인하기 위한 창. 게임 규칙에는 손대지 않는다.
  * ============================================================ */
+/** 주소 끝에 ?test 를 붙여 열었을 때만 단추가 보인다 */
 function buildTest() {
+  if (!/[?&]test(=|&|$)/.test(location.search)) return;
+  $('#btnTest').hidden = false;
   const opt = (list, first) => [`<option value="">${first}</option>`, ...list.map(([v, n]) => `<option value="${v}">${n}</option>`)].join('');
   const grades = GRADES.map(g => [g, GRADE[g].name]), types = Object.entries(ENCOUNTERS).map(([k, e]) => [k, e.name]);
   const box = $('#test');

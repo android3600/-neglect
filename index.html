@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="방치 카드">
 <!--
-  제작형 방치 카드 게임 · 기술 명세서 v1.0 · 1단계 + 광산·공방·슬롯 부품·조합대·텃밭과 부엌·펫룸·도시와 내 집·고물상
+  제작형 방치 카드 게임 · 기술 명세서 v1.0 · 1단계 + 광산·공방·슬롯 부품·조합대·텃밭과 부엌·펫룸·도시와 내 집·고물상·도감
   외부 파일 없이 이 HTML 하나로 실행된다. 그림은 코드로 찍은 도트, 소리는 Web Audio 합성.
   그림체와 색은 고양이 타자게임(typing)의 도트 카드를 따랐다.
 
@@ -79,7 +79,7 @@ img,canvas{display:block}
 .key{display:flex;align-items:center;gap:7px;height:30px;padding:0 10px;background:var(--lift);color:#fff;white-space:nowrap;box-shadow:0 3px 0 #120e1f}
 .key:active{transform:translateY(2px);box-shadow:0 1px 0 #120e1f}
 .key[aria-expanded=true]{background:var(--moon);color:var(--ink)}
-.sound{display:flex;align-items:center;gap:10px}#btnCloud{margin-left:auto}
+.sound{display:flex;align-items:center;gap:10px}#btnDex{position:relative;margin-left:auto}#btnDex img{flex:none}#btnDex.todo::before{content:'';position:absolute;right:-2px;top:-2px;width:8px;height:8px;background:var(--moon);box-shadow:0 0 0 2px var(--deep)}
 #btnSound[aria-pressed=false]{color:var(--soft)}
 input[type=range]{appearance:none;-webkit-appearance:none;width:96px;height:24px;margin:0;background:none;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:6px;background:linear-gradient(var(--moon),var(--moon)) 0/var(--v,60%) 100% no-repeat #4d4470}
@@ -464,6 +464,20 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
 .cloud .say{min-height:17px;margin:9px 0;text-align:center;color:var(--moon)}
 .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.pad button{height:42px;font:var(--f15);color:#fff;background:var(--lift);box-shadow:0 3px 0 #120e1f}.pad button:active{transform:translateY(2px);box-shadow:0 1px 0 #120e1f}
 .pad .sub{font:var(--f12);color:var(--soft);background:var(--deep)}.pad.wait{opacity:.45;pointer-events:none}
+/* ── 도감: 위에 펼치는 책 ── */
+.dex{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:14px;background:#120e1fd9}.dex[hidden]{display:none}
+.tome{display:flex;flex-direction:column;width:min(660px,100%);height:min(600px,100%);padding:12px 14px;background:var(--night);box-shadow:0 0 0 3px var(--moon),0 8px 0 3px #0007}.tome:focus{outline:0}
+.tome>header{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex:none}.tome h2{font:var(--f15);color:#fff}.tome header p{margin-right:auto;color:var(--soft)}.tome header b{color:var(--moon)}
+#dexPages{grid-template-columns:repeat(8,1fr)}#dexPages .todo::before{content:'';position:absolute;right:3px;top:3px;width:6px;height:6px;background:var(--moon)}
+.prize{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;margin:11px 0 10px;flex:none;color:var(--soft)}.prize b{display:block;font:var(--f15);color:#fff}.prize em{color:var(--moon)}.prize p{line-height:18px}.prize .sellbar{grid-column:1/-1;margin:3px 0 0}
+.leafs{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:8px;align-content:start;overflow:hidden auto;padding:3px;scrollbar-width:thin;scrollbar-color:#6c63a0 transparent;overscroll-behavior:contain}
+.leafs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px 3px 8px;background:var(--deep);color:#fff}.leafs [aria-pressed=true]{box-shadow:0 0 0 3px var(--moon)}.leafs b{white-space:nowrap}
+.pic{display:grid;place-items:center;width:60px;height:46px;background:var(--gw);box-shadow:inset 0 0 0 3px var(--g)}.pic img{width:32px;height:32px;object-fit:contain;image-rendering:pixelated}.dark .pic{background:var(--night);box-shadow:inset 0 0 0 2px var(--line)}.dark b{color:#8f86b3}
+.feet{display:flex;gap:3px}.feet i{width:10px;height:8px;background:#4a4268;-webkit-mask:var(--paw) 0 0/10px 8px no-repeat;mask:var(--paw) 0 0/10px 8px no-repeat}.feet [data-g]{background:var(--g)}.feet [data-g=NORMAL]{background:#c3bfb8}
+.leafs .new::after{content:'N';position:absolute;right:3px;top:3px;padding:0 4px;background:var(--moon);color:var(--ink);line-height:14px}
+.dexsay{flex:none;min-height:36px;margin-top:9px;color:var(--soft);line-height:18px;word-break:keep-all}.dexsay b{color:#fff}
+@media (max-width:599px),(max-height:480px){.dex{padding:8px}.tome{padding:9px 10px;height:100%}.tome>header{margin-bottom:8px}#dexPages{grid-template-columns:repeat(4,1fr)}#dexPages button{height:30px}.prize{margin:9px 0 8px}.leafs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.leafs b{letter-spacing:-.5px}.dexsay{margin-top:6px}}
+@media (max-height:480px){#dexPages{grid-template-columns:repeat(8,1fr)}.tome{width:100%;padding:7px 10px}.tome>header{margin-bottom:5px}.prize{margin:6px 0;gap:3px 12px}.prize .btn{min-height:28px;margin-bottom:4px}.leafs{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}.dexsay{min-height:18px;margin-top:4px}.dexsay br{display:none}}
 /* 이어 할 기록을 고르거나, 다른 곳에서 이어서 하고 있을 때 */
 .gate{position:fixed;inset:0;z-index:75;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;overflow:auto;padding:16px;background:#120e1fd9}.gate[hidden]{display:none}.gate>div:focus{outline:0}
 .gate>div{width:max-content;max-width:100%;padding:18px 18px 20px;text-align:center;background:var(--night);box-shadow:0 0 0 3px var(--moon),0 8px 0 3px #0007}
@@ -474,8 +488,8 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
 
 /* ── 좁은 PC·태블릿 ── */
 @media (max-width:1449px){.track .lk{display:none}}
-@media (min-width:1240px) and (max-width:1319px),(min-width:2200px){.sound input[type=range]{width:60px}}   /* 해금 비용이 다 보이게 */
-@media (min-width:1240px) and (max-width:1579px),(min-width:2200px){#txtSound,#txtCloud{display:none}}
+@media (min-width:1240px) and (max-width:1319px),(min-width:2200px){.sound input[type=range]{width:52px}}   /* 해금 비용이 다 보이게 */
+@media (min-width:1240px) and (max-width:1579px),(min-width:2200px){#txtSound,#txtCloud,#btnDex span{display:none}}
 @media (max-width:1239px){.track li:not(.next){display:none}.track i{display:inline}}
 @media (max-width:1180px) and (min-width:821px) and (min-height:481px){
   .stage{grid-template-columns:auto auto minmax(200px,1fr) auto}.note{grid-column:1/-1;flex-direction:row;align-items:center;height:56px;padding:4px 10px}.log{height:36px}
@@ -695,6 +709,7 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
 @media (max-height:480px) and (max-width:599px){.space{display:none}.home .pot .slot{--cw:33px}.spot .slot{--cw:50px}.spot .c-win img,.oven img,.spot .ph img{width:32px;height:32px;margin:-24px 0 0 -16px}#btnNest{padding:0 2px}}
 @media (max-width:389px){#btnTool{font:var(--f12)}.toolopts{gap:0;justify-content:space-between}.toolopts .tiny{--cw:37px}.pity>span{display:none}[data-n='3'] .reel{width:35px}[data-n='3'] .strip img{width:35px;padding:4px 1px 16px 2px}[data-n='3'].machine{gap:2px;padding:3px}}
 @media (max-width:430px){.key span{display:none}input[type=range]{width:54px}}
+@media (max-width:389px){#vol{display:none}}   /* 도감 단추가 들어오면서 자리가 없다. 켜고 끄기는 남는다 */
 @media (max-width:374px){.equips{gap:2px}.note{gap:0 4px}}
 /* 눕힌 휴대폰: 번호판을 글 옆에 놓는다 */
 @media (max-height:480px){.cloud{width:min(420px,calc(100vw - 20px))}.cloud:has(.pad){display:grid;grid-template:"t p" auto "s p" auto "d p" auto "m p" 1fr/1fr 186px;gap:0 14px}.cloud[hidden]{display:none}
@@ -712,6 +727,7 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
     <h1><img class="px" data-spr="bigpaw" width="28" height="20" alt="">제작형 방치 카드 게임</h1>
     <p class="gold" id="gold"><img class="px" data-spr="coin" width="24" height="24" alt=""><b id="goldNum">0</b><span>G</span></p>
     <ol class="track" id="track" aria-label="골드 해금 순서"></ol>
+    <button type="button" class="key" id="btnDex" aria-expanded="false" aria-controls="dex" aria-label="도감"><img class="px" data-spr="dexbook" width="22" height="22" alt=""><span>도감</span></button>
     <button type="button" class="key" id="btnCloud" aria-expanded="false" aria-controls="cloud"><img class="px" id="icoCloud" width="26" height="14" alt=""><span id="txtCloud">저장</span></button>
     <div class="sound">
       <button type="button" class="key" id="btnSound" aria-pressed="true"><img class="px" id="icoSound" width="22" height="16" alt=""><span id="txtSound">사운드 ON</span></button>
@@ -915,6 +931,15 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
 
 <aside class="test" id="test" aria-label="테스트 도구" hidden></aside>
 <aside class="test cloud" id="cloud" aria-label="서버 저장" hidden></aside>
+<div class="dex" id="dex" role="dialog" aria-modal="true" aria-labelledby="dexT" hidden>
+  <div class="tome" tabindex="-1">
+    <header><h2 id="dexT">도감</h2><p id="dexAll"></p><button type="button" class="key" id="btnDexEnd">닫기</button></header>
+    <div class="modes" id="dexPages" role="group" aria-label="도감 쪽"></div>
+    <div class="prize"><p><b id="dexName"></b><span id="dexNow"></span></p><button type="button" class="btn" id="btnPrize"></button><div class="sellbar" id="dexBar"><i></i></div></div>
+    <div class="leafs" id="dexGrid" role="group" aria-label="도감 칸"></div>
+    <p class="dexsay" id="dexSay" aria-live="polite"></p>
+  </div>
+</div>
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT" hidden><div tabindex="-1"></div></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="flash" aria-hidden="true"></div>
@@ -1221,6 +1246,20 @@ const TRADE = {
     furniture: { weight: 14, pay: 4, qty: 1 },
     egg:       { weight: 10, pay: 5, qty: 1 },
   },
+};
+
+/* 도감 [임의]. 한 번이라도 손에 넣은 등급(고양이는 지나온 등급, 몬스터는 이긴 등급)에 발자국이 찍힌다.
+   쪽마다 발자국이 DEX_STEPS 만큼 차면 보상을 한 단계씩 받는다. 효과 = v × 받은 단계 */
+const DEX_STEPS = [0.1, 0.25, 0.45, 0.7, 1];
+const DEX = {
+  mat:  { name: '재료',   ids: ['wood', 'ore', 'gem', 'food_mat', 'scrap', 'cloth', 'junk', ...Object.keys(CROPS)], key: 'appLuck', v: 0.02, text: '희귀 이상 감정' },
+  gear: { name: '장비',   ids: Object.keys(EQUIPS),       key: 'atkPct',     v: 0.02, text: '공격' },
+  opt:  { name: '옵션',   ids: Object.keys(OPTION_KINDS), key: 'reelRare',   v: 0.03, text: '희귀 품목' },
+  dish: { name: '요리',   ids: Object.keys(DISHES),       key: 'hpPct',      v: 0.02, text: '최대 HP' },
+  skin: { name: '스킨',   ids: Object.keys(SKINS),        key: 'price',      v: 0.01, text: '판매가' },
+  furn: { name: '가구',   ids: Object.keys(FURNITURE),    key: 'sell',       v: 0.02, text: '판매 확률' },
+  cat:  { name: '고양이', ids: Object.keys(PETS),         key: 'exploreCut', v: 0.01, text: '탐험 시간', minus: 1 },
+  mon:  { name: '몬스터', ids: Object.keys(MONSTERS),     key: 'encLuck',    v: 0.02, text: '희귀 이상 조우' },
 };
 
 /* ============================================================
@@ -3642,6 +3681,19 @@ const ART = {
     '.KhKttttKgK.',
     '.KhKttttKgK.',
     '.KKKKKKKKKK.' ] },
+  dexbook: { pal: { r: '#cf3a57', q: '#8c1f35', w: '#f6eedc', d: '#d6c8ae' }, px: [
+    '.KKKKKKKKKK.',
+    'KqrrrrrrrrrK',
+    'KqrrrrrrrrrK',
+    'KqrrYrrYrrrK',
+    'KqrrYYYYrrrK',
+    'KqrrYKYKrrrK',
+    'KqrrYYYYrrrK',
+    'KqrrrrrrrrrK',
+    'KqKKKKKKKKKK',
+    'KKwwwwwwwwK.',
+    'KqddddddddK.',
+    '.KKKKKKKKKKK' ] },
   sofa: { pal: { q: '#8c1f35', g: '#8a5a34' }, px: [
     '..KKKKKKKK..',
     '.KrRRRRrrrK.',
@@ -3917,6 +3969,7 @@ const ART = {
   s_SHOP: { shadow: 1, like: 'coin' },
   s_FURNITURE: { shadow: 1, like: 'cattower' },
 };
+for (const id of [...Object.keys(OPTION_KINDS), ...Object.keys(MONSTERS), ...Object.keys(EQUIPS), ...Object.keys(SKINS)]) ART[`s_${id}`] ||= { shadow: 1, like: id };   // 도감의 아직 못 찾은 것
 for (const id in FURNITURE) ART[`s_${id}`] = { shadow: 1, like: id };
 /* 걷기: 서 있는 치즈냥에서 다리만 바꾼 세 장 (벌리고 → 모으고 → 반대쪽 벌리고 → 모으고) */
 Object.entries({
@@ -4008,7 +4061,7 @@ const Sprite = (() => {
  *    화면·소리는 Bus 이벤트를 듣고 따라온다.
  * ============================================================ */
 const SAVE_KEY = 'idle-card-proto-v1';
-const SAVE_VER = 10;                // 카드 종류나 장소, 칸이 늘 때마다 1 올린다. 서버 기록의 수가 더 크면 읽지 않고 새로고침을 권한다
+const SAVE_VER = 11;                // 카드 종류나 장소, 칸이 늘 때마다 1 올린다. 서버 기록의 수가 더 크면 읽지 않고 새로고침을 권한다
 let S;                              // 저장되는 게임 상태 전부
 let rng = Math.random;
 let quiet = false;                  // 탭이 가려진 동안 밀린 시간을 몰아서 계산할 때 true
@@ -4048,6 +4101,7 @@ const newState = () => withPlace({
   join: { cells: Array(PLANKS).fill(null), pin: null },                  // 목공 칸과 펼쳐 둔 조합법
   /* 고물상. mode: 상점에서 볼 곳, cells: 기계 칸, deals: 장사꾼의 물건, t: 물건을 바꾼 뒤 흐른 시간 */
   junk: { mode: 'STALL', cells: Array(JUNK.cells).fill(null), deals: [], t: 0 },
+  dex: { seen: { cheese_cat: 1 }, got: {} },   // 도감. seen: 찾은 등급(1 일반, 2 희귀, 4 에픽, 8 전설, 16 신화의 합), got: 쪽마다 받은 보상 단계
   unlocked: {}, book: {},           // book: 만들어 본 장비 (종류, 종류__등급)
   buffs: [],
   pity: { encounter: { LEGENDARY: 0, MYTHIC: 0 }, appraise: { LEGENDARY: 0, MYTHIC: 0 } },   // 조우용과 감정용을 분리
@@ -4119,7 +4173,36 @@ const stackKey = c => c.type === 'RAW' ? c.item_id : c.stackable ? `${c.item_id}
 const isEquip = c => ['WEAPON', 'ARMOR', 'ACCESSORY'].includes(c.type);
 const isOption = c => c.type in OPTION_DUR;
 
+/* ── 도감 ── */
+const DEX_PAGE = Object.fromEntries(Object.entries(DEX).flatMap(([p, d]) => d.ids.map(id => [id, p])));
+const dexBits = (id, s = S) => GRADES.filter((g, r) => (s.dex.seen[id] || 0) >> r & 1).length;
+/** 발자국을 찍는다. upto: 그 아래 등급까지 모두 (고양이) */
+function dexMark(id, grade, upto) {
+  if (!grade || !(id in DEX_PAGE)) return;
+  const was = S.dex.seen[id] || 0, bit = 1 << rankOf(grade), now = was | (upto ? bit * 2 - 1 : bit); if (now === was) return;
+  S.dex.seen[id] = now; Bus.emit('found', id, grade, !was); touch();
+}
+const dexCount = p => total(DEX[p].ids, id => dexBits(id)), dexSize = p => DEX[p].ids.length * GRADES.length;
+/** 다음 단계까지 채워야 하는 발자국 수. 다 받았으면 null */
+const dexNeed = p => { const k = DEX_STEPS[S.dex.got[p] || 0]; return k ? Math.ceil(dexSize(p) * k) : null; };
+const dexReady = p => dexNeed(p) != null && dexCount(p) >= dexNeed(p);
+const dexPower = key => total(Object.keys(DEX), p => DEX[p].key === key ? DEX[p].v * (S.dex.got[p] || 0) : 0);
+/** 보상 한 단계 받기 */
+function dexClaim(p) {
+  if (!DEX[p] || !dexReady(p)) return false;
+  S.dex.got[p] = (S.dex.got[p] || 0) + 1; Bus.emit('dexUp', p, S.dex.got[p]); touch(); return true;
+}
+/** 도감이 없던 저장본: 가진 카드와 만들어 본 것, 만난 고양이로 채운다 */
+function dexFill(g) {
+  const put = (id, grade, upto) => { if (id in DEX_PAGE && GRADES.includes(grade)) g.dex.seen[id] = (g.dex.seen[id] || 0) | (upto ? (2 << rankOf(grade)) - 1 : 1 << rankOf(grade)); };
+  const walk = x => { if (!x || typeof x !== 'object') return; if (x.item_id && x.type && x.type !== 'PET') put(x.item_id, x.grade); Object.values(x).forEach(walk); };
+  for (const k of ['inv', 'pet', 'places', 'machine', 'tool', 'forge', 'shop', 'work', 'pot', 'sew', 'home', 'join']) walk(g[k]);
+  for (const k in g.book) put(...k.split('__'));
+  for (const c of Object.values(g.room.cats)) put(c.item_id, c.grade, true);
+}
+
 function addCard(c) {
+  dexMark(c.item_id, c.grade);
   const k = stackKey(c), have = S.inv[k];
   if (have && c.stackable) have.qty += c.qty; else S.inv[k] = c;
   Bus.emit('gain', k); touch();
@@ -4140,7 +4223,7 @@ const optPower = c => OPTION_KINDS[c.item_id].v * GRADE[c.grade].stat;
 /** 꽂혀 있는 모든 옵션과 버프, 고양이, 스킨, 방에 놓은 가구에서 같은 효과를 합연산한다 */
 function effect(key) {
   const cards = [...S.place.slots, ...S.machine.slots, ...S.tool.slots, ...PET_SLOTS.flatMap(t => S.pet.slots[t]?.slots || [])];
-  return total(cards.filter(c => c && OPTION_KINDS[c.item_id]?.key === key), optPower) + total(S.buffs, b => b[key] || 0) + mealPower(key)
+  return total(cards.filter(c => c && OPTION_KINDS[c.item_id]?.key === key), optPower) + total(S.buffs, b => b[key] || 0) + mealPower(key) + dexPower(key)
     + (PETS[S.pet.item_id].key === key ? traitPower(S.pet) : 0) + (S.pet.slots.SKIN && SKINS[S.pet.slots.SKIN.item_id].key === key ? skinPower(S.pet.slots.SKIN) : 0) + homePower(key);
 }
 /** 고양이 특기, 스킨, 가구 효과의 세기 */
@@ -4289,7 +4372,7 @@ function petTurn(f, m) {
   f.round++; m.hp = Math.max(0, m.hp - dmg);
   Bus.emit('petAttack', dmg, m); touch();
   if (m.hp > 0) { f.counter = true; return; }
-  S.stat.win++; Bus.emit('win', f.enc); wear('ACCESSORY'); go('SLOT_MACHINE');   // 장신구는 전투 한 번에 1
+  dexMark(m.id, f.enc.grade); S.stat.win++; Bus.emit('win', f.enc); wear('ACCESSORY'); go('SLOT_MACHINE');   // 장신구는 전투 한 번에 1
 }
 function monsterTurn(f, m) {
   S.pet.hp = Math.max(0, S.pet.hp - m.atk);
@@ -4646,7 +4729,7 @@ function hatch() {
   else if (rankOf(egg.grade) > rankOf(had.grade)) { had.grade = egg.grade; out.up = true; }     // 더 높은 등급으로 태어나면 그 등급이 된다
   else if (!heartNeed(had)) addCard(Cards.raw('gem', out.gift = MUTATE.gemQty[rankOf(egg.grade)]));   // 신화보다 높은 등급은 없으니 보석을 물어다 준다
   else if (++had.hearts >= heartNeed(had)) { had.hearts = 0; had.grade = GRADES[rankOf(had.grade) + 1]; out.up = true; }
-  out.cat = catOf(id);
+  out.cat = catOf(id); dexMark(id, out.cat.grade, true);
   if (isOut(id) && S.pet.grade !== out.cat.grade) { const before = petStats().maxHp; S.pet.grade = out.cat.grade; if (S.fsm.state !== 'RESTING') S.pet.hp += Math.max(0, petStats().maxHp - before); }
   Bus.emit('hatched', out); touch(); return out;
 }
@@ -5088,6 +5171,7 @@ const Save = {
     const base = newState(), { place, ...rest } = s;         // 첫 버전 저장본에는 산 하나만 place 로 들어 있다
     const g = withPlace({ ...base, ...rest, pet: { ...base.pet, ...s.pet, slots: { ...base.pet.slots, ...s.pet?.slots } }, lens: { ...base.lens, ...s.lens }, forge: s.forge?.cells ? s.forge : base.forge, stat: { ...base.stat, ...s.stat }, work: { ...base.work, ...s.work }, room: { ...base.room, ...s.room }, home: { ...base.home, ...s.home }, junk: { ...base.junk, ...s.junk },
       places: { ...base.places, ...(place ? { mountain: place } : null), ...s.places } });
+    g.dex = { seen: { ...s.dex?.seen }, got: { ...s.dex?.got } }; if (!s.dex) dexFill(g);
     if (!s.forge?.cells) for (const c of Object.values(s.forge || {})) if (c?.qty) { const k = stackKey(c); if (g.inv[k]) g.inv[k].qty += c.qty; else g.inv[k] = c; }   // 예전 대장간 칸의 재료는 인벤토리로
     if (s.age == null) g.age = g.act = g.stat.met * 10800;   // 시간을 세기 전의 저장본은 조우 한 번을 10.8초로 어림한다
     return g;
@@ -6071,6 +6155,7 @@ function buildUI() {
   $('#heap').onclick = e => { const b = e.target.closest('button'); if (b) loadJunk(b.dataset.pin); };
   $('#btnJunk').onclick = runJunk; $('#btnDump').onclick = clearJunk; $('#btnReroll').onclick = reroll;
   $('#deals').onclick = e => { const b = e.target.closest('[data-deal]'); if (b) trade(+b.dataset.deal); };
+  Dex.build();
   $('#btnTool').onclick = upgradeTool;
   $('#filters').innerHTML = Object.entries(FILTERS).map(([k, f]) => `<button type="button" data-k="${k}" aria-pressed="${k === filter}">${f.name}</button>`).join('');
   $('#filters').onclick = e => { const b = e.target.closest('button'); if (b) setFilter(b.dataset.k); };
@@ -6594,6 +6679,51 @@ function renderJunk() {
     return `<div class="deal${d.done ? ' done' : ''}" data-g="${d.grade}"><span class="ware">${imgOf(...spriteOf(d))}</span><p><b>${GRADE[d.grade].name} ${name}</b><span>${dealText(d)}</span></p><span class="cost${ok || d.done ? '' : ' lack'}" title="${cost}">${imgOf('junk', rankOf(d.grade))}<b>${Math.min(have, 99)}</b>/${d.pay}</span><button type="button" class="btn" data-deal="${i}" aria-label="${GRADE[d.grade].name} ${name}, ${cost} ${d.pay}장"${ok ? '' : ' disabled'}>${d.done ? '끝' : '교환'}</button></div>`; }).join(''));
 }
 
+/* ── 도감: 화면 위에 펼치는 책 ── */
+const Dex = (() => {
+  const box = $('#dex'), news = new Set(); let page = 'mat', pickId = null, back = null;
+  const nameOf = id => ITEMS[id]?.raw || (EQUIPS[id] || OPTION_KINDS[id] || DISHES[id] || SKINS[id] || FURNITURE[id] || PETS[id] || MONSTERS[id]).name;
+  const list = a => a.join(', ');
+  /** 어디서 얻는지 */
+  function hint(id) {
+    const p = DEX_PAGE[id], spots = k => Object.values(PLACES).filter(x => x[k][id]).map(x => x.name), tail = open => open ? '' : ' (아직 잠겨 있어요)';
+    return p === 'mon' ? `${list(spots('monsters'))}에 나타나요. 이기면 찍혀요` : p === 'cat' ? '펫룸에서 알을 부화하면 만나요' : p === 'dish' ? `부엌에서 요리해요${tail(yardOpen())}` : p === 'skin' ? `펫룸의 꾸미기에서 만들어요${tail(roomOpen())}`
+      : p === 'furn' ? `내 집의 목공에서 만들어요${tail(homeOpen())}` : p === 'opt' ? '공방에서 만들거나 옵션 원석을 감정하면 나와요' : p === 'gear' ? `대장간에서 만들어요${tail(bookOf('cell').includes(id))}`
+      : id in CROPS ? `텃밭에서 길러요${tail(yardOpen())}` : id === 'junk' ? `고물상에서 분해하면 나와요${tail(junkOpen())}` : `${list(spots('reel'))}에서 주워 와요`;
+  }
+  const perk = (d, n) => `${d.text} <em>${d.minus ? '-' : '+'}${pct(d.v * n, 1)}</em>`;
+  function render() {
+    const ready = Object.keys(DEX).some(dexReady), btn = $('#btnDex'); btn.classList.toggle('todo', ready);
+    if (box.hidden) return;
+    const d = DEX[page], n = dexCount(page), need = dexNeed(page), got = S.dex.got[page] || 0, go = $('#btnPrize'), sum = total(Object.keys(DEX), dexCount), all = total(Object.keys(DEX), dexSize);
+    setHTML($('#dexAll'), `발자국 <b>${sum}</b>/${all}`);
+    $$('#dexPages button').forEach(b => { const p = b.dataset.page; b.setAttribute('aria-pressed', p === page); b.classList.toggle('todo', dexReady(p) && p !== page); });
+    setHTML($('#dexName'), `${d.name} <em>${n}</em>/${dexSize(page)}`);
+    setHTML($('#dexNow'), need == null ? `${perk(d, got)} 보상을 모두 받았어요` : `${got ? `지금 ${perk(d, got)}, ` : ''}${need}개면 ${perk(d, got + 1)}`);
+    setText(go, need == null ? '완성' : '보상 받기'); go.disabled = !dexReady(page);
+    $('#dexBar').style.setProperty('--v', need == null ? 1 : Math.min(1, n / need));
+    setHTML($('#dexGrid'), d.ids.map(id => {
+      const bits = S.dex.seen[id] || 0, top = GRADES.findLastIndex((g, r) => bits >> r & 1), known = bits > 0, name = nameOf(id), art = page === 'cat' ? known ? catArt(id, 'sit') : `s_${id}` : known ? id : `s_${id}`, rank = !known || page === 'cat' || page === 'mon' ? null : top;
+      return `<button type="button" data-id="${id}" data-g="${known ? GRADES[top] : 'RAW'}" class="${known ? '' : 'dark'}${news.has(id) ? ' new' : ''}" aria-pressed="${id === pickId}" aria-label="${known ? name : '아직 못 찾은 것'}, 다섯 등급 중 ${dexBits(id)}"><span class="pic">${imgOf(art, rank)}</span><b>${known ? name : '???'}</b><span class="feet">${GRADES.map((g, r) => `<i${bits >> r & 1 ? ` data-g="${g}"` : ''}></i>`).join('')}</span></button>`; }).join(''));
+    const bits = pickId ? S.dex.seen[pickId] || 0 : 0, left = GRADES.filter((g, r) => !(bits >> r & 1)).map(g => GRADE[g].name);
+    setHTML($('#dexSay'), !pickId ? '손에 넣은 등급마다 발자국이 찍혀요. 칸을 누르면 얻는 곳이 나와요' : `<b>${bits ? nameOf(pickId) : '???'}</b> ${left.length ? `${hint(pickId)}${bits ? ` <br>남은 등급: ${list(left)}` : ''}` : '다섯 등급을 모두 찾았어요!'}`);
+  }
+  function show(p) { if (p) page = p; pickId = null; if (box.hidden) back = document.activeElement; box.hidden = false; $('#btnDex').setAttribute('aria-expanded', true); render(); $('#dexGrid').scrollTop = 0; $('.tome').focus({ preventScroll: true }); Sfx.play('ui'); }
+  function close() { if (box.hidden) return; for (const id of DEX[page].ids) news.delete(id); box.hidden = true; $('#btnDex').setAttribute('aria-expanded', false); back?.focus?.({ preventScroll: true }); }
+  function build() {
+    $('#dexPages').innerHTML = Object.entries(DEX).map(([k, d]) => `<button type="button" data-page="${k}">${d.name}</button>`).join('');
+    $('#dexPages').onclick = e => { const b = e.target.closest('button'); if (!b) return; for (const id of DEX[page].ids) news.delete(id); show(b.dataset.page); };
+    $('#dexGrid').onclick = e => { const b = e.target.closest('button'); if (!b) return; pickId = pickId === b.dataset.id ? null : b.dataset.id; news.delete(b.dataset.id); Sfx.play('pick'); render(); };
+    $('#btnPrize').onclick = () => dexClaim(page); $('#btnDexEnd').onclick = close; $('#btnDex').onclick = () => box.hidden ? show(Object.keys(DEX).find(dexReady)) : close();
+    box.addEventListener('click', e => { if (e.target === box) close(); });
+    box.addEventListener('keydown', e => {
+      e.stopPropagation(); if (e.key === 'Escape') return close(); if (e.key !== 'Tab') return;
+      const f = $$('button:not(:disabled)', box), end = e.shiftKey ? f[0] : f.at(-1); if (document.activeElement === end || e.shiftKey && document.activeElement === $('.tome')) { e.preventDefault(); (e.shiftKey ? f.at(-1) : f[0]).focus(); }
+    });
+  }
+  return { build, render, show, close, nameOf, news, get shown() { return !box.hidden; }, get page() { return page; } };
+})();
+
 const World = (() => {
   const box = $('#map');
   const go = id => { if (!placeOpen(id)) return tryUnlock(id); if (id !== S.at || S.going) travel(id); close(); Drag.clear(); };
@@ -6820,6 +6950,8 @@ function guide() {
   const wide = homeOpen() && S.home.slots.every(Boolean) && HOUSE[S.home.level + 1];
   if (wide && S.gold >= wide.cost && furnInv().some(c => twinOf(c) < 0)) return tip(['방을 넓히면 가구를 더 놓을 수 있어요.', `내 집에서 ${fmt(wide.cost)}G로 넓혀요`], ['방을 넓히면 가구를 더 놓을 수 있어요.', '', '내 집', () => openHome('HOUSE')]);
   if (roomOpen() && S.fsm.state === 'RESTING') { const t = `${me}이 쉬는 중이에요.`; return tip([t, '위쪽 펫 카드를 누르면 쓰다듬어 줘요. 조금 더 빨리 나아요'], [t, '쓰다듬으면 더 빨리 나아요', '쓰다듬기', () => pat(S.pet.item_id)]); }
+  const prize = Object.keys(DEX).find(dexReady);
+  if (prize) { const d = DEX[prize], t = `도감 보상을 받을 수 있어요.`, more = `${d.name} 쪽: ${d.text} <em>${d.minus ? '-' : '+'}${pct(d.v, 1)}</em>`; return tip([t, more], [t, more, '도감', () => Dex.show(prize)]); }
   if (yardOpen() && !S.stat.harvested && !S.inv.seed && S.garden.plots.every(c => !c)) return tip([S.at === 'mountain' ? '이제 산에서 씨앗이 나와요.' : '씨앗은 산에서만 나와요.', '감정한 씨앗을 텃밭에 심어 보세요'], [S.at === 'mountain' ? '이제 산에서 씨앗이 나와요.' : '씨앗은 산에서만 나와요.', '감정해서 텃밭에 심어 보세요']);
   if (roomOpen() && !S.stat.hatched && !S.room.egg) return tip(['이제 산과 광산에서 가끔 알이 나와요.', '감정한 알을 둥지에 놓고 화로에 불을 때세요'], ['이제 산과 광산에서 알이 나와요.', '감정해서 둥지에 놓아 보세요']);
   if (!S.unlocked.shop && S.inv.gold_pouch) return tip(['골드 주머니를 돋보기로 감정해 보세요.', `${UNLOCKS[0].cost}G가 모이면 상점을 열 수 있어요`], ['골드 주머니를 감정해 보세요.', `${UNLOCKS[0].cost}G가 모이면 상점이 열려요`, '감정', send(S.inv.gold_pouch, 'lens', 'lens')]);
@@ -6870,7 +7002,7 @@ let dirty = true;
 Bus.on('dirty', () => { dirty = true; });
 function render() {
   dirty = false;
-  renderInv(); renderPet(); renderLens(); renderForge(); renderWork(); renderGarden(); renderRoom(); renderHome(); renderShop(); renderJunk(); renderTabs(); renderInfo(); World.render();
+  renderInv(); renderPet(); renderLens(); renderForge(); renderWork(); renderGarden(); renderRoom(); renderHome(); renderShop(); renderJunk(); Dex.render(); renderTabs(); renderInfo(); World.render();
   Enc.update();
   Drag.refresh();
 }
@@ -7262,6 +7394,14 @@ show('widened', () => {
   Sfx.play('widen'); Fx.quake(); Fx.flash('#ffe9ad');
   if (p.w) { Fx.burst(p.x, p.y, 50, { colors: ['#302949', '#5c5478', '#b57b46', '#ffd25e'], v: 340, life: 0.9, size: [2, 5], w: p.w, h: p.h }); Fx.burst(p.x, p.y, 24, { colors: ['#ffd25e', '#ffffff'], kind: 'star', v: 280, life: 1, w: p.w, h: p.h }); }
   const t = `방이 넓어졌어요! 가구 ${S.home.slots.length}개, 공간 ${roomSize()}`; toast(t); log(t, 'LEGENDARY');
+});
+
+/* 도감 */
+Bus.on('found', id => { if (!quiet) Dex.news.add(id); });
+show('found', (id, grade, first) => { const r = rankOf(grade); if (first || r >= 3) log(`도감에 ${GRADE[grade].name} ${josa(DEX_PAGE[id] === 'mat' ? ITEMS[id].names[r] : Dex.nameOf(id), '이', '가')} 새로 올랐어요`, grade); });
+show('dexUp', (p, n) => {
+  render(); const d = DEX[p], q = Fx.center($('#btnPrize')), t = `${d.name} 도감 ${n}단계! ${d.text} ${d.minus ? '-' : '+'}${pct(d.v * n, 1)}`;
+  Sfx.play('levelup', Math.min(4, n - 1)); if (q.w) Fx.burst(q.x, q.y, 34, { colors: ['#ffd25e', '#ffffff', '#ff8fa6'], kind: 'star', v: 280, life: 0.9 }); toast(t); log(t, 'LEGENDARY');
 });
 
 /* 고물상 */
@@ -7681,7 +7821,7 @@ const Drag = (() => {
   document.addEventListener('click', e => {
     if (muteClick) { muteClick = false; e.stopPropagation(); return; }
     if (World.shown && !e.target.closest('#map,[data-loc=place]')) World.close();
-    if (e.target.closest('button:not([data-drop]),.test,input') || small() && e.target.closest('#info')) return;
+    if (e.target.closest('button:not([data-drop]),.test,.dex,input') || small() && e.target.closest('#info')) return;
     if (e.target.closest('.tabs') && !sel) return;
     tap(e.target, e.clientX, e.clientY);
   });
@@ -8021,7 +8161,7 @@ function adopt(g) {
     S = g; Drag.clear(); render(); live();
   } catch { S = was; render(); return false; }
   goldShown = S.gold; setText($('#goldNum'), goldText(S.gold)); recent.length = sales.length = 0; $('#log').textContent = '';
-  Enc.hide(); World.close(); Machine.sync(); if (was.at !== S.at) Scene.go(was.at); if (S.fsm.enc) Enc.show(S.fsm.enc);
+  Enc.hide(); World.close(); Dex.close(); Machine.sync(); if (was.at !== S.at) Scene.go(was.at); if (S.fsm.enc) Enc.show(S.fsm.enc);
   $('#app').dataset.craft = 'forge'; $('#app').dataset.side = 'work'; setTab('lens'); paintWide(); fitRows(true); fitGarden(); Scene.resize();
   backlog = 0; clock = Date.now(); away = null; Save.write(); touch();
   return true;
@@ -8084,7 +8224,7 @@ const store = () => { if (!Cloud.stopped) Save.write(); };       // 다른 곳�
 setInterval(store, 3000);
 /* 되돌아가면 아까운 일은 바로 저장한다. 새로고침할 때는 마지막 저장이 늦게 닿을 수 있다 */
 let saveSoon = 0;
-for (const k of ['unlocked', 'forged', 'made', 'merged', 'upgraded', 'travel', 'cooked', 'harvested', 'ate', 'hatched', 'sewn', 'swapped', 'stoked', 'built', 'widened', 'pressed', 'scrapped', 'traded', 'restocked']) Bus.on(k, () => { clearTimeout(saveSoon); saveSoon = setTimeout(store, 60); });
+for (const k of ['unlocked', 'forged', 'made', 'merged', 'upgraded', 'travel', 'cooked', 'harvested', 'ate', 'hatched', 'sewn', 'swapped', 'stoked', 'built', 'widened', 'pressed', 'scrapped', 'traded', 'restocked', 'dexUp']) Bus.on(k, () => { clearTimeout(saveSoon); saveSoon = setTimeout(store, 60); });
 addEventListener('pagehide', store);
 document.addEventListener('visibilitychange', () => { if (document.hidden) { store(); Cloud.leave(); } else { Cloud.back(); tick(); } });
 Cloud.build();

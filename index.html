@@ -524,7 +524,7 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
   [data-gear=machine] #placeRow .slot:not(.fixed),[data-gear=place] #machineRow .slot:not(.fixed){display:none}
   .note>*{pointer-events:auto}
   .placerow{grid-column:2;padding-top:1px;gap:4px;align-self:start}#machineRow{grid-column:3}.placerow p{display:none}.pin::after{top:-4px}
-  .log{grid-column:1/-1;height:17px;flex:none;margin-top:-2px}.log li:nth-child(n+2){display:none}
+  .log{grid-column:1/-1;height:17px;flex:none;margin-top:6px}.log li:nth-child(n+2){display:none}
   .stage{grid-template-rows:auto 48px 22px}
   /* 카드 머리줄은 없애고 등급표만 테두리 위에 얹는다 */
   .big .b-top{position:absolute;left:0;right:0;top:-10px;z-index:3;margin:0;height:14px;justify-content:center}.big .b-top span,.pet .b-top{display:none}.big .b-win{height:52px;margin:3px 5px 0}.bar::after{height:8px;margin-top:0}#petArt{width:60px;height:46px}
@@ -6621,7 +6621,8 @@ function fitRows(force) {
   };
   const high = innerHeight - grid.getBoundingClientRect().top - scrollY - num('padding-top') - num('padding-bottom') - num('min-height', getComputedStyle($('#info'))) - num('padding-bottom', getComputedStyle($('#matInv')));
   const wide = grid.clientWidth, room = wide - num('--edge') * 2, [rows, ch] = fit(high, num('--hmin'), num('--hmax')), [cols, cw] = fit(room, num('--wmin'), num('--wmax'));
-  const gx = cols > 1 ? Math.max(gap, Math.floor((room - cols * cw) / (cols - 1))) : gap, side = wide - cols * cw - (cols - 1) * gx;
+  // 쪽 사이의 여백 칸은 side - gx * 2 다. 음수가 되면 브라우저가 배치를 통째로 버리므로 사이를 그만큼만 벌린다
+  const gx = cols > 1 ? Math.max(gap, Math.floor(Math.min((room - cols * cw) / (cols - 1), (wide - cols * cw) / (cols + 1)))) : gap, side = wide - cols * cw - (cols - 1) * gx;
   const first = pageAt(grid) * Page.rows * Page.cols;                       // 보던 쪽의 첫 카드
   Object.assign(Page, { rows, cols, cw, gx, side }); grid._cols = '';
   for (const [k, v] of Object.entries({ '--rows': rows, '--ch': `${ch}px`, '--cw': `${cw}px`, 'column-gap': `${gx}px`, 'padding-left': `${side >> 1}px`, 'scroll-padding-left': `${side >> 1}px`, 'padding-right': `${side - (side >> 1)}px` })) grid.style.setProperty(k, v);

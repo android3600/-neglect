@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="방치 카드">
 <!--
-  제작형 방치 카드 게임 · 기술 명세서 v1.0 · 1단계 + 광산·공방·슬롯 부품·조합대·텃밭과 부엌·펫룸·도시와 내 집
+  제작형 방치 카드 게임 · 기술 명세서 v1.0 · 1단계 + 광산·공방·슬롯 부품·조합대·텃밭과 부엌·펫룸·도시와 내 집·고물상
   외부 파일 없이 이 HTML 하나로 실행된다. 그림은 코드로 찍은 도트, 소리는 Web Audio 합성.
   그림체와 색은 고양이 타자게임(typing)의 도트 카드를 따랐다.
 
@@ -291,7 +291,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 .cells .c-tag,.cells .c-name,.cells .c-qty,.cells .c-pips{display:none}.cells .c-win{left:2px;right:2px;top:2px;height:36px}.cells .c-dur{top:34px;left:3px;right:3px}.cells .c-paws{left:0;right:0;bottom:1px;justify-content:center}
 .cells .slot:not(.full){cursor:pointer}.hint-of::before{outline-color:#b9aede}.hint-of>.ph img{animation:beckon 1.6s steps(4) infinite}@keyframes beckon{50%{transform:translateY(-2px)}}.lack::before{outline-color:#8c4a5e}.lack>.ph img{opacity:.5;animation:none}
 .forge .yield,.garden .yield,.room .yield,.home .yield{margin-top:10px;grid-template:"card text text" 1fr "card clear btn" auto/54px auto 1fr;gap:3px 8px}
-#forgeOut,#potOut,#sewOut,#joinOut{--cw:54px;--ch:62px}:is(#forgeOut,#potOut,#sewOut,#joinOut) :is(.c-tag,.c-name,.c-paws,.c-pips,.c-qty){display:none}:is(#forgeOut,#potOut,#sewOut,#joinOut) .c-win{left:2px;right:2px;top:2px;height:38px}
+#forgeOut,#potOut,#sewOut,#joinOut,#junkOut{--cw:54px;--ch:62px}:is(#forgeOut,#potOut,#sewOut,#joinOut,#junkOut) :is(.c-tag,.c-name,.c-paws,.c-pips,.c-qty){display:none}:is(#forgeOut,#potOut,#sewOut,#joinOut,#junkOut) .c-win{left:2px;right:2px;top:2px;height:38px}
 .make-text{grid-area:text}.make-text em{color:#fff}.clear{grid-area:clear;padding:0 8px;color:var(--soft);background:var(--deep)}.clear[hidden]{display:none}
 /* 조합법: 재료가 모인 줄이 밝다 */
 .recipebook{display:flex;flex-direction:column;min-height:0;flex:0 1 auto;margin-top:10px}.recipebook h3{margin:0 0 4px;font:var(--f12);color:#a297c6;flex:none}
@@ -353,7 +353,7 @@ body.picking .modes .ok::after,body.picking .swap.ok::after{content:'';position:
 .snug .recipebook{margin-top:8px}.snug .book p,.grid2 .book b,.grid2 .recipebook h3{display:none}.grid2 .book{display:grid;grid-template-columns:1fr 1fr;gap:2px;align-content:start}.grid2 .book button{margin:0;gap:4px;padding:0 5px}
 
 /* ── 펫룸: 위의 단추로 둥지, 고양이, 꾸미기를 바꿔 본다 ── */
-#rooms{grid-template-columns:repeat(3,1fr)}#halls{grid-template-columns:repeat(2,1fr)}:is(#rooms,#halls) .todo::before{content:'';position:absolute;right:3px;top:3px;width:6px;height:6px;background:var(--moon)}
+#rooms{grid-template-columns:repeat(3,1fr)}#halls{grid-template-columns:repeat(2,1fr)}:is(#rooms,#halls,#stalls) .todo::before{content:'';position:absolute;right:3px;top:3px;width:6px;height:6px;background:var(--moon)}
 .nook{display:none;flex-direction:column;flex:1 1 auto;min-height:0;margin-top:11px}
 [data-nook=NEST] .n-nest,[data-nook=CATS] .n-cats,[data-nook=SEW] .n-sew,[data-nook=HOUSE] .n-house,[data-nook=JOIN] .n-join{display:flex}
 /* 둥지와 화로: 아래 막대는 따뜻해진 만큼과 남은 불 */
@@ -419,6 +419,19 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
 .closed b{font:var(--f15);color:#fff}
 .closed .bar{width:150px;color:var(--soft)}.closed .bar::after{box-shadow:none;background:linear-gradient(#ffe9ad 0 4px,var(--moon) 4px) 0 0/calc(100%*var(--v,0)) 100% no-repeat var(--deep)}
 
+/* ── 고물상: 상점 판에서 진열대, 고물, 교환을 바꿔 본다 ── */
+#stalls{grid-template-columns:repeat(3,1fr);margin-bottom:9px}#stalls[hidden]{display:none}.n-stall{display:contents}
+.shop:not([data-nook=STALL]) :is(.n-stall,.recent,.nextsell),.shop:not([data-nook]) .nook{display:none}[data-nook=JUNK] .n-junk,[data-nook=TRADE] .n-trade{display:flex}
+.shop .nook{margin-top:3px}.shop .cells .slot{--cw:44px;--ch:52px}.shop .yield{margin-top:10px;grid-template:"card text text" 1fr "card clear btn" auto/54px auto 1fr;gap:3px 8px}
+.trader{display:flex;align-items:center;gap:9px;flex:none}.trader p{flex:1;min-width:0;color:var(--soft);line-height:17px}.trader p{white-space:nowrap}.trader b{display:block;color:#fff}.trader .key{flex:none;padding:0 8px}.trader .key:disabled{color:#a297c6}
+.deals{display:grid;gap:7px;margin-top:10px}
+.deal{display:grid;grid-template:"ware text text" auto "ware cost btn" 30px/50px minmax(0,1fr) 76px;gap:4px 9px;align-items:center;padding:7px 8px 10px;background:var(--deep);color:var(--soft)}
+.ware{grid-area:ware;position:relative;display:grid;place-items:center;width:50px;height:58px;background:var(--gw);box-shadow:inset 0 0 0 3px var(--g)}.ware img{width:32px;height:32px;image-rendering:pixelated}
+.deal p{grid-area:text;min-width:0;line-height:16px;white-space:nowrap}.deal p b{display:block;overflow:hidden;text-overflow:ellipsis;color:#fff}.deal p em{color:#fff}
+.cost{grid-area:cost;display:flex;align-items:center;gap:3px;white-space:nowrap}.cost img{width:18px;height:18px;padding:1px;background:var(--gw);image-rendering:pixelated}.cost b{color:var(--moon)}.cost.lack b{color:#ff8fa6}
+.deal .btn{grid-area:btn;min-height:28px;padding:0 6px}.done{opacity:.5}
+@media (min-width:821px) and (max-height:899px){.deals{gap:5px;margin-top:7px}.deal{grid-template:"ware text text" auto "ware cost btn" 26px/42px minmax(0,1fr) 70px;gap:2px 8px;padding:4px 7px 7px}.ware{width:42px;height:50px}.deal .btn{min-height:24px;font:var(--f12)}}
+
 .tabs{display:none}
 
 /* ── 떠 있는 것들 ── */
@@ -480,6 +493,7 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
 /* 세로 태블릿: 상점은 아래 줄로 */
 @media (max-width:999px) and (min-width:821px) and (min-height:481px){
   .table{grid-template-columns:minmax(0,1fr) 236px 250px;grid-template-rows:minmax(0,1fr) auto}.mat.shop{grid-column:1/-1}.shelf{grid-template-columns:repeat(6,1fr)}.mat.shop .recent{display:none}
+  .deals{grid-template-columns:repeat(3,minmax(0,1fr))}[data-nook=JUNK] .n-junk{display:grid;grid-template:auto minmax(0,1fr)/280px minmax(0,1fr);gap:0 18px;height:134px;flex:none}.shop .recipebook{grid-area:1/2/3/3;margin:0;min-height:0}
   #app{height:max(100dvh,1020px);grid-template-rows:auto auto minmax(0,1fr)}
 }
 @media (min-width:1500px) and (min-height:860px){:root{--bw:196px;--bh:296px}.stage{gap:16px;padding:14px 16px}.b-win{height:144px}#petArt{width:180px;height:138px}
@@ -587,6 +601,15 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
   .gradetable{display:none}
   .mat.shop>header{height:18px;margin-bottom:5px;justify-content:space-between}.mat.shop h2{display:none}.nextsell{margin:0}.nextunlock{display:block}
   .shelf{grid-template-columns:repeat(6,54px);justify-content:space-between;gap:0}
+  /* 고물상: 왼쪽에 세 자리를 세로로, 오른쪽에 고른 자리 */
+  .has-junk[data-tab=shop] .mat.shop{display:grid;grid-template:"side head" 18px "side bar" 4px "side body" 102px/46px minmax(0,1fr);gap:4px 9px;align-content:center}
+  .has-junk .shop>header{grid-area:head;margin:0}.has-junk .sellbar{grid-area:bar;margin:0}.has-junk .shelf{grid-area:body;grid-template-columns:repeat(6,minmax(0,50px));align-self:start;padding-top:3px}.has-junk .shelf .slot{--cw:44px}.has-junk .shelf .cell p{letter-spacing:-.5px;padding:4px 0 0}
+  #stalls{grid-area:side;grid-template:none/1fr;grid-auto-rows:minmax(0,1fr);gap:4px;height:132px;margin:0;align-self:center}#stalls button{height:auto;padding:0}
+  .has-junk .shop:not([data-nook=STALL])>header{display:none}.shop .nook{grid-area:1/2/4/3;margin:0;align-self:center}
+  [data-nook=JUNK] .n-junk{display:grid;grid-template:"cells cells out" 58px "text clear btn" 34px "book book book" 30px/minmax(0,1fr) auto 64px;gap:5px;align-content:center;align-items:center}
+  .shop .yield{display:contents}#junkOut{grid-area:out;--cw:56px;--ch:58px}#junkOut .c-win{height:42px}#btnJunk{grid-area:btn;min-height:32px;padding:0 4px}.shop .clear{padding:0 5px}.shop .cells{justify-content:flex-start;gap:4px}.shop .cells .slot{--cw:40px;--ch:58px}
+  .n-trade{justify-content:space-between}.trader{gap:7px;height:26px}.trader img{width:29px;height:25px}.trader b{display:none}.trader .key{height:26px;font:var(--f12)}
+  .deals{gap:3px;margin:0}.deal{grid-template:"ware text cost btn" 32px/28px minmax(0,1fr) auto 48px;gap:0 7px;padding:0}.ware{width:28px;height:30px;box-shadow:inset 0 0 0 2px var(--g)}.ware img{width:16px;height:16px}.deal p{line-height:15px}.deal p span{display:block;overflow:hidden;text-overflow:ellipsis}.cost img{width:16px;height:16px;padding:0}.deal .btn{min-height:28px;margin-bottom:3px;font:var(--f12);box-shadow:0 3px 0 var(--moon-d)}.deal .btn:disabled{box-shadow:0 3px 0 var(--deep)}.deal{background:none}
   .shelf .cell p{flex-direction:column;align-items:center;height:auto;line-height:15px;padding-top:4px}
   .closed{gap:7px;padding:6px}.closed img{display:none}.closed p{line-height:16px}
   /* 장착·진열·도구 칸은 이름을 뺀 중간 크기 */
@@ -667,6 +690,8 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
   .has-room[data-tab=room] .mat.room{gap:0 6px}.hearth{gap:4px}.spot .slot{--cw:60px}[data-nook=NEST] .n-nest{column-gap:7px}#btnNest{font:var(--f12)}.cats{gap:6px 4px}#sewOut,#joinOut{--cw:46px}.room .clear,.home .clear{padding:0 2px}.room .make-text p,.home .make-text p{overflow:hidden;text-overflow:ellipsis}
   .has-home[data-tab=home] .mat.home{gap:0 6px}#btnWiden{font:var(--f12)}.home .pot{gap:4px}.home .pot .slot{--cw:42px}
   .has-garden .wider{font-size:0;gap:5px}}
+@media (max-height:480px) and (max-width:719px){.has-junk[data-tab=shop] .mat.shop{column-gap:6px}.shop .cells .slot{--cw:32px}#junkOut{--cw:46px}[data-nook=JUNK] .n-junk{grid-template-columns:minmax(0,1fr) auto 52px}#btnJunk{font:var(--f12)}.has-junk .shelf{grid-template-columns:repeat(6,minmax(0,1fr))}.has-junk .shelf .slot{--cw:36px}}
+@media (max-height:480px) and (max-width:599px){.shop .cells{gap:2px}.shop .cells .slot{--cw:28px}#junkOut{--cw:42px}[data-nook=JUNK] .n-junk{grid-template-columns:minmax(0,1fr) auto 46px}.has-junk .shelf .slot{--cw:32px}.trader img{display:none}.deal{column-gap:4px;grid-template-columns:28px minmax(0,1fr) auto 40px}.cost img{display:none}}
 @media (max-height:480px) and (max-width:599px){.space{display:none}.home .pot .slot{--cw:33px}.spot .slot{--cw:50px}.spot .c-win img,.oven img,.spot .ph img{width:32px;height:32px;margin:-24px 0 0 -16px}#btnNest{padding:0 2px}}
 @media (max-width:389px){#btnTool{font:var(--f12)}.toolopts{gap:0;justify-content:space-between}.toolopts .tiny{--cw:37px}.pity>span{display:none}[data-n='3'] .reel{width:35px}[data-n='3'] .strip img{width:35px;padding:4px 1px 16px 2px}[data-n='3'].machine{gap:2px;padding:3px}}
 @media (max-width:430px){.key span{display:none}input[type=range]{width:54px}}
@@ -862,8 +887,25 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
 
     <section class="mat shop" id="matShop" aria-labelledby="hShop">
       <header><h2 id="hShop"><img class="px" data-spr="stall" width="24" height="20" alt="">상점</h2><p class="nextsell" id="nextSell"></p><p class="nextunlock" id="nextUnlock"></p></header>
-      <div class="sellbar" id="sellBar"><i></i></div>
-      <div class="shelf" id="shelf"></div>
+      <div class="modes" id="stalls" role="group" aria-label="상점에서 볼 곳" hidden></div>
+      <div class="n-stall">
+        <div class="sellbar" id="sellBar"><i></i></div>
+        <div class="shelf" id="shelf"></div>
+      </div>
+      <div class="nook n-junk">
+        <div class="cells" id="press" role="group" aria-label="고물 기계 칸"></div>
+        <div class="yield">
+          <div class="slot outcome" id="junkOut"><span class="ph"></span></div>
+          <div class="make-text"><h3 id="kName"></h3><p id="kText"></p></div>
+          <button type="button" class="key clear" id="btnDump" hidden>비우기</button>
+          <button type="button" class="btn" id="btnJunk"></button>
+        </div>
+        <div class="recipebook"><h3>넣을 것</h3><div class="book" id="heap" role="group" aria-label="기계에 넣을 것"></div></div>
+      </div>
+      <div class="nook n-trade">
+        <div class="trader"><img class="px" data-spr="raccoon" width="44" height="38" alt=""><p><b>너구리 장사꾼</b><span id="tLeft"></span></p><button type="button" class="key" id="btnReroll"></button></div>
+        <div class="deals" id="deals" role="group" aria-label="바꿀 물건"></div>
+      </div>
       <ul class="recent" id="sales" aria-label="최근 판매"></ul>
       <div class="closed" id="shopLock"></div>
     </section>
@@ -921,7 +963,7 @@ const REWARD = {
   MONSTER:  { qty: [2, 3, 4, 6, 10], rare: 0.6 },   // 릴 한 칸당 장수, 희귀 품목 가중치 +60%
   CHEST:    { qty: [1, 2, 3, 4, 7],  rare: 0 },
   GATHER:   { qty: [1, 2, 3, 5, 9] },
-  SCAVENGE: { qty: [1, 1, 2, 3, 5], table: { gold_pouch: 45, recipe_frag: 28, option_stone: 27 } },
+  SCAVENGE: { qty: [1, 1, 2, 3, 5], table: { gold_pouch: 45, recipe_frag: 28, option_stone: 27, junk: 40 } },
   SHRINE:   { heal: [0.20, 0.35, 0.55, 0.80, 1.00],
               buff: [null, null, { atkPct: 0.20, ms: 60000 }, { atkPct: 0.35, ms: 90000 }, { atkPct: 0.60, ms: 120000 }] },
   REPAIR:   { ratio: [0.08, 0.12, 0.20, 0.35, 0.60] },
@@ -945,6 +987,7 @@ const ITEMS = {
   gold_pouch:   { raw: '골드 주머니', gold: 10 },      // 감정하면 10G × 등급 가격 배율
   seed:         { raw: '씨앗', after: 'garden_kitchen' },   // after: 그곳을 연 뒤에만 슬롯머신에 나온다. 감정하면 씨앗 카드
   egg:          { raw: '알', after: 'petroom', one: true },   // one: 등급이 높은 조우에서도 한 번에 한 장만. 감정하면 등급이 있는 알 카드
+  junk:         { raw: '고철', base: 5, after: 'junkyard', names: ['녹슨 나사', '구리 톱니', '은 스프링', '금 태엽', '별빛 회로'] },   // 고물상을 열면 고물 더미와 분해에서 나온다
   /* 텃밭 작물. 씨앗을 심어 거둔다 (미가공으로는 나오지 않는다) */
   chili:  { raw: '고추', base: 4, names: Array(5).fill('고추') },
   potato: { raw: '감자', base: 4, names: Array(5).fill('감자') },
@@ -1123,7 +1166,7 @@ const UNLOCKS = [
   { id: 'garden_kitchen', name: '텃밭+부엌', cost: 5000,  ready: true, why: '씨앗 3장을 받고 시작해요', gift: { seed: 3 } },   // gift: 열자마자 받는 미가공 카드
   { id: 'petroom',        name: '펫룸',      cost: 10000, ready: true, why: '알을 하나 받고 시작해요', gift: { egg: 1 } },
   { id: 'city',           name: '도시',      cost: 20000, ready: true, why: '내 집도 함께 생겨요', gift: { cloth: 4 } },
-  { id: 'junkyard',       name: '고물상',    cost: 35000 },
+  { id: 'junkyard',       name: '고물상',    cost: 35000, ready: true, why: '분해하고, 압축하고, 고철로 바꿔요', gift: { junk: 6 } },
 ];
 
 /* 5장 C. 공방: 옵션 카드에 드는 가공 재료. 결과 등급은 들어간 재료 중 가장 낮은 등급 [임의] */
@@ -1161,6 +1204,24 @@ const JOINERY = {
 };
 /* 방 넓히기: 골드를 내면 놓을 칸과 공간이 늘어난다. 가구가 차지하는 공간은 일반 1 ~ 신화 5 */
 const HOUSE = [{ slots: 2, room: 3 }, { slots: 3, room: 5, cost: 3000 }, { slots: 4, room: 8, cost: 8000 }, { slots: 5, room: 12, cost: 20000 }, { slots: 6, room: 17, cost: 50000 }];
+
+/* 고물상 [임의]. 기계 칸에 같은 재료 다섯 장을 넣으면 압축(한 등급 위 한 장), 장비·스킨·가구·옵션을 넣으면 분해가 된다.
+   분해: 만들 때 든 재료의 back 만큼(닳은 장비는 그만큼 적게, 적어도 한 장)과 같은 등급 고철 한 장. lucky 확률로 고철이 한 등급 높다. 꽂힌 카드는 그대로 돌려받는다 */
+const JUNK = { cells: 5, back: 0.5, lucky: 0.1 };
+/* 물물교환: 장사꾼이 물건 세 가지를 가져오고, REFRESH 마다 새것으로 바꾼다. 값은 물건과 같은 등급의 고철 */
+const TRADE = {
+  slots: 3, refresh: 600000, reroll: 500,
+  grades: { NORMAL: 50, RARE: 30, EPIC: 14, LEGENDARY: 5, MYTHIC: 1 },
+  goods: {                                            // weight: 나올 가중치, pay: 고철 장수, qty: 받는 장수
+    material:  { weight: 24, pay: 2, qty: 5 },
+    gem:       { weight: 8,  pay: 3, qty: 4 },
+    seed:      { weight: 8,  pay: 2, qty: 3 },
+    option:    { weight: 26, pay: 3, qty: 1 },
+    skin:      { weight: 10, pay: 3, qty: 1 },
+    furniture: { weight: 14, pay: 4, qty: 1 },
+    egg:       { weight: 10, pay: 5, qty: 1 },
+  },
+};
 
 /* ============================================================
  * 2. 도트 그림
@@ -1226,6 +1287,14 @@ const RAMP = {
     { a: '#571a4e', b: '#8e2f7a', c: '#cf66b0', d: '#ffb3dc' },
     { a: '#a8502a', b: '#ea8c44', c: '#ffc987', d: '#fff1c0' },
     { a: '#232a72', b: '#4450b8', c: '#8fa2ff', d: '#ffe9a0' },
+  ],
+  /* 녹슨 나사, 구리 톱니, 은 스프링, 금 태엽, 별빛 회로 */
+  junk: [
+    { a: '#6e4434', b: '#a0664a', c: '#cf9470', d: '#e8c3a4' },
+    { a: '#8a4520', b: '#c8743a', c: '#f2a868', d: '#ffdcb4' },
+    { a: '#5a6684', b: '#94a2c0', c: '#d3dcee', d: '#ffffff' },
+    { a: '#9c6d10', b: '#dba52c', c: '#ffdf80', d: '#fff6cc' },
+    { a: '#4b3a94', b: '#8f6fe0', c: '#8ff5ea', d: '#fff0a0' },
   ],
   /* 옵션·제작서 조각은 등급색을 그대로 쓴다 */
   rank: [
@@ -1466,6 +1535,45 @@ const ART = {
     '..KacacacacacK..',
     '..KcaKcacaKcaK..',
     '...KK.KKKK.KK...' ] },
+
+  /* ── 고물상: 톱니와 나사, 너구리 장사꾼 ── */
+  junk: { ramp: 'junk', px: [
+    '....KKK.........',
+    '.KKKKcKKKK......',
+    '.KccKcbKcbK.....',
+    '.KcdccbbbbK.....',
+    '..KccaaabbKK....',
+    'KKKcaKKKabbK....',
+    'KccbaK.KabbKKKK.',
+    'KbbbaKKKabbKddcK',
+    'KKKbbaaabaKKcbbK',
+    '..KbbbbbbaaKKKK.',
+    '.KbbbbbabbaKcK..',
+    '.KbaKbaKaaKKaK..',
+    '.KKKKbaKKKKcK...',
+    '....KKKK..KaK...',
+    '..........KcK...',
+    '...........K....' ] },
+  raccoon: { pal: { a: '#5c5a72', b: '#8d8ba6', c: '#c2c0d4', d: '#34304a', n: '#1f1a30', s: '#b57b46', S: '#7a4e32', z: '#cf3a57', q: '#8c1f35' }, px: [
+    '....zzzzzzzzzzzzzz....',
+    '...zzzWWzzzWWzzzWWz...',
+    '..qzzzWWzzzWWzzzWWzq..',
+    '.KKKKqqqqqqqqqqqqKKKK.',
+    'KadaKKbbbbbbbbbbKKadaK',
+    'KaddabbbbbccbbbbbaddaK',
+    '.KabbbbbbccccbbbbbbaK.',
+    '.KbbccbbbccccbbbccbbK.',
+    'KbcccdddbccccbdddcccbK',
+    'KbccddWdddccdddWddccbK',
+    'KbcdddnnddccddnnddccbK',
+    'KcccddddcccccccddddccK',
+    '.KccccccccnncccccccK..',
+    '.KKcccccccnnccccccKK..',
+    '..KKKccccccccccccKK...',
+    '.KsssKKKKKKKKKKKKsssK.',
+    'KssSsssssssssssssSsssK',
+    'KSSSSSSSSSSSSSSSSSSSSK',
+    '.KKKKKKKKKKKKKKKKKKKK.' ] },
 
   /* ── 도시: 천, 천이 드는 장비와 장신구 ── */
   cloth: { ramp: 'cloth', px: [
@@ -3791,6 +3899,8 @@ const ART = {
   s_wood: { shadow: 1, like: 'wood' },
   s_scrap: { shadow: 1, like: 'scrap' },
   s_cloth: { shadow: 1, like: 'cloth' },
+  s_junk: { shadow: 1, like: 'junk' },
+  s_scrapped: { shadow: 1, like: 'anvil' },
   s_ore: { shadow: 1, like: 'ore' },
   s_gem: { shadow: 1, like: 'gem' },
   s_food_mat: { shadow: 1, like: 'food_mat' },
@@ -3898,7 +4008,7 @@ const Sprite = (() => {
  *    화면·소리는 Bus 이벤트를 듣고 따라온다.
  * ============================================================ */
 const SAVE_KEY = 'idle-card-proto-v1';
-const SAVE_VER = 9;                 // 카드 종류나 장소, 칸이 늘 때마다 1 올린다. 서버 기록의 수가 더 크면 읽지 않고 새로고침을 권한다
+const SAVE_VER = 10;                // 카드 종류나 장소, 칸이 늘 때마다 1 올린다. 서버 기록의 수가 더 크면 읽지 않고 새로고침을 권한다
 let S;                              // 저장되는 게임 상태 전부
 let rng = Math.random;
 let quiet = false;                  // 탭이 가려진 동안 밀린 시간을 몰아서 계산할 때 true
@@ -3936,11 +4046,13 @@ const newState = () => withPlace({
   sew: { cells: Array(SEAM).fill(null), pin: null },                     // 바느질 칸과 펼쳐 둔 조합법
   home: { mode: 'HOUSE', level: 0, slots: Array(HOUSE[0].slots).fill(null) },   // 내 집. level: 방을 넓힌 횟수, slots: 놓아 둔 가구
   join: { cells: Array(PLANKS).fill(null), pin: null },                  // 목공 칸과 펼쳐 둔 조합법
+  /* 고물상. mode: 상점에서 볼 곳, cells: 기계 칸, deals: 장사꾼의 물건, t: 물건을 바꾼 뒤 흐른 시간 */
+  junk: { mode: 'STALL', cells: Array(JUNK.cells).fill(null), deals: [], t: 0 },
   unlocked: {}, book: {},           // book: 만들어 본 장비 (종류, 종류__등급)
   buffs: [],
   pity: { encounter: { LEGENDARY: 0, MYTHIC: 0 }, appraise: { LEGENDARY: 0, MYTHIC: 0 } },   // 조우용과 감정용을 분리
   fsm: { state: 'EXPLORING', t: 0, cycle: TIME.EXPLORE, cut: 0, nextCut: 0, enc: null, reels: null, stopped: 0, round: 0, counter: false },
-  stat: { met: 0, win: 0, lose: 0, appraised: 0, crafted: 0, fused: 0, made: 0, merged: 0, trips: 0, sold: 0, earned: 0, harvested: 0, cooked: 0, eaten: 0, hatched: 0, sewn: 0, swapped: 0, built: 0 },
+  stat: { met: 0, win: 0, lose: 0, appraised: 0, crafted: 0, fused: 0, made: 0, merged: 0, trips: 0, sold: 0, earned: 0, harvested: 0, cooked: 0, eaten: 0, hatched: 0, sewn: 0, swapped: 0, built: 0, pressed: 0, scrapped: 0, traded: 0 },
   sound: { on: true, vol: 60 },
   dry: FIRST_GOLD,                  // 골드 주머니 없이 지나간 슬롯 수 (상점을 열기 전에만 센다)
   age: 0,                           // 이 게임이 흐른 시간(ms)
@@ -4233,8 +4345,8 @@ const INSTANT = {
     return { heal: S.pet.hp - before, buff };
   },
   SCAVENGE(r) {
-    const got = {};
-    for (let i = 0; i < REWARD.SCAVENGE.qty[r]; i++) { const id = pick(REWARD.SCAVENGE.table); got[id] = (got[id] || 0) + 1; }
+    const got = {}, table = Object.fromEntries(Object.entries(REWARD.SCAVENGE.table).filter(([k]) => !ITEMS[k].after || S.unlocked[ITEMS[k].after]));
+    for (let i = 0; i < REWARD.SCAVENGE.qty[r]; i++) { const id = pick(table); got[id] = (got[id] || 0) + 1; }
     for (const id in got) addCard(Cards.raw(id, got[id]));
     return { got };
   },
@@ -4596,6 +4708,97 @@ function merge() {
   return out;
 }
 
+/* 고물상: 압축과 분해, 물물교환 */
+const junkOpen = () => !!S.unlocked.junkyard;
+const canPress = c => c.type === 'MATERIAL' && c.item_id !== 'recipe_frag' && c.grade !== 'MYTHIC';     // 제작서 조각은 등급을 가리지 않으니 누를 까닭이 없다
+const canScrap = c => isEquip(c) || isOption(c) || c.type === 'SKIN' || c.type === 'FURNITURE';
+const junkCards = () => S.junk.cells.filter(Boolean);
+/** 만들 때 든 재료 { 재료: 장수 } */
+const costOf = c => isOption(c) ? WORKSHOP[c.type] : RECIPES[c.item_id] || SEW[c.item_id] || JOINERY[c.item_id];
+/** 분해하면 돌아오는 재료 장수. 닳은 만큼 줄지만 적어도 한 장 */
+const backOf = c => Math.max(1, Math.ceil(total(Object.values(costOf(c)), n => n) * JUNK.back * durRatio(c) - 0.5));
+/** 기계가 지금 할 일: { press: 나올 재료 } 또는 { scrap: 넣은 카드 } 또는 null */
+function junkPlan() {
+  const put = junkCards(), c = put[0]; if (!c) return null;
+  if (canScrap(c)) return { scrap: put };
+  return put.length === JUNK.cells ? { press: { item_id: c.item_id, grade: GRADES[rankOf(c.grade) + 1] } } : null;
+}
+function runJunk() {
+  const plan = junkPlan(); if (!plan || !junkOpen()) return null;
+  const used = junkCards(); S.junk.cells = Array(JUNK.cells).fill(null);
+  if (plan.press) {
+    const out = Cards.material(plan.press.item_id, plan.press.grade);
+    addCard({ ...out }); S.stat.pressed++; Bus.emit('pressed', out, used); touch(); return [out];
+  }
+  const got = [], give = (id, g, n = 1) => { const same = got.find(x => x.item_id === id && x.grade === g); if (same) same.qty += n; else got.push(Cards.material(id, g, n)); };
+  let lucky = false;
+  for (const c of used) {
+    const pool = Object.entries(costOf(c)).flatMap(([id, n]) => Array(n).fill(id));
+    for (let n = backOf(c); n > 0; n--) give(pool.splice(Math.floor(rng() * pool.length), 1)[0], c.grade);
+    const up = c.grade !== 'MYTHIC' && rng() < JUNK.lucky; lucky ||= up;
+    give('junk', up ? GRADES[rankOf(c.grade) + 1] : c.grade);
+  }
+  const kids = used.flatMap(c => (c.slots || []).filter(Boolean)); kids.forEach(addCard); got.forEach(c => addCard({ ...c }));
+  S.stat.scrapped += used.length; Bus.emit('scrapped', got, used, kids.length, lucky); touch();
+  return got;
+}
+function clearJunk() {
+  const list = junkCards(); S.junk.cells = Array(JUNK.cells).fill(null); list.forEach(addCard);
+  if (list.length) { Bus.emit('dropped', list[0], 'inv', 'junk:0'); touch(); }
+  return list.length;
+}
+/** 누를 수 있는 재료 더미: 낮은 등급, 많은 것부터 */
+const pressSets = () => Object.values(S.inv).filter(c => canPress(c) && c.qty >= JUNK.cells).sort((a, b) => rankOf(a.grade) - rankOf(b.grade) || b.qty - a.qty);
+/** 분해해도 아깝지 않은 것: 셋을 합쳐 한 등급 올려도 지금 쓰는 것보다 나을 게 없는 장비, 스킨, 가구. 장비는 부서질 때를 대비해 종류마다 가장 좋은 하나를 남긴다 */
+function spareGear() {
+  const inv = Object.values(S.inv), next = c => ({ ...c, grade: GRADES[Math.min(4, rankOf(c.grade) + 1)] });
+  const keep = PET_SLOTS.map(t => inv.filter(c => c.type === t && isEquip(c)).sort((a, b) => might(b) - might(a) || durRatio(b) - durRatio(a))[0]);
+  const idle = c => { const now = isEquip(c) || c.type === 'SKIN' ? S.pet.slots[c.type] : c.type === 'FURNITURE' ? S.home.slots[twinOf(c)] : null; return !!now && (isEquip(c) || c.item_id === now.item_id) && might(next(c)) <= might(now); };
+  return inv.filter(c => rankOf(c.grade) < 3 && !keep.includes(c) && idle(c)).sort((a, b) => might(a) - might(b));
+}
+/** 목록에서 고른 것으로 기계를 채운다. key: 재료의 스택 키, 없으면 안 쓰는 물건 */
+function loadJunk(key) {
+  if (!junkOpen()) return 0;
+  clearJunk();
+  const list = key ? S.inv[key] && canPress(S.inv[key]) ? Array(Math.min(JUNK.cells, S.inv[key].qty)).fill(key) : [] : spareGear().slice(0, JUNK.cells).map(c => c.uid);
+  list.forEach((k, i) => { S.junk.cells[i] = takeFrom(`inv:${k}`, 1); });
+  if (list.length) { S.junk.mode = 'JUNK'; tidyPin(); Bus.emit('dropped', S.junk.cells[0], 'junk:0', 'inv'); touch(); }
+  return list.length;
+}
+/** 장사꾼이 가져올 물건 하나 { type, item_id, grade, qty, pay, done } */
+function newDeal() {
+  const kind = pick(Object.fromEntries(Object.entries(TRADE.goods).map(([k, d]) => [k, d.weight]))), any = list => pick(Object.fromEntries(list.map(k => [k, 1])));
+  const card = { material: ['MATERIAL', () => any(['wood', 'ore', 'food_mat', 'scrap', 'cloth'])], gem: ['MATERIAL', () => 'gem'], seed: ['SEED', () => any(Object.keys(SEEDS))], option: ['', () => any(Object.keys(OPTION_KINDS))],
+    skin: ['SKIN', () => any(Object.keys(SKINS))], furniture: ['FURNITURE', () => any(Object.keys(FURNITURE))], egg: ['EGG', () => 'cat_egg'] }[kind], item_id = card[1]();
+  return { type: card[0] || OPTION_KINDS[item_id].type, item_id, grade: pick(TRADE.grades), qty: TRADE.goods[kind].qty, pay: TRADE.goods[kind].pay, done: false };
+}
+function restock() {
+  const J = S.junk; J.t = 0; J.deals = [];
+  while (J.deals.length < TRADE.slots) { const d = newDeal(); if (!J.deals.some(x => alike(x, d))) J.deals.push(d); }
+  Bus.emit('restocked'); touch();
+}
+/** 골드를 내고 물건을 바로 바꿔 본다 */
+function reroll() {
+  if (!junkOpen() || S.gold < TRADE.reroll) return false;
+  S.gold -= TRADE.reroll; restock(); return true;
+}
+const junkHave = g => S.inv[`junk__${g}`]?.qty || 0;
+const canTrade = d => !!d && !d.done && junkHave(d.grade) >= d.pay;
+function trade(i) {
+  const d = S.junk.deals[i]; if (!junkOpen() || !canTrade(d)) return null;
+  takeFrom(`inv:junk__${d.grade}`, d.pay); d.done = true;
+  const out = d.type === 'MATERIAL' ? Cards.material(d.item_id, d.grade, d.qty) : d.type === 'SEED' ? Cards.seed(d.grade, d.item_id, d.qty) : d.type === 'EGG' ? Cards.egg(d.grade, d.qty)
+    : d.type === 'SKIN' ? Cards.skin(d.item_id, d.grade) : d.type === 'FURNITURE' ? Cards.furniture(d.item_id, d.grade) : Cards.option(d.grade, d.item_id);
+  addCard({ ...out }); S.stat.traded++;
+  Bus.emit('traded', out, i, d); touch();
+  return out;
+}
+function tickJunk(dt) {
+  if (!junkOpen()) return;
+  S.junk.t += dt;
+  if (!S.junk.deals.length || S.junk.t >= TRADE.refresh) restock();
+}
+
 /* 6장. 판매가 = (기본가×등급배율 + 하위 가치×0.8) × 내구도 감가율 × 가구(와 스킨) 배율 */
 const baseOf = c => isOption(c) ? OPTION_BASE : c.type === 'SEED' ? SEED_BASE : (EQUIPS[c.item_id] || DISHES[c.item_id] || SKINS[c.item_id] || FURNITURE[c.item_id] || ITEMS[c.item_id]).base;
 const cardValue = c => baseOf(c) * GRADE[c.grade].price;
@@ -4639,7 +4842,7 @@ function unlock(id) {
 /* ============================================================
  * 6. 키워드 기반 놓기 규칙 (드래그 앤 드롭의 판정부)
  *    위치 문자열: inv:키 | lens | magnifier | pet:WEAPON | place:0 | tool:0 | reel:0
- *                 cell:0 | plot:0 | pot:0 | nest:0 | stove:0 | sew:0 | cat:고양이 | home:0 | join:0 | work:ore | merge:0 | shop:0 | sub:장비uid:0
+ *                 cell:0 | junk:0 | plot:0 | pot:0 | nest:0 | stove:0 | sew:0 | cat:고양이 | home:0 | join:0 | work:ore | merge:0 | shop:0 | sub:장비uid:0
  * ============================================================ */
 function keywords(c) {
   const k = ['CARD', c.type];
@@ -4671,17 +4874,18 @@ const ACCEPTS = {
   cat: () => ['DISH'],
   home: () => ['FURNITURE'],
   join: () => goesIn('join'),
+  junk: () => ['MATERIAL', 'WEAPON', 'ARMOR', 'ACCESSORY', 'SKIN', 'FURNITURE', ...Object.keys(OPTION_DUR)],
   work: id => id in S.work.feed ? [`MATERIAL:${id}`] : [],
   merge: () => Object.keys(OPTION_DUR),
   shop: () => ['SELLABLE'],
 };
-const allEquips = () => [...PET_SLOTS.map(t => S.pet.slots[t]), ...Object.values(S.inv), ...S.shop.slots, ...S.forge.cells].filter(c => c && isEquip(c));
+const allEquips = () => [...PET_SLOTS.map(t => S.pet.slots[t]), ...Object.values(S.inv), ...S.shop.slots, ...S.forge.cells, ...S.junk.cells].filter(c => c && isEquip(c));
 const findEquip = id => allEquips().find(c => c.uid === id);
 
 function cardAt(loc) {
   const [k, a, b] = loc.split(':');
   return { inv: () => S.inv[a], lens: () => S.lens.card, magnifier: () => S.tool, pet: () => S.pet.slots[a], place: () => S.place.slots[a],
-           tool: () => S.tool.slots[a], reel: () => S.machine.slots[a], cell: () => S.forge.cells[a], plot: () => S.garden.plots[a], pot: () => S.pot.cells[a], nest: () => a === '0' ? S.room.egg : null, sew: () => S.sew.cells[a], cat: () => catOf(a), home: () => S.home.slots[a], join: () => S.join.cells[a], work: () => S.work.feed[a], merge: () => S.work.merge[a], shop: () => S.shop.slots[a], sub: () => findEquip(a)?.slots[b] }[k]?.() || null;
+           tool: () => S.tool.slots[a], reel: () => S.machine.slots[a], cell: () => S.forge.cells[a], plot: () => S.garden.plots[a], pot: () => S.pot.cells[a], nest: () => a === '0' ? S.room.egg : null, sew: () => S.sew.cells[a], cat: () => catOf(a), home: () => S.home.slots[a], join: () => S.join.cells[a], junk: () => S.junk.cells[a], work: () => S.work.feed[a], merge: () => S.work.merge[a], shop: () => S.shop.slots[a], sub: () => findEquip(a)?.slots[b] }[k]?.() || null;
 }
 function setAt(loc, c) {
   const [k, a, b] = loc.split(':');
@@ -4689,7 +4893,7 @@ function setAt(loc, c) {
   else if (k === 'lens') { S.lens.card = c; S.lens.t = 0; }
   else if (k === 'sub') findEquip(a).slots[b] = c;
   else if (k === 'nest') { S.room.egg = c; if (eggReady()) Bus.emit('stirring', c); }      // 따뜻했던 시간은 알을 바꿔도 이어진다
-  else ({ pet: S.pet.slots, place: S.place.slots, tool: S.tool.slots, reel: S.machine.slots, cell: S.forge.cells, plot: S.garden.plots, pot: S.pot.cells, sew: S.sew.cells, home: S.home.slots, join: S.join.cells, work: S.work.feed, merge: S.work.merge, shop: S.shop.slots })[k][a] = c;
+  else ({ pet: S.pet.slots, place: S.place.slots, tool: S.tool.slots, reel: S.machine.slots, cell: S.forge.cells, plot: S.garden.plots, pot: S.pot.cells, sew: S.sew.cells, home: S.home.slots, join: S.join.cells, junk: S.junk.cells, work: S.work.feed, merge: S.work.merge, shop: S.shop.slots })[k][a] = c;
   if (k === 'plot') S.garden.t[a] = 0;                                 // 새로 심거나 뽑으면 처음부터
 }
 /** 카드를 집어 온다. n보다 많은 스택이면 n장만 떼어 온다 */
@@ -4732,7 +4936,7 @@ function clearLens() {
 function canDrop(src, drop) {
   const c = cardAt(src), [k, a] = drop.split(':');
   if (!c || src === drop || !ACCEPTS[k]) return false;
-  const row = { place: S.place.slots, tool: S.tool.slots, reel: S.machine.slots, cell: S.forge.cells, plot: S.garden.plots, pot: S.pot.cells, nest: [S.room.egg], stove: [null], sew: S.sew.cells, cat: S.room.cats, home: S.home.slots, join: S.join.cells, merge: S.work.merge, shop: S.shop.slots }[k];
+  const row = { place: S.place.slots, tool: S.tool.slots, reel: S.machine.slots, cell: S.forge.cells, plot: S.garden.plots, pot: S.pot.cells, nest: [S.room.egg], stove: [null], sew: S.sew.cells, cat: S.room.cats, home: S.home.slots, join: S.join.cells, junk: S.junk.cells, merge: S.work.merge, shop: S.shop.slots }[k];
   if (row && !(a in row)) return false;                                // 아직 없는 칸
   if (src.startsWith('plot:') && k !== 'inv') return false;            // 심은 씨앗은 뽑거나 거두기만 한다
   if (src === 'pet:DISH') return false;                                // 먹기 시작한 요리는 뺄 수 없다
@@ -4751,6 +4955,11 @@ function canDrop(src, drop) {
     if (!TABLE[k].open() || old && !src.startsWith(`${k}:`) && stackKey(old) === stackKey(c) && !row.includes(null)) return false;
     return c.type in FUSES ? canRise(c) && rest.length < FUSE_QTY && rest.every(x => alike(x, c)) : !rest.some(x => x.type in FUSES);
   }
+  if (k === 'junk') {                                                  // 누를 재료는 같은 것끼리만, 분해할 것은 섞어도 된다
+    const rest = row.filter((x, i) => x && x !== c && i !== +a), old = row[a];
+    if (!junkOpen() || old && !src.startsWith('junk:') && stackKey(old) === stackKey(c) && !row.includes(null)) return false;
+    return canScrap(c) ? rest.every(canScrap) : canPress(c) && rest.every(x => alike(x, c) && x.type === c.type);
+  }
   if (k === 'home') return homeOpen() && homeTo(c, +a) >= 0;
   if (k === 'plot') return yardOpen() && row.includes(null);           // 찬 밭에 놓아도 빈 밭으로 간다
   if (k === 'nest') return roomOpen() && !eggReady() && !(row[0] && stackKey(row[0]) === stackKey(c));   // 깨어나려는 알은 바꿀 수 없다
@@ -4763,13 +4972,13 @@ function canDrop(src, drop) {
 /** 펫룸의 칸이 있는 자리 (둥지, 고양이, 꾸미기)와 내 집의 자리 (방, 목공) */
 const NOOK_OF = { nest: 'NEST', stove: 'NEST', cat: 'CATS', sew: 'SEW' }, HALL_OF = { home: 'HOUSE', join: 'JOIN' };
 /** 한 칸에 한 장씩만 들어가는 곳 */
-const ONE_EACH = ['cell', 'pot', 'plot', 'nest', 'sew', 'join'], cardRow = k => k === 'plot' ? S.garden.plots : k === 'nest' ? [S.room.egg] : TABLE[k].at().cells;
+const ONE_EACH = ['cell', 'pot', 'plot', 'nest', 'sew', 'join', 'junk'], cardRow = k => k === 'junk' ? S.junk.cells : k === 'plot' ? S.garden.plots : k === 'nest' ? [S.room.egg] : TABLE[k].at().cells;
 /** 놓기 실행. 성공하면 실제로 들어간 위치를 돌려준다 (돋보기가 바쁘면 'next' = 다음 차례) */
 function dropCard(src, drop) {
   if (!canDrop(src, drop)) return null;
   let [k, a] = drop.split(':'), to = drop;
   if (k === 'raw') { src = `inv:${a}`; to = 'lens'; }                  // 돋보기를 미가공 카드 위에 놓은 경우
-  if (k in NOOK_OF) S.room.mode = NOOK_OF[k]; else if (k in HALL_OF) S.home.mode = HALL_OF[k];
+  if (k in NOOK_OF) S.room.mode = NOOK_OF[k]; else if (k in HALL_OF) S.home.mode = HALL_OF[k]; else if (k === 'junk') S.junk.mode = 'JUNK'; else if (k === 'shop') S.junk.mode = 'STALL';
   if (k === 'pet' && cardAt(src).type === 'PET') return sendOut(cardAt(src).item_id) ? 'pet' : null;
   if (k === 'stove') return stoke(src) ? drop : null;
   if (k === 'cat') return feedCat(a, takeFrom(src, 1)) && drop;
@@ -4838,6 +5047,7 @@ function bestDrop(src) {
     : c.type === 'OPTION' ? [...gear, mix, freeShop()]
     : c.type === 'EGG' ? [S.room.egg ? '' : 'nest:0']                              // 품고 있는 알이 있으면 두 번 눌러 바꿔치지 않는다
     : c.type === 'SEED' ? [at(S.garden.plots, 'plot')]                             // 씨앗도 갈 곳이 없으면 그대로 둔다. 진열은 손으로
+    : c.item_id === 'junk' && junkOpen() ? []                                    // 고철은 교환에 쓰니 실수로 진열하지 않게
     : c.item_id === 'recipe_frag' && S.unlocked.workshop ? []                    // 제작서 조각은 공방이 인벤토리에서 꺼내 쓴다
     : [...(c.item_id === 'gem' ? gear : []), fits ? cell : '', stew,
        ...(c.item_id in S.work.feed ? bench(`work:${c.item_id}`, Math.max(...Object.values(WORKSHOP).map(r => r[c.item_id] || 0))) : []), freeShop()];
@@ -4858,7 +5068,7 @@ function step(dt) {
   const meal = S.pet.slots.DISH;                                       // 요리 칸: 놓여 있는 동안 줄어들고, 다 먹으면 사라진다
   if (meal && (meal.left -= dt) <= 0) { S.pet.slots.DISH = null; clampHp(); Bus.emit('mealEnd', meal); touch(); }
   FSM[S.fsm.state].tick(S.fsm, dt);
-  tickLens(dt); tickShop(dt); tickGarden(dt); tickRoom(dt);
+  tickLens(dt); tickShop(dt); tickGarden(dt); tickRoom(dt); tickJunk(dt);
 }
 function advance(ms) {
   backlog += ms;
@@ -4876,7 +5086,7 @@ const Save = {
   merge(s) {
     if (!s || s.v !== 1) return null;
     const base = newState(), { place, ...rest } = s;         // 첫 버전 저장본에는 산 하나만 place 로 들어 있다
-    const g = withPlace({ ...base, ...rest, pet: { ...base.pet, ...s.pet, slots: { ...base.pet.slots, ...s.pet?.slots } }, lens: { ...base.lens, ...s.lens }, forge: s.forge?.cells ? s.forge : base.forge, stat: { ...base.stat, ...s.stat }, work: { ...base.work, ...s.work }, room: { ...base.room, ...s.room }, home: { ...base.home, ...s.home },
+    const g = withPlace({ ...base, ...rest, pet: { ...base.pet, ...s.pet, slots: { ...base.pet.slots, ...s.pet?.slots } }, lens: { ...base.lens, ...s.lens }, forge: s.forge?.cells ? s.forge : base.forge, stat: { ...base.stat, ...s.stat }, work: { ...base.work, ...s.work }, room: { ...base.room, ...s.room }, home: { ...base.home, ...s.home }, junk: { ...base.junk, ...s.junk },
       places: { ...base.places, ...(place ? { mountain: place } : null), ...s.places } });
     if (!s.forge?.cells) for (const c of Object.values(s.forge || {})) if (c?.qty) { const k = stackKey(c); if (g.inv[k]) g.inv[k].qty += c.qty; else g.inv[k] = c; }   // 예전 대장간 칸의 재료는 인벤토리로
     if (s.age == null) g.age = g.act = g.stat.met * 10800;   // 시간을 세기 전의 저장본은 조우 한 번을 10.8초로 어림한다
@@ -5125,6 +5335,17 @@ const Sfx = (() => {
       arp(65, [0, 4, 7, 12, 16], { t: 0.5, gap: 0.085, d: 0.45, v: 0.17 }); brass(65, [0, 4, 7, 12], { t: 0.92, sus: 0.4, d: 0.8, v: 0.05 });
     },
     cloth() { [0, 0.42, 0.84].forEach(t => { noise('bandpass', 620, { t, a: 0.05, d: 0.16, v: 0.42, q: 0.8, to: 2200 }); noise('highpass', 3200, { t: t + 0.13, d: 0.04, v: 0.14 }); }); },
+
+    /* 고물상: 유압 기계가 꾹 누르기 / 부수기 / 물건 바꾸기 */
+    press(r) {
+      noise('lowpass', 420, { a: 0.18, d: 0.2, v: 0.55, to: 900 }); tone('sawtooth', 70, { d: 0.34, v: 0.14, to: 128 });
+      tone('sine', 150, { t: 0.36, d: 0.2, v: 0.8, to: 52 }); noise('bandpass', 1900, { t: 0.36, d: 0.07, v: 0.6, q: 1.4 }); bell(hz(74 + r), { t: 0.44, d: 0.6, v: 0.12 }); arp(74 + r, CHORD[r], { t: 0.5, gap: 0.06, d: 0.35, v: 0.1 });
+    },
+    scrap() {
+      for (let i = 0; i < 6; i++) { const t = i * 0.055; noise('bandpass', rand(900, 3600), { t, d: 0.05, v: 0.55, q: 1.8 }); tone('triangle', rand(300, 900), { t, d: 0.05, v: 0.16, to: 180 }); }
+      [0.36, 0.45, 0.52].forEach((t, i) => tone('triangle', 1500 + i * 420, { t, d: 0.09, v: 0.12, rev: 0.3 }));
+    },
+    trade(r) { noise('highpass', 3000, { d: 0.04, v: 0.3 }); tone('triangle', 660, { d: 0.07, v: 0.2 }); bell(hz(79), { t: 0.09, d: 0.5, v: 0.13 }); arp(76 + r, CHORD[r], { t: 0.16, gap: 0.06, d: 0.35, v: 0.12 }); },
 
     /* 귀환 하강음 / 완쾌 벨 */
     rest() { [76, 72, 69, 64, 60].forEach((n, i) => { tone('triangle', hz(n), { t: i * 0.15, d: 0.42, v: 0.22, rev: 0.4 }); tone('sine', hz(n - 12), { t: i * 0.15, d: 0.42, v: 0.12 }); }); },
@@ -5842,6 +6063,14 @@ function buildUI() {
     cell.className = 'cell'; cell.append(slot, p); $('#shelf').append(cell);
     return { slot, p };
   });
+  /* 고물상: 상점 판에 함께 있다 */
+  $('#stalls').innerHTML = Object.entries(STALLS).map(([k, n]) => `<button type="button" data-nook="${k}" data-drop="${{ STALL: 'tab:stall', JUNK: 'tab:junk' }[k] || ''}">${n}</button>`).join('');
+  $$('#stalls [data-drop=""]').forEach(b => b.removeAttribute('data-drop'));
+  $('#stalls').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || Info.sel && b.classList.contains('ok')) return; S.junk.mode = b.dataset.nook; Sfx.play('ui'); touch(); });
+  UI.press = S.junk.cells.map((_, i) => newSlot('', `junk:${i}`)); $('#press').append(...UI.press);
+  $('#heap').onclick = e => { const b = e.target.closest('button'); if (b) loadJunk(b.dataset.pin); };
+  $('#btnJunk').onclick = runJunk; $('#btnDump').onclick = clearJunk; $('#btnReroll').onclick = reroll;
+  $('#deals').onclick = e => { const b = e.target.closest('[data-deal]'); if (b) trade(+b.dataset.deal); };
   $('#btnTool').onclick = upgradeTool;
   $('#filters').innerHTML = Object.entries(FILTERS).map(([k, f]) => `<button type="button" data-k="${k}" aria-pressed="${k === filter}">${f.name}</button>`).join('');
   $('#filters').onclick = e => { const b = e.target.closest('button'); if (b) setFilter(b.dataset.k); };
@@ -6334,6 +6563,37 @@ function renderWork() {
 }
 
 /* ── 월드맵: 장소 카드를 누르면 펼쳐진다. 고르면 그곳으로 떠난다 ── */
+/* ── 고물상: 상점 판 안에서 진열대 / 고물(압축과 분해) / 교환을 바꿔 본다 ── */
+const STALLS = { STALL: '진열대', JUNK: '고물', TRADE: '교환' };
+/** 물건이 하는 일 한 줄 */
+const dealText = d => d.type in OPTION_DUR ? optionText(d) : d.type === 'SKIN' ? shortText(SKINS[d.item_id], skinPower(d)) : d.type === 'FURNITURE' ? furnShort(d.item_id, d.grade) : d.type === 'EGG' ? `품는 시간 <em>${hatchSpan(d.grade)}</em>` : `${TYPE_WORD[d.type]} <em>${d.qty}장</em>`;
+const atJunk = () => junkOpen() && S.junk.mode === 'JUNK' && (!small() || $('#app').dataset.tab === 'shop');
+/** 고물상의 자리마다 지금 할 일이 있는가 */
+const stallTodo = () => ({ STALL: S.shop.slots.every(c => !c), JUNK: !!junkPlan(), TRADE: S.junk.deals.some(canTrade) });
+/** 고물상의 한 자리를 펼친다 */
+function openJunk(mode) { setTab('shop'); S.junk.mode = mode; touch(); render(); }
+function renderJunk() {
+  const open = junkOpen(), m = $('#matShop'), J = S.junk, mode = open ? J.mode : 'STALL';
+  $('#app').classList.toggle('has-junk', open); $('#stalls').hidden = !open;
+  if (m.dataset.nook !== mode) m.dataset.nook = mode;
+  if (!open) return;
+  const todo = stallTodo(), plan = junkPlan(), put = junkCards(), out = $('#junkOut'), key = put[0] && stackKey(put[0]);
+  $$('#stalls button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.nook === mode); b.classList.toggle('todo', todo[b.dataset.nook] && b.dataset.nook !== mode); });
+  UI.press.forEach((box, i) => setSlot(box, J.cells[i], `junk:${i}`));
+  const made = plan?.press || plan && { item_id: 'junk', grade: GRADES[Math.min(...put.map(c => rankOf(c.grade)))] };
+  setSlot(out, made ? { uid: 'preview', type: 'MATERIAL', durability: null, ...made } : null, ''); out._card?.removeAttribute('tabindex'); setHTML($('.ph', out), imgOf('s_junk'));
+  const kids = total(put, c => (c.slots || []).filter(Boolean).length);
+  setText($('#kName'), plan?.press ? `${GRADE[made.grade].name} ${ITEMS[made.item_id].names[rankOf(made.grade)]}` : plan ? `${put.length}개 분해` : put.length ? `${JUNK.cells - put.length}장 더 넣으세요` : '무엇을 넣을까요?');
+  setHTML($('#kText'), plan?.press ? `${JUNK.cells}장이 한 장이 돼요` : plan ? `재료 <em>${total(put, backOf)}</em>, 고철 <em>${put.length}</em>${kids ? `, 꽂힌 카드 <em>${kids}</em>` : ''}` : put.length ? '같은 재료, 같은 등급으로' : '아래 목록에서 고르세요');
+  setText($('#btnJunk'), plan?.press || put.length && !plan ? '압축' : '분해'); $('#btnJunk').disabled = !plan; $('#btnDump').hidden = !put.length;
+  const spare = spareGear(), line = c => { const r = rankOf(c.grade), names = ITEMS[c.item_id].names; return recipeLine(stackKey(c), names[r + 1] === names[r] ? `${GRADE[GRADES[r + 1]].name} ${names[r]}` : names[r + 1], imgOf(c.item_id, r + 1), [[imgOf(c.item_id, r), JUNK.cells, cardName(c), true]], true, stackKey(c) === key); };
+  setHTML($('#heap'), (spare.length ? `<button type="button" data-pin="" class="can" aria-pressed="false" title="안 쓰는 물건" aria-label="안 쓰는 물건 ${spare.length}개">${imgOf(spare[0].item_id, rankOf(spare[0].grade))}<b>안 쓰는 물건</b><span><i>${spare.length}개</i></span></button>` : '') + pressSets().map(line).join('')
+    + `<p>같은 재료 ${JUNK.cells}장은 한 등급 높은 한 장이 돼요. 안 쓰는 장비, 옵션, 스킨, 가구는 분해하면 고철이 나와요</p>`);
+  setText($('#btnReroll'), `바꾸기 ${fmt(TRADE.reroll)}G`); $('#btnReroll').disabled = S.gold < TRADE.reroll;
+  setHTML($('#deals'), J.deals.map((d, i) => { const have = junkHave(d.grade), ok = canTrade(d), name = cardName(d), cost = ITEMS.junk.names[rankOf(d.grade)];
+    return `<div class="deal${d.done ? ' done' : ''}" data-g="${d.grade}"><span class="ware">${imgOf(...spriteOf(d))}</span><p><b>${GRADE[d.grade].name} ${name}</b><span>${dealText(d)}</span></p><span class="cost${ok || d.done ? '' : ' lack'}" title="${cost}">${imgOf('junk', rankOf(d.grade))}<b>${Math.min(have, 99)}</b>/${d.pay}</span><button type="button" class="btn" data-deal="${i}" aria-label="${GRADE[d.grade].name} ${name}, ${cost} ${d.pay}장"${ok ? '' : ' disabled'}>${d.done ? '끝' : '교환'}</button></div>`; }).join(''));
+}
+
 const World = (() => {
   const box = $('#map');
   const go = id => { if (!placeOpen(id)) return tryUnlock(id); if (id !== S.at || S.going) travel(id); close(); Drag.clear(); };
@@ -6374,7 +6634,7 @@ function renderTabs() {
     garden: yardOpen() && (ripeOnes().length > 0 || !!planOf('pot') || S.garden.plots.includes(null) && inv.some(c => c.type === 'SEED') || Object.keys(COOK).some(id => !S.book[id] && enough(id, 'pot'))),
     room: roomOpen() && Object.values(nookTodo()).some(Boolean),
     home: homeOpen() && Object.values(hallTodo()).some(Boolean),
-    shop: !!next?.ready && S.gold >= next.cost || !!S.unlocked.shop && S.shop.slots.every(c => !c) && inv.some(c => c.type !== 'RAW'),
+    shop: !!next?.ready && S.gold >= next.cost || !!S.unlocked.shop && S.shop.slots.every(c => !c) && inv.some(c => c.type !== 'RAW') || junkOpen() && (!!junkPlan() || S.junk.deals.some(canTrade)),
   };
   $$('#tabs button').forEach(b => b.classList.toggle('todo', todo[b.dataset.tab]));
   $$('.swap').forEach(b => b.classList.toggle('todo', !['forge', 'work'].includes(b.dataset.tab) && todo[b.dataset.tab]));          // PC에서는 가려진 텃밭, 펫룸, 내 집만 알린다
@@ -6407,6 +6667,7 @@ function describe(c) {
       const skins = Object.keys(SEW).filter(id => SEW[id][c.item_id]).map(id => SKINS[id].name); if (skins.length) out.push(`바느질 재료: ${skins.join(', ')}`);
     }
     const plans = homeOpen() ? Object.keys(JOINERY).filter(id => JOINERY[id][c.item_id]).map(id => FURNITURE[id].name) : []; if (plans.length) out.push(`목공 재료: ${plans.join(', ')}`);
+    if (c.item_id === 'junk') out.push('고물상의 너구리 장사꾼과 물건을 바꿀 때 써요'); if (junkOpen() && canPress(c)) out.push(`고물상에서 ${JUNK.cells}장을 누르면 한 등급 높은 한 장`);
     out.push(sellText(c));
   } else if (c.type === 'SEED') {
     const crop = CROPS[cropOf(c)], i = S.garden.plots.indexOf(c);
@@ -6440,6 +6701,7 @@ function describe(c) {
   } else if (c.type === 'TOOL') out.push(`한 장에 <em>${(appraiseTime() / 1000).toFixed(2).replace(/0$/, '')}초</em>`, '미가공 카드 위로 끌어도 감정해요', '닳지 않아요', pityText('appraise', '감정'));
   else if (c.type === 'MACHINE') out.push(`몬스터를 이기거나 보물상자를 열면 돌아요`, `릴 <em>${reelText()}</em>칸`, `잭팟 <em>${pct(jackpotRate(), 1)}</em>, 나오면 장수 ${MACHINE.mul}배`, '슬롯 부품을 꽂으면 릴이 늘고 잭팟이 잘 터져요');
   else if (c.type === 'PLACE') { const t = encounterTable(), sum = total(Object.values(t), v => v); out.push(Object.entries(t).map(([k, v]) => `${ENCOUNTERS[k].name} <em>${pct(v / sum, 1)}</em>`).join(', '), pityText('encounter', '조우')); }
+  if (junkOpen() && canScrap(c)) out.push(`분해하면 재료 <em>${backOf(c)}장</em>과 고철 <em>1장</em>`);
   return head + out.filter(Boolean).map(t => `<span>${t}</span>`).join('');
 }
 /** 휴대폰 아래 줄에 들어가는 두 줄 요약. 누르면 describe 전체가 펼쳐진다 */
@@ -6448,6 +6710,7 @@ function brief(c) {
   const line = c.type === 'RAW' ? `미가공 ${fmt(c.qty)}장`
     : c.item_id === 'gem' ? `공격 <em>+${Math.round(GEM_STAT.WEAPON.atk * GRADE[c.grade].stat)}</em> 또는 HP <em>+${Math.round(GEM_STAT.ARMOR.hp * GRADE[c.grade].stat)}</em>`
     : c.item_id === 'recipe_frag' ? S.unlocked.workshop ? `공방에서 종류를 고를 때 <em>${KIND_COST}장</em>씩` : '공방을 열면 써요'
+    : c.item_id === 'junk' ? junkOpen() ? `${fmt(c.qty)}장, 너구리와 물건을 바꿀 때 써요` : `${fmt(c.qty)}장`
     : isFood(c) ? `${yardOpen() ? '부엌 재료' : '부엌이 열리면 써요'}, 판매가 <em>${fmt(sellPrice(c))}G</em>`
     : c.type === 'SEED' ? (i => i < 0 ? `심으면 ${growSpan(CROPS[cropOf(c)])} 뒤 ${CROPS[cropOf(c)].name} <em>${CROPS[cropOf(c)].qty}장</em>` : ripe(i) ? '다 자랐어요' : `<em>${mmss(growLeft(i))}</em> 뒤에 다 자라요`)(S.garden.plots.indexOf(c))
     : c.type === 'EGG' ? c === S.room.egg ? eggReady() ? '깨어나려 해요!' : `<em>${mmss(hatchLeft())}</em> 더 따뜻하면 태어나요` : `둥지에 놓고 불을 때면 <em>${hatchSpan(c.grade)}</em> 뒤 태어나요`
@@ -6517,6 +6780,14 @@ function guide() {
     if (made) { const t = `${GRADE[made.grade].name} ${josa(FURNITURE[made.item_id].name, '을', '를')} 만들 수 있어요.`; return tip([t, `내 집의 목공에서 ${josa(go, '을', '를')} 누르세요`], [t, '', go, () => { openHome('JOIN'); build(); }]); }
     if (want && S.join.pin === want) return tip(['목공 칸의 그림자를 눌러 재료를 채워 보세요.', '카드를 끌어다 넣어도 돼요'], ['빈칸의 그림자를 눌러 채우세요.', '한 번에 한 장씩 들어가요', ...(tab === 'home' && S.home.mode === 'JOIN' ? [] : ['목공', () => openHome('JOIN')])]);
     if (want) { const t = `${josa(FURNITURE[want].name, '을', '를')} 만들 재료가 모였어요.`, need = Object.entries(JOINERY[want]).map(([m, n]) => `${ITEMS[m].raw.split(' ')[0]} ${n}`).join(', '); return tip([t, `내 집 목공: ${need}`], [t, need, '목공', () => openHome('JOIN', want)]); }
+  }
+  /* 고물상: 다 넣은 기계, 처음 해 보는 교환, 압축, 분해 */
+  if (junkOpen()) {
+    const job = junkPlan(), deal = !S.stat.traded && S.junk.deals.find(canTrade), heap = !S.stat.pressed && pressSets()[0], seen = tab === 'shop' && S.junk.mode === 'TRADE';
+    if (job) { const w = job.press ? '압축' : '분해', t = `기계에 넣은 ${josa(job.press ? '재료' : '물건', '을', '를')} ${w}할 수 있어요.`; return tip([t, `고물상에서 ${josa(w, '을', '를')} 누르세요`], [t, '', w, () => { openJunk('JUNK'); runJunk(); }]); }
+    if (deal) { const t = `고철로 ${josa(cardName(deal), '을', '를')} 바꿀 수 있어요.`, more = '너구리 장사꾼이 기다려요'; return tip([t, more], [t, more, '교환', seen ? () => { const i = S.junk.deals.indexOf(deal); if (i >= 0) trade(i); } : () => openJunk('TRADE')]); }
+    if (heap) { const t = `${josa(cardName(heap), '이', '가')} ${heap.qty}장 있어요.`, more = `${JUNK.cells}장을 누르면 한 등급 올라가요`; return tip([t, `고물상에서 ${more}`], [t, more, '고물상', () => { openJunk('JUNK'); loadJunk(stackKey(heap)); }]); }
+    if (!S.stat.scrapped && spareGear().length) return tip(['안 쓰는 물건은 고물상에서 분해해 보세요.', '재료를 조금 돌려받고 고철이 나와요'], ['안 쓰는 물건을 분해해 보세요.', '재료와 고철이 나와요', '고물상', () => { openJunk('JUNK'); loadJunk(); }]);
   }
   const strong = (a, b) => might(b) - might(a), gear = inv.filter(c => isEquip(c) && !S.pet.slots[c.type]).sort(strong)[0];
   if (gear) return tip([`${josa(cardName(gear), '을', '를')} ${me}에게 끌어 보세요.`, '장착하면 바로 강해져요'], [`새 ${josa(cardName(gear), '이', '가')} 있어요.`, '장착하면 바로 강해져요', '장착', send(gear, `pet:${gear.type}`)]);
@@ -6599,7 +6870,7 @@ let dirty = true;
 Bus.on('dirty', () => { dirty = true; });
 function render() {
   dirty = false;
-  renderInv(); renderPet(); renderLens(); renderForge(); renderWork(); renderGarden(); renderRoom(); renderHome(); renderShop(); renderTabs(); renderInfo(); World.render();
+  renderInv(); renderPet(); renderLens(); renderForge(); renderWork(); renderGarden(); renderRoom(); renderHome(); renderShop(); renderJunk(); renderTabs(); renderInfo(); World.render();
   Enc.update();
   Drag.refresh();
 }
@@ -6692,6 +6963,7 @@ function live() {
   Ring(S.lens.card ? S.lens.t / appraiseTime() : -1);
   const left = (shopCycle() - S.shop.t) / 1000;
   $('#sellBar').style.setProperty('--v', S.shop.t / shopCycle()); setText($('#nextSell'), S.unlocked.shop ? `다음 판정 ${Math.ceil(left)}초` : '');
+  if (junkOpen()) setText($('#tLeft'), `${mmss(TRADE.refresh - S.junk.t)} 뒤 새 물건`);
   if (goldShown !== S.gold) { const d = S.gold - goldShown; goldShown = Math.abs(d) < 1 ? S.gold : goldShown + d * 0.18 + Math.sign(d) * 0.5; if ((d > 0) !== (S.gold - goldShown > 0)) goldShown = S.gold; setText($('#goldNum'), goldText(goldShown)); }
 }
 
@@ -6992,9 +7264,35 @@ show('widened', () => {
   const t = `방이 넓어졌어요! 가구 ${S.home.slots.length}개, 공간 ${roomSize()}`; toast(t); log(t, 'LEGENDARY');
 });
 
+/* 고물상 */
+/** 고물상이 가려져 있으면 상점 탭이나 바꾸기 단추에서 보여 준다 */
+const junkSpot = el => [el, $('#stalls'), $('#tabs [data-tab=shop]')].map(x => Fx.center(x)).find(p => p.w) || Fx.center($('#grid'));
+show('pressed', (c, used) => {
+  const o = junkSpot($('#junkOut')), r = rankOf(c.grade);
+  if ($('#junkOut').offsetParent) used.forEach((x, i) => Fx.flyTo(Fx.center(UI.press[i]), $('#junkOut'), imgOf(...spriteOf(x)), { delay: i * 45, dur: 300 }));
+  Sfx.play('press', r);
+  later(420, () => { Fx.burst(o.x, o.y, 22, { colors: SPARK[c.grade], v: 260, life: 0.6 }); if ($('#junkOut').offsetParent) popOut(c, $('#matShop'), $('#junkOut')); if (r >= 3) Fx.flash(r === 4 ? '#ffd9ec' : '#ffe9ad'); });
+  log(`${GRADE[used[0].grade].name} ${cardName(used[0])} ${used.length}장을 눌러 ${GRADE[c.grade].name} ${josa(cardName(c), '이', '가')} 됐어요`, c.grade);
+});
+/* 분해: 칸마다 부서지고, 나온 것들이 인벤토리로 날아간다 */
+show('scrapped', (got, used, kids, lucky) => {
+  const seen = !!UI.press[0].offsetParent, o = junkSpot($('#junkOut')), n = f => total(got.filter(f), c => c.qty), junk = c => c.item_id === 'junk';
+  Sfx.play('scrap'); if (seen) Fx.replay($('#press'), 'hurt');
+  used.forEach((x, i) => { const p = seen ? Fx.center(UI.press[i]) : o; later(i * 60, () => Fx.burst(p.x, p.y, 16, { colors: ['#faf8f3', '#3a3634', GRADE_COLOR[x.grade], '#cf9470'], v: 260, life: 0.7, size: [2, 5] })); });
+  got.forEach((c, i) => Fx.flyTo(o, $('#grid'), imgOf(...spriteOf(c)), { delay: 180 + i * 80 }));
+  const t = `${used.length > 1 ? `${used.length}개를` : josa(cardName(used[0]), '을', '를')} 분해해 재료 ${n(c => !junk(c))}장, 고철 ${n(junk)}장을 얻었어요`;
+  if (lucky) later(350, () => { Sfx.play('levelup', 1); toast('한 등급 높은 고철이 나왔어요!'); }); log(t + (kids ? `. 꽂혀 있던 ${kids}장은 돌려받았어요` : ''), used[0].grade);
+});
+show('traded', (c, i) => {
+  const row = $$('#deals .ware')[i], p = junkSpot(row), name = `${cardName(c)}${c.qty > 1 ? ` ${c.qty}장` : ''}`;
+  Sfx.play('trade', rankOf(c.grade)); Fx.graded(p.x, p.y, c.grade, 0.8); Fx.flyTo(p, $('#grid'), imgOf(...spriteOf(c)), { delay: 120, dur: 420 });
+  log(`너구리에게서 ${GRADE[c.grade].name} ${josa(name, '을', '를')} 받았어요`, c.grade);
+});
+show('restocked', () => { requestAnimationFrame(() => { if (dirty) render(); const el = $('#deals'); if (el.offsetParent) { Sfx.play('snap'); Fx.replay(el, 'in'); } }); });
+
 show('unlocked', u => {
-  render(); if (u.id === 'workshop') setTab('work'); if (u.id === 'garden_kitchen') setTab('garden'); if (u.id === 'petroom') setTab('room'); if (u.id === 'city') setTab('home');   // 새로 열린 곳을 먼저 그린 뒤 그 위에서 터뜨린다
-  const el = { shop: $('#matShop'), workshop: $('#matWork'), garden_kitchen: $('#matGarden'), petroom: $('#matRoom') }[u.id] || UI.placeCard, p = Fx.center(el);
+  render(); if (u.id === 'workshop') setTab('work'); if (u.id === 'garden_kitchen') setTab('garden'); if (u.id === 'petroom') setTab('room'); if (u.id === 'city') setTab('home'); if (u.id === 'junkyard') { S.junk.mode = 'JUNK'; setTab('shop'); render(); }   // 새로 열린 곳을 먼저 그린 뒤 그 위에서 터뜨린다
+  const el = { shop: $('#matShop'), workshop: $('#matWork'), garden_kitchen: $('#matGarden'), petroom: $('#matRoom'), junkyard: $('#matShop') }[u.id] || UI.placeCard, p = Fx.center(el);
   Sfx.play('levelup'); Fx.flash('#ffe9ad');
   if (p.w) Fx.burst(p.x, p.y, 60, { colors: [...RAINBOW, '#ffffff'], v: 380, life: 1.1 });
   Fx.replay(el, 'in'); toast(`${josa(u.name, '이', '가')} 열렸어요. ${u.why}`); log(`${josa(u.name, '을', '를')} 해금했어요`, 'LEGENDARY');
@@ -7005,12 +7303,13 @@ show('unlocked', u => {
   }
   if (u.gift?.egg) log('알을 하나 받았어요. 알은 산과 광산에서 가끔 나와요', 'RARE');
   if (u.id === 'city') { const q = Fx.center($('#hall')); if (q.w) later(350, () => Fx.burst(q.x, q.y, 24, { colors: ['#ffd25e', '#ffffff'], kind: 'star', v: 220, life: 0.9, w: q.w, h: q.h })); log(`천 ${u.gift.cloth}장을 받았어요. 천은 도시에서만 나와요`, 'RARE'); log('내 집이 생겼어요. 목공에서 가구를 만들어 방에 놓아 보세요', 'RARE'); }
+  if (u.id === 'junkyard') { log(`고철 ${u.gift.junk}장을 받았어요. 고물 더미와 분해에서 더 나와요`, 'RARE'); log('너구리 장사꾼이 10분마다 새 물건을 가져와요', 'RARE'); }
   if (PLACES[u.id]) later(500, World.open);
 });
 
 /* 판매 */
 show('sold', (c, i, gold) => {
-  const p = Fx.center(UI.shelf[i].slot), from = p.w ? p : Fx.center($('#tabs button[data-tab=shop]'));
+  const from = junkSpot(UI.shelf[i].slot);
   Sfx.play('coin', rankOf(c.grade) + 1);
   Fx.coins(from, Fx.center($('#gold img')), 3 + rankOf(c.grade) * 2);
   Fx.burst(from.x, from.y, 12, { colors: ['#ffd25e', '#ffffff'], v: 170, life: 0.5 });
@@ -7049,12 +7348,12 @@ const Drag = (() => {
   /* 휴대폰 탭에 놓으면 그 작업 공간의 알맞은 칸으로 넣는다 */
   function tabDrop(src, tab) {
     const c = cardAt(src); if (!c) return null;
-    const same = S.shop.slots.findIndex(x => x && x.stackable && stackKey(x) === stackKey(c)), mix = `merge:${S.work.merge.indexOf(null)}`;
+    const same = S.shop.slots.findIndex(x => x && x.stackable && stackKey(x) === stackKey(c)), mix = `merge:${S.work.merge.indexOf(null)}`, shelf = `shop:${same >= 0 ? same : S.shop.slots.indexOf(null)}`, press = `junk:${S.junk.cells.indexOf(null)}`;
     const cand = { lens: ['lens', ...S.tool.slots.map((x, i) => x ? '' : `tool:${i}`)], forge: [`cell:${S.forge.cells.indexOf(null)}`],
                    work: [`work:${c.item_id}`, mix], merge: [mix], garden: [`plot:${S.garden.plots.indexOf(null)}`, `pot:${S.pot.cells.indexOf(null)}`],
                    room: ['nest:0', S.room.mode === 'SEW' ? '' : 'stove:0', `sew:${S.sew.cells.indexOf(null)}`, 'stove:0', ...sick().map(id => `cat:${id}`)],
                    home: [S.home.mode === 'JOIN' ? `join:${S.join.cells.indexOf(null)}` : homeFor(c), homeFor(c), `join:${S.join.cells.indexOf(null)}`],
-                   shop: [`shop:${same >= 0 ? same : S.shop.slots.indexOf(null)}`] }[tab];
+                   junk: [press], stall: [shelf], shop: [S.junk.mode === 'JUNK' ? press : '', shelf] }[tab];
     return cand.find(x => x && !x.endsWith(':-1') && canDrop(src, x)) || null;
   }
   /** 조합대에 합칠 카드(장비, 스킨, 가구)를 넣을 수 없거나, 합칠 카드가 이미 있어서 재료를 못 넣는 이유. 상관없으면 null */
@@ -7074,7 +7373,8 @@ const Drag = (() => {
     if (c.type === 'TOOL_OPT' && (at === 'lens' || at === 'tool')) return S.tool.slots.length ? '도구 옵션 칸이 꽉 찼어요' : '돋보기를 강화하면 꽂을 칸이 열려요';
     if (c.type === 'EGG') return src === 'nest:0' ? '' : at !== 'nest' && at !== 'room' ? '알은 펫룸의 둥지에 놓아요' : eggReady() ? '깨어나려는 알이 있어요. 먼저 맞이해 주세요' : '같은 등급의 알을 이미 품고 있어요';
     if (at === 'lens') return '이미 감정한 카드예요';
-    if (at === 'shop') return S.unlocked.shop ? '' : '상점을 먼저 해금해 주세요';
+    if (at === 'junk') { const put = junkCards(); return c.item_id === 'recipe_frag' || !canScrap(c) && c.type !== 'MATERIAL' ? '재료나 장비, 옵션, 스킨, 가구만 넣어요' : !S.junk.cells.includes(null) ? '기계가 꽉 찼어요' : !canScrap(c) && c.grade === 'MYTHIC' ? '신화보다 높은 등급은 없어요' : put.length && put.some(canScrap) !== canScrap(c) ? '압축할 재료와 분해할 물건은 함께 넣을 수 없어요' : put.length ? '같은 재료, 같은 등급끼리만 압축해요' : ''; }
+    if (at === 'shop' || at === 'stall') return S.unlocked.shop ? '' : '상점을 먼저 해금해 주세요';
     if (src.startsWith('plot:')) return ripe(+src.slice(5)) ? '' : '심은 씨앗은 인벤토리로만 뽑을 수 있어요';
     if (c.type === 'SEED') return at !== 'plot' && at !== 'garden' ? '씨앗은 텃밭에 심어요' : S.garden.plots.includes(null) ? '' : '밭이 꽉 찼어요. 다 자란 작물부터 거두세요';
     if (c.type === 'DISH' && (k === 'cat' || at === 'room')) return !DISHES[c.item_id].heal ? '쉬는 고양이에게는 버섯죽만 줘요' : k === 'cat' && isOut(a) ? '나가 있는 고양이는 펫 카드에 주세요' : '다친 고양이가 없어요';
@@ -7229,6 +7529,7 @@ const Drag = (() => {
       return out;
     }
     if (src.startsWith('home:')) { add('치우기', 'inv'); return out; }
+    if (src.startsWith('junk:')) { add('빼기', 'inv'); if (junkCards().length > 1) out.push({ name: '모두 빼기', run: clearJunk }); return out; }
     for (const k of ['pot', 'sew', 'join']) if (src.startsWith(`${k}:`)) { add('빼기', 'inv'); if (inCells(k).length > 1) out.push({ name: '모두 빼기', run: () => clearCells(k) }); return out; }
     if (!src.startsWith('inv:')) { add(src.startsWith('pet:') ? '벗기' : '빼기', 'inv'); if (src === 'lens' && S.lens.next.length) out.push({ name: '모두 빼기', run: clearLens }); if (src.startsWith('cell:') && inCells().length > 1) out.push({ name: '모두 빼기', run: () => clearCells() }); return out; }
     if (c.type === 'RAW') { add('감정', 'lens', 'lens'); if (rawIds().length > 1) out.push({ name: '모두 감정', run: appraiseAll, tab: 'lens' }); }
@@ -7239,6 +7540,8 @@ const Drag = (() => {
     if (roomOpen() && c.type === 'MATERIAL' && c.item_id === 'wood' && (S.room.egg && !eggReady() || atRoom && S.room.mode === 'NEST')) add('화로', 'stove:0', 'room', whyNot(src, 'stove'));
     if (c.type === 'FURNITURE') add(twinOf(c) >= 0 ? '바꾸기' : '놓기', homeFor(c), 'home', S.home.slots.includes(null) || twinOf(c) >= 0 ? whyNot(src, 'home:0') : '방에 빈칸이 없어요. 방을 넓히거나 다른 가구를 치워 주세요');
     if (homeOpen() && $('#app').dataset.tab === 'home' && S.home.mode === 'JOIN' && c.type === 'MATERIAL' && Object.values(JOINERY).some(n => n[c.item_id])) add('목공', `join:${S.join.cells.indexOf(null)}`, 'home', whyNot(src, 'join'));
+    const hole = `junk:${S.junk.cells.indexOf(null)}`;
+    if (atJunk() && c.type === 'MATERIAL' && c.item_id !== 'recipe_frag') { if (canPress(c) && c.qty >= JUNK.cells) out.push({ name: '압축', tab: 'shop', fit: true, run: () => loadJunk(stackKey(c)) }); else add('압축', hole, 'shop', whyNot(src, 'junk')); }
     if (c.type in FUSES) { const k = FUSES[c.type]; add('합치기', `${k}:${TABLE[k].at().cells.indexOf(null)}`, BENCH[k], whyNot(src, k)); }
     if (c.item_id === 'gem' || c.type === 'OPTION') {
       const hosts = PET_SLOTS.filter(t => S.pet.slots[t]?.slots?.includes(null));
@@ -7257,13 +7560,15 @@ const Drag = (() => {
       if (c.item_id === 'recipe_frag') out.push(full ? { name: '공방', tab: 'work', run: pickKind } : { name: '공방', no: `공방을 열면 써요 (${fmt(UNLOCKS.find(u => u.id === 'workshop').cost)}G)` });
     }
     if (full && isOption(c)) add('합성', tabDrop(src, 'merge'), 'work', whyNot(src, 'merge'));
-    if (c.type !== 'RAW' && c.type !== 'EGG') add('진열', tabDrop(src, 'shop'), 'shop', S.unlocked.shop ? '진열대가 꽉 찼어요' : `상점을 먼저 해금해 주세요 (${UNLOCKS[0].cost}G)`);
-    const top = goal(src); out.forEach(a => { a.best = !!a.to && a.to === top; });
+    if (junkOpen() && canScrap(c)) add('분해', hole, 'shop', whyNot(src, 'junk'));
+    if (c.type !== 'RAW' && c.type !== 'EGG') add('진열', tabDrop(src, 'stall'), 'shop', S.unlocked.shop ? '진열대가 꽉 찼어요' : `상점을 먼저 해금해 주세요 (${UNLOCKS[0].cost}G)`);
+    const top = goal(src); out.forEach(a => { a.best = a.fit || !!a.to && a.to === top; });
     return out;
   }
   /** 두 번 누르면 갈 곳. 펫룸이나 목공을 보고 있으면 화로, 바느질 칸, 목공 칸이 먼저고, 나머지는 bestDrop 이 정한다 */
   function goal(src) {
-    const c = cardAt(src), hole = S.sew.cells.indexOf(null), gap = S.join.cells.indexOf(null);
+    const c = cardAt(src), hole = S.sew.cells.indexOf(null), gap = S.join.cells.indexOf(null), press = `junk:${S.junk.cells.indexOf(null)}`;
+    if (atJunk() && (small() || junkCards().length) && src.startsWith('inv:') && canDrop(src, press) && (c.type === 'MATERIAL' || junkCards().length || worse(c))) return press;
     if (homeOpen() && $('#app').dataset.tab === 'home' && S.home.mode === 'JOIN' && src.startsWith('inv:') && c?.type === 'MATERIAL' && gap >= 0) {
       const n = countBy([...inCells('join'), c]), pin = JOINERY[S.join.pin];
       if ((pin ? [pin] : Object.values(JOINERY)).some(need => partOf(n, need)) && canDrop(src, `join:${gap}`)) return `join:${gap}`;
@@ -7283,7 +7588,7 @@ const Drag = (() => {
   /** 조합 칸에 한 장 넣은 뒤에도 더 넣을 데가 있는 더미인가 */
   const useful = (src, k = 'cell') => { const c = cardAt(src), T = TABLE[k].at(); return !!c?.stackable && T.cells.includes(null) && (!T.pin || ghosts(k).includes(c.item_id)); };
   /** 한 장씩 놓는 곳(조합 칸, 냄비, 밭)에 놓은 뒤에도 같은 더미를 더 놓을 수 있는가 */
-  const again = (src, to) => { const k = to.split(':')[0]; return k === 'plot' ? !!cardAt(src) && S.garden.plots.includes(null) : k in TABLE && useful(src, k); };
+  const again = (src, to) => { const k = to.split(':')[0]; return k === 'junk' ? !!cardAt(src) && S.junk.cells.includes(null) : k === 'plot' ? !!cardAt(src) && S.garden.plots.includes(null) : k in TABLE && useful(src, k); };
   /** 단추를 눌렀을 때. 꽂을 보석이나 조합 칸에 넣을 재료처럼 한 장씩 쓰는 더미는 남아 있으면 계속 고른 채로 둔다 */
   function act(a, src = sel) {
     if (!a) return;
@@ -7296,7 +7601,7 @@ const Drag = (() => {
   }
   /** 두 번 눌렀는데 갈 곳이 없을 때의 이유 */
   const quickWhy = src => { const t = cardAt(src)?.type; return src === 'nest:0' ? '아직 품는 중이에요. 꺼내려면 인벤토리로 끌어 놓으세요' : src.startsWith('cat:') ? whyNot(src, 'pet') : t === 'EGG' ? S.room.egg ? '품고 있는 알이 있어요. 바꾸려면 둥지에 끌어다 놓으세요' : whyNot(src, 'nest') : src.startsWith('plot:') ? '아직 자라는 중이에요. 뽑으려면 인벤토리로 끌어 놓으세요' : src === 'pet:DISH' ? whyNot(src, 'inv') : t === 'SEED' ? whyNot(src, 'plot') : t === 'DISH' ? whyNot(src, 'pet') || '먹는 중인 요리가 있어요. 바꾸려면 요리 칸에 끌어다 놓으세요' : ''; };
-  const BENCH = { cell: 'forge', work: 'work', merge: 'work', shop: 'shop', tool: 'lens', plot: 'garden', pot: 'garden', nest: 'room', stove: 'room', sew: 'room', cat: 'room', home: 'home', join: 'home' };   // 두 번 눌러 보낸 곳이 가려져 있으면 펼친다
+  const BENCH = { cell: 'forge', work: 'work', merge: 'work', shop: 'shop', tool: 'lens', plot: 'garden', pot: 'garden', nest: 'room', stove: 'room', sew: 'room', cat: 'room', home: 'home', join: 'home', junk: 'shop' };   // 두 번 눌러 보낸 곳이 가려져 있으면 펼친다
   function tap(target, x, y) {
     const card = target.closest('.card[data-loc]'), loc = card?.dataset.loc;
     if (headAt(loc)) setGear(loc);
@@ -7314,7 +7619,7 @@ const Drag = (() => {
     if (sel && loc === sel) {
       const quick = performance.now() - selAt < 420, src = sel, to = quick && goal(src);
       select(null);
-      if (quick) { if (to) { const t = BENCH[to.split(':')[0]]; if (t) setTab(t); dropCard(src, to); } else if (!headAt(src)) { Sfx.play('deny'); toast(src === 'magnifier' ? '감정할 미가공 카드가 없어요' : cardAt(src)?.item_id === 'recipe_frag' ? '공방에서 옵션 종류를 고르면 저절로 쓰여요' : worse(cardAt(src)) ? cardAt(src).type === 'SKIN' ? '같은 스킨을 이미 입고 있어요' : cardAt(src).type === 'FURNITURE' ? '방에 더 좋은 같은 가구가 있어요' : '지금 낀 장비가 더 좋아요. 그래도 바꾸려면 끌어 놓으세요' : quickWhy(src) || '지금은 보낼 곳이 없어요'); } }
+      if (quick) { if (to) { const t = BENCH[to.split(':')[0]]; if (t) setTab(t); if (to.startsWith('junk:') && canPress(cardAt(src)) && cardAt(src).qty >= JUNK.cells) loadJunk(stackKey(cardAt(src))); else dropCard(src, to); } else if (!headAt(src)) { Sfx.play('deny'); toast(src === 'magnifier' ? '감정할 미가공 카드가 없어요' : cardAt(src)?.item_id === 'junk' ? '고철은 고물상의 교환에서 써요' : cardAt(src)?.item_id === 'recipe_frag' ? '공방에서 옵션 종류를 고르면 저절로 쓰여요' : worse(cardAt(src)) ? cardAt(src).type === 'SKIN' ? '같은 스킨을 이미 입고 있어요' : cardAt(src).type === 'FURNITURE' ? '방에 더 좋은 같은 가구가 있어요' : '지금 낀 장비가 더 좋아요. 그래도 바꾸려면 끌어 놓으세요' : quickWhy(src) || '지금은 보낼 곳이 없어요'); } }
       return;
     }
     if (sel && !(small() && card?.closest('.grid'))) {   // 휴대폰에서 인벤토리 카드를 누르면 언제나 그 카드를 고른다
@@ -7323,11 +7628,15 @@ const Drag = (() => {
         if (to) { const src = sel; select(null); dropCard(src, to); if (again(src, to)) select(src, true); return; }
       }
     }
-    const box = target.closest('.slot'), hole = UI.cells.indexOf(box), bowl = UI.pots.indexOf(box), hem = UI.seam.indexOf(box), peg = UI.join.indexOf(box), spot = UI.home.indexOf(box);
+    const box = target.closest('.slot'), hole = UI.cells.indexOf(box), bowl = UI.pots.indexOf(box), hem = UI.seam.indexOf(box), peg = UI.join.indexOf(box), spot = UI.home.indexOf(box), vise = UI.press.indexOf(box);
     if (!sel && hole >= 0 && !S.forge.cells[hole]) return fillCell(hole);   // 빈 조합 칸을 바로 누르면 그림자가 가리키는 카드가 들어간다
     if (!sel && bowl >= 0 && !S.pot.cells[bowl]) return fillCell(bowl, 'pot');
     if (!sel && hem >= 0 && !S.sew.cells[hem]) return fillCell(hem, 'sew');
     if (!sel && peg >= 0 && !S.join.cells[peg]) return fillCell(peg, 'join');
+    if (!sel && vise >= 0 && !card) {                                                            // 빈 기계 칸: 넣던 재료를 한 장 더
+      const key = junkCards()[0] && stackKey(junkCards()[0]); if (key && S.inv[key] && dropCard(`inv:${key}`, `junk:${vise}`)) return;
+      Sfx.play('deny'); return toast(key && !canScrap(junkCards()[0]) ? '같은 재료가 더 없어요' : '아래 목록에서 고르거나 카드를 끌어다 놓으세요');
+    }
     if (!sel && spot >= 0 && !card) {                                                            // 빈 방 자리: 그림자가 가리키는 가구를 놓는다
       const next = spot < S.home.slots.length && homeBest(true); if (next) return void dropCard(`inv:${next.c.uid}`, `home:${spot}`);
       Sfx.play('deny'); return toast(spot < S.home.slots.length ? homeWhy() : `방을 넓히면 열려요. ${fmt(HOUSE[S.home.level + 1].cost)}G가 들어요`);
@@ -7679,7 +7988,7 @@ function buildTest() {
     },
     app() { Force.appGrade = val('#tApp'); toast(Force.appGrade ? `다음 감정은 ${josa(GRADE[Force.appGrade].name, '이에요', '예요')}` : '다시 무작위로 돌렸어요'); },
     raw() { Object.keys(ITEMS).filter(id => !CROPS[id]).forEach(id => addCard(Cards.raw(id, 10))); },         // 작물은 미가공으로 나오지 않는다
-    mat() { const g = val('#tMat'); ['wood', 'ore', 'gem', 'food_mat', 'scrap', 'cloth', ...Object.keys(CROPS)].forEach(id => addCard(Cards.material(id, g, 9))); },
+    mat() { const g = val('#tMat'); ['wood', 'ore', 'gem', 'food_mat', 'scrap', 'cloth', 'junk', ...Object.keys(CROPS)].forEach(id => addCard(Cards.material(id, g, 9))); },
     food() { const g = val('#tMat'); Object.keys(SEEDS).forEach(id => addCard(Cards.seed(g, id, 2))); Object.keys(DISHES).forEach(id => addCard(Cards.dish(id, g, 2))); },
     opt() { const g = val('#tMat'); ['opt_sharp', 'plc_luck', 'tol_clear', 'rel_add'].forEach(id => addCard(Cards.option(g, id))); },
     gear() { const g = val('#tMat'); for (const id in EQUIPS) for (let i = 0; i < FUSE_QTY; i++) addCard(Cards.equip(id, g)); },
@@ -7775,7 +8084,7 @@ const store = () => { if (!Cloud.stopped) Save.write(); };       // 다른 곳�
 setInterval(store, 3000);
 /* 되돌아가면 아까운 일은 바로 저장한다. 새로고침할 때는 마지막 저장이 늦게 닿을 수 있다 */
 let saveSoon = 0;
-for (const k of ['unlocked', 'forged', 'made', 'merged', 'upgraded', 'travel', 'cooked', 'harvested', 'ate', 'hatched', 'sewn', 'swapped', 'stoked', 'built', 'widened']) Bus.on(k, () => { clearTimeout(saveSoon); saveSoon = setTimeout(store, 60); });
+for (const k of ['unlocked', 'forged', 'made', 'merged', 'upgraded', 'travel', 'cooked', 'harvested', 'ate', 'hatched', 'sewn', 'swapped', 'stoked', 'built', 'widened', 'pressed', 'scrapped', 'traded', 'restocked']) Bus.on(k, () => { clearTimeout(saveSoon); saveSoon = setTimeout(store, 60); });
 addEventListener('pagehide', store);
 document.addEventListener('visibilitychange', () => { if (document.hidden) { store(); Cloud.leave(); } else { Cloud.back(); tick(); } });
 Cloud.build();

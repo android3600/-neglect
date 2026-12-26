@@ -1315,7 +1315,9 @@ const DEX = {
   mon:  { name: '몬스터', ids: Object.keys(MONSTERS),     key: 'encLuck',    v: 0.02, text: '희귀 이상 조우' },
 };
 
-/* 고양이 배낭 [임의]. 화면을 보지 않는 동안에는 미가공 카드를 이만큼 주우면 탐험을 멈추고 집에서 쉰다. 보고 있을 때는 제한이 없다 */
+/* 고양이 배낭 [임의]. 자리를 비운 동안(창을 닫은 동안도) 미가공 카드를 이만큼 주우면 탐험을 멈추고 집에서 쉬며, slow 마다 동네에서 한 장씩만 더 줍는다.
+   비운 지 most 가 지나면 그것도 멈춘다. 보고 있을 때는 제한이 없다 */
+const AWAY = { slow: 180000, most: 8 * 3600e3 };
 const BAG = [{ size: 100 }, { size: 150, cost: 3000 }, { size: 200, cost: 10000 }, { size: 300, cost: 30000 }];
 
 /* 우두머리 [임의]. 월드맵에서 직접 도전한다. 이길 때마다 한 단계 오르고, HP와 공격이 grow 배씩 세진다.
@@ -4346,7 +4348,7 @@ const Sprite = (() => {
  *    화면·소리는 Bus 이벤트를 듣고 따라온다.
  * ============================================================ */
 const SAVE_KEY = 'idle-card-proto-v1';
-const SAVE_VER = 14;                // 카드 종류나 장소, 칸이 늘 때마다 1 올린다. 서버 기록의 수가 더 크면 읽지 않고 새로고침을 권한다
+const SAVE_VER = 15;                // 카드 종류나 장소, 칸이 늘 때마다 1 올린다. 서버 기록의 수가 더 크면 읽지 않고 새로고침을 권한다
 let S;                              // 저장되는 게임 상태 전부
 let rng = Math.random;
 let quiet = false;                  // 탭이 가려진 동안 밀린 시간을 몰아서 계산할 때 true
@@ -4389,7 +4391,10 @@ const newState = () => withPlace({
   ask: { list: [], t: ASK.every * ASK.slots, love: {} },   // 의뢰판. list: 손님 { who, item_id, grade, qty, gold }, t: 빈자리가 난 뒤 흐른 시간, love: 손님마다 모은 하트
   dex: { seen: { cheese_cat: 1 }, got: {} },   // 도감. seen: 찾은 등급(1 일반, 2 희귀, 4 에픽, 8 전설, 16 신화의 합), got: 쪽마다 받은 보상 단계
   boss: { mountain: 0, mine: 0, city: 0 }, duel: null, sore: {},   // boss: 장소마다 이긴 단계, duel: 곧 도전할 장소, sore: 졌을 때의 공격력 (다시 권할 때를 가린다)
-  bag: { level: 0, n: 0, got: {} }, // 배낭. n, got: 이번에 자리를 비운 동안 주운 장수와 종류
+  /* 배낭. n, got: 이번에 자리를 비운 동안 주운 장수와 종류, more: 그 가운데 배낭이 찬 뒤 동네에서 주운 장수, t: 비운 동안 흐른 시간, slow: 다음 한 장까지 흐른 시간,
+     out: 자리를 비운 중이면 { at 언제부터, met·earned 그때의 조우와 번 골드, broke 부서진 장비 } */
+  bag: { level: 0, n: 0, got: {}, more: 0, t: 0, slow: 0, rest: 0, out: null },
+  left: 0,                          // 여기까지 시간을 계산했다 (실제 시각). 창을 닫았다 열면 그 뒤로 흐른 만큼을 계산한다
   unlocked: {}, book: {},           // book: 만들어 본 장비 (종류, 종류__등급)
   buffs: [],
   pity: { encounter: { LEGENDARY: 0, MYTHIC: 0 }, appraise: { LEGENDARY: 0, MYTHIC: 0 } },   // 조우용과 감정용을 분리
@@ -4462,15 +4467,20 @@ const isEquip = c => ['WEAPON', 'ARMOR', 'ACCESSORY'].includes(c.type);
 const isOption = c => c.type in OPTION_DUR;
 
 /* ── 고양이 배낭: 자리를 비운 동안에만 쓴다 ── */
-let gone = false;                   // 화면을 보지 않는 동안 true
-const bagSize = () => BAG[S.bag.level].size, bagFull = () => gone && S.bag.n >= bagSize();
+const bagSize = () => BAG[S.bag.level].size, bagFull = () => !!S.bag.out && S.bag.n >= bagSize();
 /** 배낭이 차서 집에서 쉬는 중인가. 싸우던 것과 요양은 마저 한다 */
 const atHome = () => bagFull() && S.fsm.state === 'EXPLORING' && !S.fsm.enc;
-function leave() { gone = true; S.bag.n = 0; S.bag.got = {}; S.bag.rest = 0; }
-function comeBack() { gone = false; }
+/** 자리를 비우기 시작한다. 이미 비운 중이면(가려 둔 채 닫힌 창을 다시 열었을 때) 하던 것을 이어 간다 */
+function leave(at = 0) { if (!S.bag.out) S.bag = { level: S.bag.level, n: 0, got: {}, more: 0, t: 0, slow: 0, rest: 0, out: { at, met: S.stat.met, earned: S.stat.earned, broke: [] } }; }
+function comeBack() { S.bag.out = null; }
+/** 배낭이 찬 뒤: 동네를 돌며 천천히 한 장씩 줍는다. 싸우지 않고 장비도 닳지 않는다 */
+function stroll(dt) {
+  const B = S.bag; if (B.t >= AWAY.most) return;
+  for (B.slow += dt; B.slow >= AWAY.slow; B.slow -= AWAY.slow) { B.more++; bring({ [pick(reelOf(S.place.item_id))]: 1 }); }
+}
 /** 주운 미가공 카드 { 품목: 장수 } 를 인벤토리에 넣는다 */
 function bring(got) {
-  for (const id in got) { addCard(Cards.raw(id, got[id])); if (gone) { S.bag.n += got[id]; S.bag.got[id] = (S.bag.got[id] || 0) + got[id]; } }
+  for (const id in got) { addCard(Cards.raw(id, got[id])); if (S.bag.out) { S.bag.n += got[id]; S.bag.got[id] = (S.bag.got[id] || 0) + got[id]; } }
 }
 function growBag() {
   const next = BAG[S.bag.level + 1]; if (!next || S.gold < next.cost) return false;
@@ -5077,7 +5087,7 @@ function tickRoom(dt) {
   const R = S.room;
   for (const id in R.cats) if (R.cats[id].life < 1 && !isOut(id)) mend(id, dt / restTime(R.cats[id]));
   if (!burning()) return;
-  R.fire = Math.max(0, R.fire - dt); R.t += dt * haste('hatchCut');
+  R.t += Math.min(dt, R.fire) * haste('hatchCut'); R.fire = Math.max(0, R.fire - dt);
   if (eggReady()) { Bus.emit('stirring', R.egg); touch(); } else if (!R.fire) { Bus.emit('fireOut', R.egg); touch(); }
 }
 /** 이 등급의 알에서 태어날 고양이. 처음에는 꼭 새 고양이고, 그 뒤로도 아직 못 만난 쪽이 두 배로 잘 나온다 */
@@ -5553,10 +5563,11 @@ function bestDrop(src) {
 const STEP = 50;
 let backlog = 0;
 function step(dt) {
-  S.age += dt; if (!quiet) S.act += dt;
+  S.age += dt; if (!quiet) S.act += dt; if (S.bag.out) S.bag.t += dt;
   if (atHome()) {                                                      // 집에서 쉬는 동안: 버프와 요리는 줄지 않고, 요양할 때만큼 지나면 HP가 다 찬다
     if ((S.bag.rest += dt) >= restTime()) S.pet.hp = petStats().maxHp;
     if (S.room.next || S.going) { arrive(); relieve(); }
+    stroll(dt);
     return chores(dt);
   }
   if (S.buffs.length) {
@@ -5572,7 +5583,7 @@ function step(dt) {
 function chores(dt) { tickLens(dt); tickShop(dt); tickGarden(dt); tickRoom(dt); tickJunk(dt); tickAsk(dt); }
 function advance(ms) {
   backlog += ms;
-  while (backlog >= STEP) { backlog -= STEP; step(STEP); }
+  while (backlog >= STEP) { const dt = backlog >= 1000 && atHome() ? 1000 : STEP; backlog -= dt; step(dt); }      // 집에서 쉬는 긴 시간은 1초씩 (전투가 없으니 결과가 같다)
 }
 const Save = {
   write() { Line.mark(S); try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch { /* 저장소가 막힌 환경이면 저장 없이 진행 */ } },
@@ -5586,7 +5597,7 @@ const Save = {
   merge(s) {
     if (!s || s.v !== 1) return null;
     const base = newState(), { place, ...rest } = s;         // 첫 버전 저장본에는 산 하나만 place 로 들어 있다
-    const g = withPlace({ ...base, ...rest, pet: { ...base.pet, ...s.pet, slots: { ...base.pet.slots, ...s.pet?.slots } }, lens: { ...base.lens, ...s.lens }, forge: s.forge?.cells ? s.forge : base.forge, stat: { ...base.stat, ...s.stat }, work: { ...base.work, ...s.work }, room: { ...base.room, ...s.room }, home: { ...base.home, ...s.home }, junk: { ...base.junk, ...s.junk }, ask: { ...base.ask, ...s.ask, love: { ...s.ask?.love } }, boss: { ...base.boss, ...s.boss }, bag: { ...base.bag, level: s.bag?.level || 0 },
+    const g = withPlace({ ...base, ...rest, pet: { ...base.pet, ...s.pet, slots: { ...base.pet.slots, ...s.pet?.slots } }, lens: { ...base.lens, ...s.lens }, forge: s.forge?.cells ? s.forge : base.forge, stat: { ...base.stat, ...s.stat }, work: { ...base.work, ...s.work }, room: { ...base.room, ...s.room }, home: { ...base.home, ...s.home }, junk: { ...base.junk, ...s.junk }, ask: { ...base.ask, ...s.ask, love: { ...s.ask?.love } }, boss: { ...base.boss, ...s.boss }, bag: s.bag?.out ? { ...base.bag, ...s.bag } : { ...base.bag, level: s.bag?.level || 0 },
       places: { ...base.places, ...(place ? { mountain: place } : null), ...s.places } });
     g.dex = { seen: { ...s.dex?.seen }, got: { ...s.dex?.got } }; if (!s.dex) dexFill(g);
     if (!s.forge?.cells) for (const c of Object.values(s.forge || {})) if (c?.qty) { const k = stackKey(c); if (g.inv[k]) g.inv[k].qty += c.qty; else g.inv[k] = c; }   // 예전 대장간 칸의 재료는 인벤토리로
@@ -7156,9 +7167,9 @@ const Pack = (() => {
   function show(a) {
     const got = Object.entries(S.bag.got).sort((x, y) => y[1] - x[1]), n = S.bag.n, raws = rawIds().length;
     const h = Math.floor(a.min / 60), m = Math.floor(a.min % 60);
-    setText($('#packT'), '다녀왔어요!'); setText($('#packSub'), `${[h && `${h}시간`, (m || !h) && `${m}분`].filter(Boolean).join(' ')} 동안 조우 ${fmt(a.met)}번, 배낭 ${Math.min(n, bagSize())}/${bagSize()}장`);
+    setText($('#packT'), '다녀왔어요!'); setText($('#packSub'), `${[h && `${h}시간`, (m || !h) && `${m}분`].filter(Boolean).join(' ')} 동안 조우 ${fmt(a.met)}번, ${a.full ? `카드 ${fmt(n)}장` : `배낭 ${Math.min(n, bagSize())}/${bagSize()}장`}`);
     $('#loot').innerHTML = got.length ? got.map(([id, q], i) => `<span style="animation-delay:${Math.min(i * 45, 500)}ms" title="${ITEMS[id].raw}">${imgOf(id, 'raw')}<b>×${fmt(q)}</b><i>${ITEMS[id].raw}</i></span>`).join('') : '<p>주워 온 카드가 없어요</p>';
-    $('#packNews').innerHTML = [a.full && `배낭이 차서 ${petName()}이 집에서 쉬고 있었어요`, a.sold && `상점에서 <em>+${fmt(a.sold)}G</em> 벌었어요`, ...a.news, a.broke.length && `부서진 장비: ${a.broke.join(', ')}`].filter(Boolean).map(t => `<li>${t}</li>`).join('');
+    $('#packNews').innerHTML = [a.full && `배낭 ${bagSize()}장을 채우고 ${S.bag.more ? `동네에서 <em>${S.bag.more}장</em>을 더 주웠어요` : `${petName()}이 집에서 쉬고 있었어요`}`, a.sold && `상점에서 <em>+${fmt(a.sold)}G</em> 벌었어요`, ...a.news, a.broke.length && `부서진 장비: ${a.broke.join(', ')}`].filter(Boolean).map(t => `<li>${t}</li>`).join('');
     setText($('#btnUnpack'), raws ? '모두 감정' : '확인'); back = document.activeElement; box.hidden = false; paint(); $('.packbox').focus({ preventScroll: true }); Sfx.play('snap');
   }
   function close() { if (box.hidden) return; box.hidden = true; back?.focus?.({ preventScroll: true }); }
@@ -8678,9 +8689,9 @@ function adopt(g) {
     S = g; Drag.clear(); render(); live();
   } catch { S = was; render(); return false; }
   goldShown = S.gold; setText($('#goldNum'), goldText(S.gold)); recent.length = sales.length = 0; $('#log').textContent = '';
-  Enc.hide(); World.close(); Dex.close(); Pack.close(); comeBack(); Machine.sync(); if (was.at !== S.at) Scene.go(was.at); if (S.fsm.enc) Enc.show(S.fsm.enc);
+  Enc.hide(); World.close(); Dex.close(); Pack.close(); Machine.sync(); if (was.at !== S.at) Scene.go(was.at); if (S.fsm.enc) Enc.show(S.fsm.enc);
   $('#app').dataset.craft = 'forge'; $('#app').dataset.side = 'work'; setTab('lens'); paintWide(); fitRows(true); fitGarden(); Scene.resize();
-  backlog = 0; clock = Date.now(); away = null; Save.write(); touch();
+  backlog = 0; wake(); Save.write(); touch();
   return true;
 }
 
@@ -8698,23 +8709,26 @@ function buildSound() {
 }
 
 /* ── 시간: 실제 흐른 만큼 진행한다. 탭이 가려져도 돌아오면 그동안의 몫을 계산한다 ── */
-let clock = Date.now(), away = null;
-Bus.on('break', c => { if (away) away.broke.push(`${GRADE[c.grade].name} ${cardName(c)}`); });
+let clock = Date.now();
+/** 저장본이 멈춘 때부터 이어서 센다. 그 뒤로 닫혀 있던 시간은 다음 tick 이 한꺼번에 계산한다 */
+function wake() { clock = S.left > 0 ? Math.min(S.left, Date.now()) : Date.now(); }
+Bus.on('break', c => { if (S.bag.out) S.bag.out.broke.push(`${GRADE[c.grade].name} ${cardName(c)}`); });
 function tick() {
-  if (Cloud.stopped) { if (Cloud.mode !== 'check') clock = Date.now(); return; }
+  if (Cloud.stopped) { if (Cloud.mode === 'held' || Cloud.mode === 'old') clock = Date.now(); return; }
   if (Date.now() - clock > 90000 && Cloud.first()) return;
-  const now = Date.now(), dt = Math.min(Math.max(0, now - clock), 8 * 3600e3); clock = now;
+  const now = Date.now(), dt = Math.min(Math.max(0, now - clock), AWAY.most); clock = now;
   quiet = document.hidden || dt > 1500;
-  if (quiet && !away) { away = { at: now - dt, broke: [], ...S.stat }; leave(); }
-  advance(dt * speed);
+  if (quiet) leave(now - dt);
+  advance(dt * speed); S.left = now;
   quiet = document.hidden;
+  const away = S.bag.out;
   if (!quiet && away) {
-    const min = (now - away.at) / 60000, sold = S.stat.earned - away.earned, met = S.stat.met - away.met, grown = yardOpen() ? ripeOnes().length : 0, full = bagFull();
+    const min = Math.max(0, now - away.at) / 60000, sold = S.stat.earned - away.earned, met = S.stat.met - away.met, grown = yardOpen() ? ripeOnes().length : 0, full = bagFull();
     comeBack();
     const news = [grown && `다 자란 밭 ${grown}곳`, eggReady() && '알이 깨어나려 해요'].filter(Boolean);
     if (min >= 3 && (met || sold)) Pack.show({ min, sold, met, full, news, broke: away.broke });
     else if (min > 0.4 && met) toast(`자리를 비운 ${min < 1 ? '사이' : `${Math.floor(min)}분 동안`} 조우 ${met}번${sold ? `, 판매 +${fmt(sold)}G` : ''}${news.length ? `, ${news.join(', ')}` : ''}`);
-    away = null; Enc.sync(); Machine.sync(); touch();
+    Enc.sync(); Machine.sync(); touch();
   }
 }
 let lastFrame = performance.now();
@@ -8732,7 +8746,7 @@ function fitWidth() {
   if (meta.content !== want) meta.content = want;
 }
 fitWidth();
-S = Save.read() || newState();
+S = Save.read() || newState(); wake();
 buildUI(); buildTest(); buildSound(); UI.ready = true;
 goldShown = S.gold; setText($('#goldNum'), goldText(S.gold)); paintWide();
 render(); fitRows(true); fitGarden(); Scene.resize();

@@ -287,6 +287,8 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 .recent li i{width:6px;height:6px;background:var(--g)}
 
 /* 다섯 칸 조합대. 고른 조합법의 재료가 빈칸에 그림자로 뜬다 */
+.rig{position:relative;display:flex;align-items:center;gap:9px;flex:none;width:100%;height:46px;margin-bottom:9px;padding:0 9px 0 4px;text-align:left;color:var(--soft);background:var(--deep)}.rig::after{content:'';margin-left:auto;border:4px solid transparent;border-top-color:var(--soft);border-bottom:0}.rig[aria-expanded=true]{background:var(--lift)}.rig[aria-expanded=true]::after{transform:scaleY(-1)}
+.rig .pic{display:grid;place-items:center;width:38px;height:38px;flex:none;background:var(--gw);box-shadow:inset 0 0 0 3px var(--g)}.rig img{width:32px;height:32px;image-rendering:pixelated}.rig.none .pic{background:none;outline:2px dashed #b9aede;outline-offset:-2px;box-shadow:none}.rig .t{min-width:0;line-height:17px;white-space:nowrap}.rig b{display:block;font-weight:400;color:#fff}.rig i{font-style:normal}.rig em{color:#fff}.rig.todo::before{content:'';position:absolute;right:3px;top:3px;width:6px;height:6px;background:var(--moon)}.book .rise{color:var(--moon)}.book i em{color:#fff}
 .cells{display:flex;justify-content:space-between;flex:none}.cells .slot{--cw:42px;--ch:50px}
 .cells .c-tag,.cells .c-name,.cells .c-qty,.cells .c-pips{display:none}.cells .c-win{left:2px;right:2px;top:2px;height:36px}.cells .c-dur{top:34px;left:3px;right:3px}.cells .c-paws{left:0;right:0;bottom:1px;justify-content:center}
 .cells .slot:not(.full){cursor:pointer}.hint-of::before{outline-color:#b9aede}.hint-of>.ph img{animation:beckon 1.6s steps(4) infinite}@keyframes beckon{50%{transform:translateY(-2px)}}.lack::before{outline-color:#8c4a5e}.lack>.ph img{opacity:.5;animation:none}
@@ -469,7 +471,7 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
 .dex{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:14px;background:#120e1fd9}.dex[hidden]{display:none}
 .tome{display:flex;flex-direction:column;width:min(660px,100%);height:min(600px,100%);padding:12px 14px;background:var(--night);box-shadow:0 0 0 3px var(--moon),0 8px 0 3px #0007}.tome:focus{outline:0}
 .tome>header{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex:none}.tome h2{font:var(--f15);color:#fff}.tome header p{margin-right:auto;color:var(--soft)}.tome header b{color:var(--moon)}
-#dexPages{grid-template-columns:repeat(8,1fr)}#dexPages .todo::before{content:'';position:absolute;right:3px;top:3px;width:6px;height:6px;background:var(--moon)}
+#dexPages{grid-template-columns:repeat(9,1fr)}#dexPages .todo::before{content:'';position:absolute;right:3px;top:3px;width:6px;height:6px;background:var(--moon)}
 .prize{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;margin:11px 0 10px;flex:none;color:var(--soft)}.prize b{display:block;font:var(--f15);color:#fff}.prize em{color:var(--moon)}.prize p{line-height:18px}.prize .sellbar{grid-column:1/-1;margin:3px 0 0}
 .leafs{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:8px;align-content:start;overflow:hidden auto;padding:3px;scrollbar-width:thin;scrollbar-color:#6c63a0 transparent;overscroll-behavior:contain}
 .leafs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px 3px 8px;background:var(--deep);color:#fff}.leafs [aria-pressed=true]{box-shadow:0 0 0 3px var(--moon)}.leafs b{white-space:nowrap}
@@ -477,8 +479,8 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
 .feet{display:flex;gap:3px}.feet i{width:10px;height:8px;background:#4a4268;-webkit-mask:var(--paw) 0 0/10px 8px no-repeat;mask:var(--paw) 0 0/10px 8px no-repeat}.feet [data-g]{background:var(--g)}.feet [data-g=NORMAL]{background:#c3bfb8}
 .leafs .new::after{content:'N';position:absolute;right:3px;top:3px;padding:0 4px;background:var(--moon);color:var(--ink);line-height:14px}
 .dexsay{flex:none;min-height:36px;margin-top:9px;color:var(--soft);line-height:18px;word-break:keep-all}.dexsay b{color:#fff}
-@media (max-width:599px),(max-height:480px){.dex{padding:8px}.tome{padding:9px 10px;height:100%}.tome>header{margin-bottom:8px}#dexPages{grid-template-columns:repeat(4,1fr)}#dexPages button{height:30px}.prize{margin:9px 0 8px}.leafs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.leafs b{letter-spacing:-.5px}.dexsay{margin-top:6px}}
-@media (max-height:480px){#dexPages{grid-template-columns:repeat(8,1fr)}.tome{width:100%;padding:7px 10px}.tome>header{margin-bottom:5px}.prize{margin:6px 0;gap:3px 12px}.prize .btn{min-height:28px;margin-bottom:4px}.leafs{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}.dexsay{min-height:18px;margin-top:4px}.dexsay br{display:none}}
+@media (max-width:599px),(max-height:480px){.dex{padding:8px}.tome{padding:9px 10px;height:100%}.tome>header{margin-bottom:8px}#dexPages{grid-template-columns:repeat(5,1fr)}#dexPages button{height:30px}.prize{margin:9px 0 8px}.leafs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.leafs b{letter-spacing:-.5px}.dexsay{margin-top:6px}}
+@media (max-height:480px){#dexPages{grid-template-columns:repeat(9,1fr)}.tome{width:100%;padding:7px 10px}.tome>header{margin-bottom:5px}.prize{margin:6px 0;gap:3px 12px}.prize .btn{min-height:28px;margin-bottom:4px}.leafs{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}.dexsay{min-height:18px;margin-top:4px}.dexsay br{display:none}}
 /* 우두머리 */
 .foekey{width:100%;justify-content:center;height:28px;margin-top:7px;padding:0 4px;letter-spacing:-.5px}.foekey[aria-pressed=true]{background:var(--moon);color:var(--ink)}
 .map .foebox{display:grid;grid-template:"pic text" auto "btn btn" auto/60px minmax(0,1fr);gap:9px 11px;align-items:center;margin-top:11px;padding-top:11px;border-top:2px solid var(--line)}.foebox img{width:60px;height:60px;object-fit:contain;image-rendering:pixelated}
@@ -598,7 +600,8 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
   .lensrow,.lenside{display:contents}.glass{grid-area:glass}#toolSlot{grid-area:tool}#btnTool{grid-area:btn;min-height:42px;padding:0 4px}.toolopts{grid-area:opts}.pity{grid-area:pity}
  [data-tab=shop] .mat.shop{display:flex}
   /* 대장간: 조합 칸과 나올 카드 / 이름과 단추 / 옆으로 넘기는 조합법 */
-  [data-tab=forge] .mat.forge{display:grid;grid-template:"cells cells cells out" 58px "text clear btn btn" 34px "book book book book" 30px/minmax(0,1fr) auto 36px 56px;gap:5px 5px;align-content:center;align-items:center}
+  [data-tab=forge] .mat.forge{display:grid;grid-template:"rig cells cells cells out" 58px "text text clear btn btn" 34px "book book book book book" 30px/46px minmax(0,1fr) auto 36px 56px;gap:5px 5px;align-content:center;align-items:center}
+  .rig{grid-area:rig;width:46px;height:58px;margin:0;padding:0;background:none}.rig[aria-expanded=true]{background:none}.rig .t,.rig::after{display:none}.rig .pic{width:46px;height:54px;background:linear-gradient(var(--gw) 0 0) 0 0/100% 46px no-repeat var(--g)}.rig .pic{border:0;padding-bottom:8px}.rig[aria-expanded=true] .pic{outline:2px solid var(--moon);outline-offset:1px}.forge .cells .slot{--cw:42px}
   .cells{grid-area:cells;max-width:330px}.cells .slot{--cw:50px;--ch:58px}.cells .c-win{height:42px}.cells .c-dur{top:40px}
   .forge .yield,.garden .yield,.room .yield,.home .yield{display:contents}#forgeOut,#potOut,#sewOut,#joinOut{grid-area:out;--cw:56px;--ch:58px}:is(#forgeOut,#potOut,#sewOut,#joinOut) .c-win{height:42px}.make-text h3{font:var(--f12);color:#fff;margin:0;line-height:16px;white-space:nowrap}.make-text p{color:var(--soft);line-height:15px;white-space:nowrap}#btnForge,#btnCook,#btnSew,#btnNest,#btnBuild,#btnWiden{grid-area:btn;min-height:32px;padding:0 4px}.clear{height:32px;padding:0 7px}
   .recipebook{grid-area:book;flex-direction:row;align-items:center;gap:7px;margin:0 -10px 0 0;height:30px;min-width:0}.recipebook h3{margin:0}
@@ -725,7 +728,8 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
   .has-garden .wider{font-size:0;gap:5px}}
 @media (max-height:480px) and (max-width:719px){.deal .job{display:none}.has-junk[data-tab=shop] .mat.shop{column-gap:6px}.shop .cells .slot{--cw:32px}#junkOut{--cw:46px}[data-nook=JUNK] .n-junk{grid-template-columns:minmax(0,1fr) auto 52px}#btnJunk{font:var(--f12)}.has-junk .shelf{grid-template-columns:repeat(6,minmax(0,1fr))}.has-junk .shelf .slot{--cw:36px}}
 @media (max-height:480px) and (max-width:599px){.shop .cells{gap:2px}.shop .cells .slot{--cw:28px}#junkOut{--cw:42px}[data-nook=JUNK] .n-junk{grid-template-columns:minmax(0,1fr) auto 46px}.has-junk .shelf .slot{--cw:32px}.trader img{display:none}.deal{column-gap:4px;grid-template-columns:28px minmax(0,1fr) auto 40px}.cost img{display:none}.deal.ask{grid-template-columns:28px minmax(0,1fr) auto 50px 26px;column-gap:4px}.ask .no{width:26px}}
-@media (max-height:480px) and (max-width:599px){.space{display:none}.home .pot .slot{--cw:33px}.spot .slot{--cw:50px}.spot .c-win img,.oven img,.spot .ph img{width:32px;height:32px;margin:-24px 0 0 -16px}#btnNest{padding:0 2px}}
+@media (max-height:480px) and (max-width:719px){.forge .cells .slot{--cw:38px}}
+@media (max-height:480px) and (max-width:599px){[data-tab=forge] .mat.forge{grid-template-columns:38px minmax(0,1fr) auto 32px 48px;column-gap:4px}.rig,.rig .pic{width:38px}.forge .cells .slot{--cw:31px}#forgeOut{--cw:48px}.space{display:none}.home .pot .slot{--cw:33px}.spot .slot{--cw:50px}.spot .c-win img,.oven img,.spot .ph img{width:32px;height:32px;margin:-24px 0 0 -16px}#btnNest{padding:0 2px}}
 @media (max-width:389px){#btnTool{font:var(--f12)}.toolopts{gap:0;justify-content:space-between}.toolopts .tiny{--cw:37px}.pity>span{display:none}[data-n='3'] .reel{width:35px}[data-n='3'] .strip img{width:35px;padding:4px 1px 16px 2px}[data-n='3'].machine{gap:2px;padding:3px}}
 @media (max-width:430px){.key span{display:none}input[type=range]{width:54px}}
 @media (max-width:389px){#vol{display:none}}   /* 도감 단추가 들어오면서 자리가 없다. 켜고 끄기는 남는다 */
@@ -840,6 +844,7 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
 
     <section class="mat forge" id="matForge" aria-labelledby="hForge">
       <header><h2 id="hForge"><img class="px" data-spr="anvil" width="24" height="20" alt="">대장간</h2><div class="swaps"></div></header>
+      <button type="button" class="rig" id="rig" aria-expanded="false"></button>
       <div class="cells" id="cells" role="group" aria-label="조합 칸"></div>
       <div class="yield">
         <div class="slot outcome" id="forgeOut"><span class="ph"></span></div>
@@ -1165,6 +1170,23 @@ const RECIPES = {
   bell:         { ore: 2, gem: 1, cloth: 2 },
 };
 
+/* 대장간의 제작 도구 [임의]. 맨 앞 칸에 올린 도구가 만들 수 있는 종류(kind)를 정하고, 만들 때마다 특징이 붙는다. 닳지 않는다.
+   힘 = v × (등급 순위 + 1). dur: 내구도, slot: 보석 칸이 하나 더(합칠 때도 붙는다), luck: 한 등급 높게, back: 재료 한 장을 돌려받음, twin: 두 개(조합법으로 만들 때만)
+   make: 대장간에서 만드는 재료 다섯 장(어느 도구 위에서나), boss: 그곳의 우두머리를 at 단계마다 이기면 한 등급씩. 같은 도구, 같은 등급 셋은 한 등급 위로 합친다 */
+const RIGS = {
+  anvil_wood:    { name: '나무 모루',     kind: 'WEAPON',    key: 'dur',  v: 0.03, make: { wood: 4, ore: 1 } },
+  anvil_iron:    { name: '무쇠 모루',     kind: 'WEAPON',    key: 'dur',  v: 0.10, make: { ore: 4, gem: 1 } },
+  anvil_crystal: { name: '수정 모루',     kind: 'WEAPON',    key: 'luck', v: 0.03, boss: 'mine', at: [3, 7, 10, 13, 17] },
+  rack_wood:     { name: '나무 옷걸이',   kind: 'ARMOR',     key: 'dur',  v: 0.03, make: { wood: 3, scrap: 2 } },
+  rack_tan:      { name: '무두질 틀',     kind: 'ARMOR',     key: 'back', v: 0.15, make: { scrap: 4, ore: 1 } },
+  rack_form:     { name: '재단 마네킹',   kind: 'ARMOR',     key: 'slot', v: 0.08, make: { cloth: 3, wood: 2 } },
+  bench_stone:   { name: '돌 세공대',     kind: 'ACCESSORY', key: 'dur',  v: 0.03, make: { ore: 3, wood: 2 } },
+  bench_gem:     { name: '보석 세공대',   kind: 'ACCESSORY', key: 'luck', v: 0.03, make: { gem: 3, ore: 2 } },
+  bench_star:    { name: '별빛 세공대',   kind: 'ACCESSORY', key: 'twin', v: 0.05, boss: 'city', at: [2, 5, 9, 13, 17] },
+};
+const RIG_KIND = { WEAPON: '모루', ARMOR: '옷걸이', ACCESSORY: '세공대' };
+const FORGE = { ...RECIPES, ...Object.fromEntries(Object.entries(RIGS).filter(([, d]) => d.make).map(([id, d]) => [id, d.make])) };   // 대장간에서 만드는 것 전부
+
 /* 텃밭과 부엌 [임의]. 씨앗은 텃밭을 연 뒤 산에서 미가공 카드로 나오고, 감정하면 아래 작물 중 하나의 씨앗이 된다 */
 const PLOTS = 4;
 const CROPS = {                                       // grow: 다 자라는 시간(ms), qty: 한 번에 거두는 장수(씨앗 하나가 요리 한 접시). 등급은 씨앗을 따른다
@@ -1312,6 +1334,7 @@ const DEX = {
   skin: { name: '스킨',   ids: Object.keys(SKINS),        key: 'price',      v: 0.01, text: '판매가' },
   furn: { name: '가구',   ids: Object.keys(FURNITURE),    key: 'sell',       v: 0.02, text: '판매 확률' },
   cat:  { name: '고양이', ids: Object.keys(PETS),         key: 'exploreCut', v: 0.01, text: '탐험 시간', minus: 1 },
+  rig:  { name: '도구',   ids: Object.keys(RIGS),         key: 'jackpot',    v: 0.05, text: '잭팟 확률' },
   mon:  { name: '몬스터', ids: Object.keys(MONSTERS),     key: 'encLuck',    v: 0.02, text: '희귀 이상 조우' },
 };
 
@@ -1774,6 +1797,160 @@ const ART = {
     '....KKKK..KaK...',
     '..........KcK...',
     '...........K....' ] },
+  /* 제작 도구 아홉 */
+  anvil_wood: { ramp: 'wood', px: [
+    '................',
+    '................',
+    '.KKKKKKKKKKKKKK.',
+    'KddcccdcccdccccK',
+    'KccccccccccccccK',
+    '.KKbbbbbbbbbbKK.',
+    '...KKabbbbaKK...',
+    '.....KabbaK.....',
+    '.....KabbaK.....',
+    '....KKabbaKK....',
+    '...KbbbbbbbbK...',
+    '..KbeddddddebK..',
+    '..KbdeeeeeedbK..',
+    '..KbedddddeebK..',
+    '..KabbbbbbbbaK..',
+    '..KKKKKKKKKKKK..' ] },
+  anvil_iron: { ramp: 'ore', px: [
+    '................',
+    '...........KKKK.',
+    'KKKKKKKKKKKKMMMK',
+    'KcMMcccccccccccK',
+    '.KccbbbbbbbbbbbK',
+    '..KKbbbbbbbbbKK.',
+    '....KKbbbbaKK...',
+    '.....KabbaK.....',
+    '.....KabbaK.....',
+    '....KKmMMmKK....',
+    '...KabbbbbbaK...',
+    '..KabbbbbbbbaK..',
+    '.KcccccccccccbK.',
+    '.KbbbbbbbbbbbaK.',
+    '.KKKKKKKKKKKKKK.',
+    '................' ] },
+  anvil_crystal: { ramp: 'gem', px: [
+    '..K....K........',
+    '.KdK..KdK..KK...',
+    '.KcKKKKcKKKdcK..',
+    'KKdcccdcccdccKKK',
+    'KdcccccccccccccK',
+    '.KKbccbbbbccbKK.',
+    '...KabbccbbaK...',
+    '....KabccbaK....',
+    '.....KbccbK.....',
+    '....KKbdcbKK....',
+    '...KacbdcbcaK...',
+    '..KacbbccbbcaK..',
+    '.KbccbbccbbccbK.',
+    '.KabbbaaaabbbaK.',
+    '.KKKKKKKKKKKKKK.',
+    '................' ] },
+  rack_wood: { ramp: 'wood', px: [
+    '.......KK.......',
+    '......KdbK......',
+    '......KKbK......',
+    '.....KKcbKK.....',
+    '...KKcccbbbKK...',
+    '.KKcccKccKbbbKK.',
+    'KdccKK.KbK.KKbaK',
+    'KKKK...KbK...KKK',
+    '.......KbK......',
+    '.......KbK......',
+    '.....KKKbKKK....',
+    '.....KcccbbK....',
+    '.......KbK......',
+    '.....KKKbKKK....',
+    '...KKccccbbbKK..',
+    '...KKKKKKKKKKK..' ] },
+  rack_tan: { ramp: 'scrap', pal: { w: '#b57b46', W: '#7a4e32', v: '#dba566' }, px: [
+    '.KKK........KKK.',
+    '.KwKKKKKKKKKKwK.',
+    'KKvwwwwwwwwwwvKK',
+    'KwvKKKKKKKKKKvwK',
+    'KKwKKccccccKKwKK',
+    '.KwKcccbccccKwK.',
+    '.KwKcbccccbcKwK.',
+    '.KwKKcccccbKKwK.',
+    '.KwKKccbcccKKwK.',
+    '.KwKcccccbbcKwK.',
+    '.KwKcbccbbbbKwK.',
+    'KKwKKbaaaabKKwKK',
+    'KWvKKKKKKKKKKvWK',
+    'KKvwwwwwwwwwwvKK',
+    '.KWKKKKKKKKKKWK.',
+    '.KKK........KKK.' ] },
+  rack_form: { ramp: 'cloth', pal: { w: '#b57b46', W: '#7a4e32', y: '#ffd25e', r: '#cf3a57' }, px: [
+    '......KKKK......',
+    '.....KwwwWK.....',
+    '......KccK......',
+    '....KKcccbKK....',
+    '...KccccccbbK...',
+    '..KccccccccbbK..',
+    '..KcKcccccbKbK..',
+    '...KKcccccbKK...',
+    '....KyryryrK....',
+    '....KccccbbK....',
+    '...KcccccbbbK...',
+    '...KccccccbbK...',
+    '....KKKwWKKK....',
+    '......KwWK......',
+    '....KKKwWKKK....',
+    '...KwwwwwwWWK...' ] },
+  bench_stone: { ramp: 'ore', pal: { w: '#b57b46', W: '#7a4e32', v: '#dba566' }, px: [
+    '................',
+    '.....KKKKKK.....',
+    '...KKccccccKK...',
+    '..KccMMccccbbK..',
+    '..KcccKKKKbbbK..',
+    '..KbbbbbbbbbaK..',
+    '...KKaaaaaaKK...',
+    '.KKKKKKKKKKKKKK.',
+    'KvvwvvvwvvvwvvvK',
+    'KwwwwwwwwwwwwwwK',
+    'KKKKKKKKKKKKKKKK',
+    '.KwWK......KwWK.',
+    '.KwWKKKKKKKKwWK.',
+    '.KwWWWWWWWWWWWK.',
+    '.KwWKKKKKKKKwWK.',
+    '.KKKK......KKKK.' ] },
+  bench_gem: { ramp: 'gem', pal: { w: '#b57b46', W: '#7a4e32', v: '#dba566', s: '#8a84a6', S: '#cfc9e2' }, px: [
+    '......KKKKK.....',
+    '....KKdcccbKK...',
+    '...KdcccccbbaK..',
+    '...KKKKKKKKKKK..',
+    '....KcdccbbaK...',
+    '..KK.KcccbaK.KK.',
+    '..KSKKKcbKKKSsK.',
+    '...KSsSKKsSssK..',
+    '.KKKKKKKKKKKKKK.',
+    'KvvwvvvwvvvwvvvK',
+    'KwwwwwwwwwwwwwwK',
+    'KKKKKKKKKKKKKKKK',
+    '.KwWK......KwWK.',
+    '.KwWKKKKKKKKwWK.',
+    '.KwWWWWWWWWWWWK.',
+    '.KKKK......KKKK.' ] },
+  bench_star: { ramp: 'gem', pal: { n: '#2a2546', N: '#474070', y: '#ffd25e', Y: '#fff3b0' }, px: [
+    '.......KK.......',
+    '......KyyK......',
+    '......KYyK......',
+    '..KKKKYYyyKKKK..',
+    '..KyyYYYYyyyyK..',
+    '...KKyYYyyyKK...',
+    '....KyYyyyyK....',
+    '...KyyyKKyyyK...',
+    '.KKKKKKKKKKKKKK.',
+    'KdccdcccdcccdccK',
+    'KbbbbbbbbbbbbbbK',
+    'KKKKKKKKKKKKKKKK',
+    '.KNnNYnNnNnYNnK.',
+    '.KnNnNnYnNnNnNK.',
+    '.KNYNnNnNnYnNnK.',
+    '.KKKKKKKKKKKKKK.' ] },
   /* 의뢰판과 손님 다섯 */
   askboard: { pal: { s: '#b57b46', S: '#7a4e32', w: '#faf8f3', c: '#c2c0d4', y: '#ffd25e', r: '#cf3a57' }, px: [
     '......KKKKKKKKKK......',
@@ -4185,6 +4362,15 @@ const ART = {
   s_ARMOR: { like: 'leather_vest', shadow: 1 },
   s_wood_sword: { like: 'wood_sword', shadow: 1 },
   s_dagger: { like: 'dagger', shadow: 1 },
+  s_anvil_wood: { like: 'anvil_wood', shadow: 1 },
+  s_anvil_iron: { like: 'anvil_iron', shadow: 1 },
+  s_anvil_crystal: { like: 'anvil_crystal', shadow: 1 },
+  s_rack_wood: { like: 'rack_wood', shadow: 1 },
+  s_rack_tan: { like: 'rack_tan', shadow: 1 },
+  s_rack_form: { like: 'rack_form', shadow: 1 },
+  s_bench_stone: { like: 'bench_stone', shadow: 1 },
+  s_bench_gem: { like: 'bench_gem', shadow: 1 },
+  s_bench_star: { like: 'bench_star', shadow: 1 },
   s_rapier: { like: 'rapier', shadow: 1 },
   s_leather_vest: { like: 'leather_vest', shadow: 1 },
   s_chain_mail: { like: 'chain_mail', shadow: 1 },
@@ -4348,7 +4534,7 @@ const Sprite = (() => {
  *    화면·소리는 Bus 이벤트를 듣고 따라온다.
  * ============================================================ */
 const SAVE_KEY = 'idle-card-proto-v1';
-const SAVE_VER = 15;                // 카드 종류나 장소, 칸이 늘 때마다 1 올린다. 서버 기록의 수가 더 크면 읽지 않고 새로고침을 권한다
+const SAVE_VER = 16;                // 카드 종류나 장소, 칸이 늘 때마다 1 올린다. 서버 기록의 수가 더 크면 읽지 않고 새로고침을 권한다
 let S;                              // 저장되는 게임 상태 전부
 let rng = Math.random;
 let quiet = false;                  // 탭이 가려진 동안 밀린 시간을 몰아서 계산할 때 true
@@ -4377,6 +4563,8 @@ const newState = () => withPlace({
   tool: { uid: 'tool', type: 'TOOL', item_id: 'magnifier', grade: 'NORMAL', stackable: false, durability: null, slots: [] },
   lens: { card: null, next: [], t: 0, on: false },   // next: 차례를 기다리는 미가공 더미
   forge: { cells: Array(CELLS).fill(null), pin: null },   // 대장간의 조합 칸과 펼쳐 둔 조합법 (장비 이름 또는 fuse:장비__등급)
+  /* 제작 도구. kind: 지금 앞 칸에 올린 종류, on: 종류마다 쓰는 도구(이름__등급), own: 가진 도구와 개수. 인벤토리에는 들어가지 않는다 */
+  kit: { kind: 'WEAPON', on: { WEAPON: 'anvil_wood__NORMAL', ARMOR: null, ACCESSORY: null }, own: { anvil_wood__NORMAL: 1 } },
   shop: { t: 0, slots: Array(SHOP_SLOTS).fill(null) },
   work: { mode: 'OPTION', kind: null, feed: { ore: null, wood: null, gem: null }, merge: Array(MERGE_QTY).fill(null) },   // 공방 작업대
   garden: { plots: Array(PLOTS).fill(null), t: Array(PLOTS).fill(0) },   // 밭에 심은 씨앗 카드와 자란 시간(ms)
@@ -4389,7 +4577,7 @@ const newState = () => withPlace({
   /* 고물상. mode: 상점에서 볼 곳, cells: 기계 칸, deals: 장사꾼의 물건, t: 물건을 바꾼 뒤 흐른 시간 */
   junk: { mode: 'STALL', cells: Array(JUNK.cells).fill(null), deals: [], t: 0 },
   ask: { list: [], t: ASK.every * ASK.slots, love: {} },   // 의뢰판. list: 손님 { who, item_id, grade, qty, gold }, t: 빈자리가 난 뒤 흐른 시간, love: 손님마다 모은 하트
-  dex: { seen: { cheese_cat: 1 }, got: {} },   // 도감. seen: 찾은 등급(1 일반, 2 희귀, 4 에픽, 8 전설, 16 신화의 합), got: 쪽마다 받은 보상 단계
+  dex: { seen: { cheese_cat: 1, anvil_wood: 1 }, got: {} },   // 도감. seen: 찾은 등급(1 일반, 2 희귀, 4 에픽, 8 전설, 16 신화의 합), got: 쪽마다 받은 보상 단계
   boss: { mountain: 0, mine: 0, city: 0 }, duel: null, sore: {},   // boss: 장소마다 이긴 단계, duel: 곧 도전할 장소, sore: 졌을 때의 공격력 (다시 권할 때를 가린다)
   /* 배낭. n, got: 이번에 자리를 비운 동안 주운 장수와 종류, more: 그 가운데 배낭이 찬 뒤 동네에서 주운 장수, t: 비운 동안 흐른 시간, slow: 다음 한 장까지 흐른 시간,
      out: 자리를 비운 중이면 { at 언제부터, met·earned 그때의 조우와 번 골드, broke 부서진 장비 } */
@@ -4459,6 +4647,7 @@ const Cards = {
   dish: (item_id, grade, qty = 1) => ({ uid: uid(), type: 'DISH', item_id, grade, stackable: true, qty, durability: null }),
   egg: (grade, qty = 1) => ({ uid: uid(), type: 'EGG', item_id: 'cat_egg', grade, stackable: true, qty, durability: null }),
   skin: (item_id, grade) => ({ uid: uid(), type: 'SKIN', item_id, grade, stackable: false, qty: 1, durability: null }),
+  rig: (item_id, grade) => ({ uid: uid(), type: 'RIG', item_id, grade, stackable: false, qty: 1, durability: null }),
   furniture: (item_id, grade) => ({ uid: uid(), type: 'FURNITURE', item_id, grade, stackable: false, qty: 1, durability: null }),
 };
 /** 스택 키: 미가공은 item_id, 재료·씨앗·요리·알은 item_id__등급, 장비·옵션·스킨·가구는 개별 uid */
@@ -4516,6 +4705,7 @@ function dexFill(g) {
 }
 
 function addCard(c) {
+  if (c.type === 'RIG') return gainRig(c.item_id, c.grade);
   dexMark(c.item_id, c.grade);
   const k = stackKey(c), have = S.inv[k];
   if (have && c.stackable) have.qty += c.qty; else S.inv[k] = c;
@@ -4529,7 +4719,7 @@ function cardName(c) {
   if (c.type === 'MACHINE') return MACHINE.name;
   if (c.type === 'SEED') return `${CROPS[SEEDS[c.item_id]].name} 씨앗`;
   if (c.type === 'EGG') return '고양이 알';
-  return (EQUIPS[c.item_id] || OPTION_KINDS[c.item_id] || DISHES[c.item_id] || PETS[c.item_id] || SKINS[c.item_id] || FURNITURE[c.item_id]).name;
+  return (EQUIPS[c.item_id] || OPTION_KINDS[c.item_id] || DISHES[c.item_id] || PETS[c.item_id] || SKINS[c.item_id] || FURNITURE[c.item_id] || RIGS[c.item_id]).name;
 }
 
 /* ── 효과와 스탯 ── */
@@ -4711,8 +4901,9 @@ const bossNeed = (p, lv) => { const b = bossStats(p, lv); return { atk: Math.cei
 const bossGrade = lv => GRADES[Math.min(4, (lv - 1) / 4 | 0)];
 /** 단계 보상 { gold } 또는 { type, item_id, grade } */
 function bossPrize(p, lv = bossLevel(p)) {
-  const t = TROPHY[lv]; if (!t) return { gold: BOSSES[p].gold * lv };
-  return { type: t[0] === 'skin' ? 'SKIN' : 'FURNITURE', item_id: BOSSES[p][t[0]], grade: t[1] };
+  const t = TROPHY[lv], tool = Object.keys(RIGS).find(id => RIGS[id].boss === p && RIGS[id].at.includes(lv)), rig = tool && { rig: { item_id: tool, grade: GRADES[RIGS[tool].at.indexOf(lv)] } };
+  if (!t) return { gold: BOSSES[p].gold * lv, ...rig };
+  return { ...rig, type: t[0] === 'skin' ? 'SKIN' : 'FURNITURE', item_id: BOSSES[p][t[0]], grade: t[1] };
 }
 /** 도전하기. 멀리 있으면 먼저 그곳으로 떠나고, 싸우거나 쉬는 중이면 끝나는 대로 시작한다 */
 function challenge(p) {
@@ -4756,6 +4947,7 @@ function giveTrophy(d) {
 function beatBoss(f, m) {
   const p = m.boss, d = bossPrize(p, m.lv); S.boss[p] = Math.max(S.boss[p], m.lv); delete S.sore[p]; S.stat.win++;
   if (d.gold) S.gold += d.gold; else giveTrophy(d);
+  if (d.rig) giveRig(d.rig.item_id, d.rig.grade);
   wear('ACCESSORY'); Bus.emit('bossWin', f.enc, d); S.pet.hp = petStats().maxHp; go('EXPLORING');
 }
 /** 지금 붙어 볼 만한 우두머리. 졌던 상대는 공격이 10% 넘게 오른 뒤에만 */
@@ -4882,7 +5074,7 @@ function upgradeTool() {
 /* 조합대는 넷이다: 대장간(cell), 부엌(pot), 펫룸의 바느질(sew), 내 집의 목공(join). 아래 함수들은 k 로 어느 쪽인지 받는다.
    칸에 놓인 카드가 조합법과 꼭 맞으면 만들 수 있다. make: 나올 카드, open: 열려 있는가, count: 만든 수를 세는 이름 */
 const TABLE = {
-  cell: { at: () => S.forge, book: RECIPES, make: (id, g) => Cards.equip(id, g), open: () => true, count: 'crafted' },
+  cell: { at: () => S.forge, book: FORGE, make: (id, g) => id in RIGS ? Cards.rig(id, g) : Cards.equip(id, g), open: () => true, count: 'crafted' },
   pot: { at: () => S.pot, book: COOK, make: (id, g) => Cards.dish(id, g), open: () => yardOpen(), count: 'cooked' },
   sew: { at: () => S.sew, book: SEW, make: (id, g) => Cards.skin(id, g), open: () => roomOpen(), count: 'sewn' },
   join: { at: () => S.join, book: JOINERY, make: (id, g) => Cards.furniture(id, g), open: () => homeOpen(), count: 'built' },
@@ -4897,23 +5089,84 @@ const countBy = cards => cards.reduce((n, c) => { n[c.item_id] = (n[c.item_id] |
 /** 놓인 것이 이 조합법의 일부인가 */
 const partOf = (n, need) => Object.keys(n).every(id => n[id] <= (need[id] || 0));
 /** 지금 볼 수 있는 조합법: 아직 열지 않은 곳의 재료가 드는 것은 감춘다 */
-const bookOf = k => Object.keys(TABLE[k].book).filter(id => Object.keys(TABLE[k].book[id]).every(m => !ITEMS[m].after || S.unlocked[ITEMS[m].after]));
+const bookOf = k => { const { book } = TABLE[k], seen = id => Object.keys(book[id]).every(m => !ITEMS[m].after || S.unlocked[ITEMS[m].after]); return Object.keys(book).filter(id => seen(id) && (!(id in RIGS) || Object.keys(RECIPES).some(x => EQUIPS[x].type === RIGS[id].kind && seen(x)))); };      // 도구는 그 위에서 만들 것이 하나라도 있을 때부터
 /** 지금 놓인 카드로 나올 것 { item_id, grade, fuse } 또는 null. 재료는 칸을 다 채워야 하고, 등급은 가장 낮은 재료를 따른다. 같은 카드 셋이면 한 등급 위(fuse) */
 function planOf(k) {
   const T = TABLE[k], put = inCells(k), n = countBy(put), first = put[0]; if (!first) return null;
+  if (k === 'cell' && kindLack()) return null;
   if (put.some(c => c.type in FUSES)) return put.length === FUSE_QTY && put.every(c => alike(c, first)) && canRise(first) ? { item_id: first.item_id, grade: GRADES[rankOf(first.grade) + 1], fuse: true } : null;
   const id = put.length === T.at().cells.length && Object.keys(T.book).find(x => partOf(n, T.book[x]));
   return id ? { item_id: id, grade: GRADES[Math.min(...put.map(c => rankOf(c.grade)))], fuse: false } : null;
 }
+/* 제작 도구 */
+const rigOf = key => { const [item_id, grade] = key.split('__'); return { item_id, grade, kind: RIGS[item_id].kind }; };
+const rigPower = r => RIGS[r.item_id].v * (rankOf(r.grade) + 1);
+/** 지금 앞 칸에 올라가 있는 도구. 그 종류의 도구가 없으면 null */
+const rigNow = () => { const key = S.kit.on[S.kit.kind]; return key ? rigOf(key) : null; };
+const kindOf = id => RIGS[id]?.kind || EQUIPS[id]?.type;
+/** 도구를 앞 칸에 올린다 */
+function useRig(key) { if (!S.kit.own[key]) return false; const { kind } = rigOf(key); const p = S.forge.pin; S.kit.kind = kind; S.kit.on[kind] = key; if (p && kindOf(p.replace('fuse:', '').split('__')[0]) !== kind) S.forge.pin = null; Bus.emit('rigOn', key); touch(); return true; }
+function useKind(kind) { if (S.kit.kind !== kind) { S.kit.kind = kind; touch(); } }
+/** 새 도구. 그 종류의 첫 도구이거나 쓰던 것보다 등급이 높은 같은 도구면 바로 올린다 */
+function gainRig(id, grade) {
+  const K = S.kit, key = `${id}__${grade}`, kind = RIGS[id].kind, now = K.on[kind] && rigOf(K.on[kind]);
+  K.own[key] = (K.own[key] || 0) + 1; if (!now) K.kind = kind;
+  if (!now || now.item_id === id && rankOf(now.grade) < rankOf(grade)) K.on[kind] = key;
+  dexMark(id, grade); touch();
+}
+/** 우두머리가 주는 도구는 하나뿐이라 가진 것의 등급이 오른다 */
+function giveRig(id, grade) { for (const g of GRADES) delete S.kit.own[`${id}__${g}`]; gainRig(id, grade); }
+/** 합칠 수 있는 도구들 */
+const rigTrios = () => Object.keys(S.kit.own).filter(k => S.kit.own[k] >= FUSE_QTY && rigOf(k).grade !== 'MYTHIC');
+function riseRig(key) {
+  if (!rigTrios().includes(key)) return null;
+  const r = rigOf(key), up = GRADES[rankOf(r.grade) + 1], K = S.kit; if ((K.own[key] -= FUSE_QTY) <= 0) delete K.own[key];
+  gainRig(r.item_id, up); if (!K.own[K.on[r.kind]]) K.on[r.kind] = `${r.item_id}__${up}`;
+  S.stat.fused++; Bus.emit('rigUp', `${r.item_id}__${up}`); touch(); return up;
+}
+/** 놓인 카드가 장비가 되는데 앞 칸의 도구가 맞지 않거나 없으면 필요한 종류 */
+function kindLack() {
+  const put = inCells(), n = countBy(put), id = put.some(c => c.type in FUSES) ? put[0].item_id : put.length === CELLS && Object.keys(FORGE).find(x => partOf(n, FORGE[x]));
+  return id && !(id in RIGS) && (kindOf(id) !== S.kit.kind || !rigNow()) ? kindOf(id) : null;
+}
+/** 놓인 카드가 지금 도구로는 무엇도 될 수 없고 다른 종류로는 되면 그쪽 도구로 바꾼다 */
+function fitRig() {
+  const put = inCells(), need = kindLack(); if (!put.length) return; if (put[0].type in FUSES) return useKind(put[0].type); if (need && S.kit.on[need]) return useKind(need);
+  const n = countBy(put), ids = bookOf('cell').filter(id => partOf(n, FORGE[id])); if (!ids.length || ids.some(id => id in RIGS || kindOf(id) === S.kit.kind)) return;
+  useKind(kindOf(ids[0]));
+}
+/** 도구의 특징을 갓 만든 장비에 붙인다. 붙은 것의 이름을 돌려준다 */
+function workRig(out, used, fuse) {
+  const r = rigNow(), { key } = RIGS[r.item_id], p = rigPower(r);
+  if (key === 'dur') { out.durability = out.max_durability = Math.round(out.max_durability * (1 + p)); return null; }
+  if (key !== 'slot' && fuse || rng() >= p) return null;
+  if (key === 'slot') out.slots.push(null);
+  if (key === 'back') addCard({ ...used[Math.floor(rng() * used.length)], uid: uid() });
+  if (key === 'twin') addCard(Cards.equip(out.item_id, out.grade));
+  if (key === 'luck') { if (out.grade === 'MYTHIC') return null; Object.assign(out, Cards.equip(out.item_id, GRADES[rankOf(out.grade) + 1]), { uid: out.uid }); }
+  return key;
+}
+/** 도구가 생기기 전의 저장본: 기본 도구 셋과, 이미 이긴 우두머리의 도구 */
+function oldKit(boss = {}) {
+  const own = { anvil_wood__NORMAL: 1, rack_wood__NORMAL: 1, bench_stone__NORMAL: 1 };
+  for (const id in RIGS) { const n = RIGS[id].boss ? RIGS[id].at.filter(l => l <= (boss[RIGS[id].boss] || 0)).length : 0; if (n) own[`${id}__${GRADES[n - 1]}`] = 1; }
+  return { kind: 'WEAPON', on: { WEAPON: 'anvil_wood__NORMAL', ARMOR: 'rack_wood__NORMAL', ACCESSORY: 'bench_stone__NORMAL' }, own };
+}
+/** 아직 안 만들어 본 것 가운데 지금 만들 수 있는 것. 도구가 없는 종류의 장비는 그 도구부터 */
+const forgeNew = () => bookOf('cell').find(id => (id in RIGS ? !S.kit.on[kindOf(id)] : !S.book[id] && S.kit.on[kindOf(id)]) && enough(id));
+/** 아직 없는 새 도구를 만들 수 있는가 */
+const rigNew = () => bookOf('cell').some(id => id in RIGS && !S.dex.seen[id] && enough(id));
 /** 만들기. 합칠 때 꽂혀 있던 보석과 옵션은 인벤토리로 돌려준다. fresh: 처음 만든 것 (장비와 합친 것은 등급마다) */
 function produce(k) {
   const plan = planOf(k); if (!plan) return null;
   const T = TABLE[k], used = inCells(k), out = T.make(plan.item_id, plan.grade), name = `${out.item_id}__${out.grade}`, fresh = !S.book[plan.fuse || k === 'cell' ? name : out.item_id];
-  T.at().cells = Array(T.at().cells.length).fill(null); S.book[out.item_id] = S.book[name] = 1;
+  T.at().cells = Array(T.at().cells.length).fill(null);
+  const perk = k === 'cell' && isEquip(out) ? workRig(out, used, plan.fuse) : null; S.book[out.item_id] = S.book[name] = S.book[`${out.item_id}__${out.grade}`] = 1;
   used.flatMap(c => (c.slots || []).filter(Boolean)).forEach(addCard);
+  if (out.type === 'RIG') S.forge.pin = null;                       // 도구는 하나면 되니 조합법을 접는다
   addCard(out); S.stat[plan.fuse ? 'fused' : T.count]++;
   tidyPin();
-  Bus.emit({ cell: 'forged', pot: 'cooked', sew: 'sewn', join: 'built' }[k], out, used, fresh, plan.fuse); touch();
+  Bus.emit({ cell: 'forged', pot: 'cooked', sew: 'sewn', join: 'built' }[k], out, used, fresh, plan.fuse, ...(k === 'cell' ? [perk] : [])); touch();
   return out;
 }
 const craft = () => produce('cell'), cook = () => produce('pot'), sew = () => produce('sew'), build = () => produce('join');
@@ -4936,6 +5189,7 @@ function ghosts(k = 'cell') {
 /** 조합법 펼치기. 그 조합에 안 쓰는 카드는 인벤토리로 돌려보낸다 */
 function pinRecipe(pin, k = 'cell') {
   const F = TABLE[k].at(); F.pin = F.pin === pin ? null : pin;
+  if (k === 'cell' && F.pin) useKind(kindOf(F.pin.replace('fuse:', '').split('__')[0]));
   const need = F.pin && !F.pin.startsWith('fuse:') ? { ...TABLE[k].book[F.pin] } : null;
   F.cells.forEach((c, i) => { if (!c || !F.pin) return; const keep = need ? need[c.item_id]-- > 0 : fuseKey(c) === F.pin; if (!keep) { F.cells[i] = null; addCard(c); } });
   touch();
@@ -5506,6 +5760,7 @@ function dropCard(src, drop) {
     const F = TABLE[k].at(), book = TABLE[k].book;
     if (c.type in FUSES) F.pin = fuseKey(c); else if (F.pin && !(F.pin in book && partOf(countBy(inCells(k)), book[F.pin]))) F.pin = null;
   }
+  if (k === 'cell') fitRig();
   tidyPin();
   clampHp();
   Bus.emit('dropped', c, to, src); touch();
@@ -5597,9 +5852,10 @@ const Save = {
   merge(s) {
     if (!s || s.v !== 1) return null;
     const base = newState(), { place, ...rest } = s;         // 첫 버전 저장본에는 산 하나만 place 로 들어 있다
-    const g = withPlace({ ...base, ...rest, pet: { ...base.pet, ...s.pet, slots: { ...base.pet.slots, ...s.pet?.slots } }, lens: { ...base.lens, ...s.lens }, forge: s.forge?.cells ? s.forge : base.forge, stat: { ...base.stat, ...s.stat }, work: { ...base.work, ...s.work }, room: { ...base.room, ...s.room }, home: { ...base.home, ...s.home }, junk: { ...base.junk, ...s.junk }, ask: { ...base.ask, ...s.ask, love: { ...s.ask?.love } }, boss: { ...base.boss, ...s.boss }, bag: s.bag?.out ? { ...base.bag, ...s.bag } : { ...base.bag, level: s.bag?.level || 0 },
+    const g = withPlace({ ...base, ...rest, pet: { ...base.pet, ...s.pet, slots: { ...base.pet.slots, ...s.pet?.slots } }, lens: { ...base.lens, ...s.lens }, forge: s.forge?.cells ? s.forge : base.forge, stat: { ...base.stat, ...s.stat }, work: { ...base.work, ...s.work }, room: { ...base.room, ...s.room }, home: { ...base.home, ...s.home }, junk: { ...base.junk, ...s.junk }, kit: s.kit ? { ...base.kit, ...s.kit } : oldKit(s.boss), ask: { ...base.ask, ...s.ask, love: { ...s.ask?.love } }, boss: { ...base.boss, ...s.boss }, bag: s.bag?.out ? { ...base.bag, ...s.bag } : { ...base.bag, level: s.bag?.level || 0 },
       places: { ...base.places, ...(place ? { mountain: place } : null), ...s.places } });
     g.dex = { seen: { ...s.dex?.seen }, got: { ...s.dex?.got } }; if (!s.dex) dexFill(g);
+    if (!s.kit) for (const k in g.kit.own) { const r = rigOf(k); g.dex.seen[r.item_id] |= 1 << rankOf(r.grade); }
     if (!s.forge?.cells) for (const c of Object.values(s.forge || {})) if (c?.qty) { const k = stackKey(c); if (g.inv[k]) g.inv[k].qty += c.qty; else g.inv[k] = c; }   // 예전 대장간 칸의 재료는 인벤토리로
     if (s.age == null) g.age = g.act = g.stat.met * 10800;   // 시간을 세기 전의 저장본은 조우 한 번을 10.8초로 어림한다
     return g;
@@ -6451,7 +6707,7 @@ const Hall = (() => {
 /* ============================================================
  * 11. 화면 그리기: 상태(S)를 읽어 DOM을 맞춘다. 카드 요소는 재사용해서 드래그가 끊기지 않는다
  * ============================================================ */
-const TYPE_WORD = { RAW: '미가공', MATERIAL: '재료', WEAPON: '무기', ARMOR: '방어구', ACCESSORY: '장신구', SKIN: '스킨', OPTION: '장비 옵션', PLACE_OPT: '장소 옵션', TOOL_OPT: '도구 옵션', REEL_OPT: '슬롯 부품', SEED: '씨앗', DISH: '요리', EGG: '알', PET: '고양이', FURNITURE: '가구', TOOL: '도구', PLACE: '장소', MACHINE: '기계' };
+const TYPE_WORD = { RAW: '미가공', MATERIAL: '재료', WEAPON: '무기', ARMOR: '방어구', ACCESSORY: '장신구', RIG: '제작 도구', SKIN: '스킨', OPTION: '장비 옵션', PLACE_OPT: '장소 옵션', TOOL_OPT: '도구 옵션', REEL_OPT: '슬롯 부품', SEED: '씨앗', DISH: '요리', EGG: '알', PET: '고양이', FURNITURE: '가구', TOOL: '도구', PLACE: '장소', MACHINE: '기계' };
 /** 지금 나가 있는 고양이의 이름. 고양이 이름은 모두 받침이 있는 '냥'으로 끝나서 조사는 이, 을, 은 */
 const petName = (id = S.pet.item_id) => PETS[id].name;
 const pawRow = grade => '<i></i>'.repeat(rankOf(grade) + 1);
@@ -6535,7 +6791,7 @@ function buildUI() {
   UI.placeCard.classList.add('pin'); root.setProperty('--pin', `url(${Sprite.url('pin')})`);
   UI.toolOpts = [];
   UI.cells = S.forge.cells.map((_, i) => newSlot('', `cell:${i}`)); $('#cells').append(...UI.cells);
-  $('#book').onclick = e => { const b = e.target.closest('button'); if (b) { pinRecipe(b.dataset.pin); Sfx.play('ui'); } };
+  $('#book').onclick = e => { const b = e.target.closest('button'); if (!b) return; const { rig, rise, foe, pin } = b.dataset; if (rise) return void riseRig(rise); Sfx.play('ui'); if (foe) return void setTimeout(World.open, 0, foe); if (rig) { useRig(rig); return openRigs(false); } rigBox = false; pinRecipe(pin); };
   $('#btnForge').onclick = craft; $('#btnClear').onclick = () => clearCells();
   UI.plots = S.garden.plots.map((_, i) => {
     const el = document.createElement('div'), slot = newSlot('', `plot:${i}`, imgOf('s_plot')), bar = document.createElement('i'), p = document.createElement('p');
@@ -6583,6 +6839,7 @@ function buildUI() {
   UI.press = S.junk.cells.map((_, i) => newSlot('', `junk:${i}`)); $('#press').append(...UI.press);
   $('#heap').onclick = e => { const b = e.target.closest('button'); if (b) loadJunk(b.dataset.pin); };
   $('#btnJunk').onclick = runJunk; $('#btnDump').onclick = clearJunk; $('#btnReroll').onclick = reroll;
+  $('#rig').onclick = () => { Sfx.play('ui'); openRigs(); if (rigBox) { render(); $('#book').scrollTo(0, 0); } };
   $('#asks').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.give) serve(+b.dataset.give); else decline(+b.dataset.no); };
   $('#deals').onclick = e => { const b = e.target.closest('[data-deal]'); if (b) trade(+b.dataset.deal); };
   Dex.build(); Pack.build(); $('#btnDodge').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); dodge(); }); $('#btnDodge').onclick = dodge;
@@ -6849,8 +7106,8 @@ function paintCells(boxes, k, shade) {
 const trioOf = (k = 'cell') => { const x = fuseSets(k)[0]; return x?.cards.length >= FUSE_QTY ? x : null; };
 /** 조합대 하나를 그린다: 칸과 빈칸의 그림자, 나올 카드, 단추, 조합법. list: 만들 것들, tell: 나올 카드가 하는 일 */
 function paintBench(k, boxes, [out, name, text, go, empty, book], list, tell, word) {
-  const { at, book: need } = TABLE[k], known = bookOf(k), pin = at().pin, up = pin?.startsWith('fuse:') ? pin.slice(5).split('__') : null, put = inCells(k), plan = planOf(k), shade = ghosts(k), goal = plan?.item_id || (up ? up[0] : pin), left = shade.filter(Boolean).length, box = $(out);
-  const type = id => list[id].type || word.type, grade = plan?.grade || (up && GRADES[rankOf(up[1]) + 1]), sets = fuseSets(k).filter(x => x.cards.length >= FUSE_QTY || fuseKey(x) === pin);
+  const { at, book: need } = TABLE[k], known = word.known || bookOf(k), pin = at().pin, up = pin?.startsWith('fuse:') ? pin.slice(5).split('__') : null, put = inCells(k), plan = planOf(k), shade = ghosts(k), goal = plan?.item_id || (up ? up[0] : pin), left = shade.filter(Boolean).length, box = $(out);
+  const type = id => list[id].type || word.type, grade = plan?.grade || (up && GRADES[rankOf(up[1]) + 1]), sets = fuseSets(k).filter(x => (x.cards.length >= FUSE_QTY || fuseKey(x) === pin) && list[x.item_id]);
   paintCells(boxes, k, shade);
   setSlot(box, plan ? { uid: 'preview', type: type(plan.item_id), item_id: plan.item_id, grade: plan.grade, durability: null, slots: [] } : null, '');
   if (box._card) box._card.removeAttribute('tabindex');
@@ -6862,11 +7119,33 @@ function paintBench(k, boxes, [out, name, text, go, empty, book], list, tell, wo
   setHTML($(book), sets.map(x => { const r = rankOf(x.grade), n = list[x.item_id].name; return recipeLine(fuseKey(x), `${GRADE[GRADES[r + 1]].name} ${n}`, imgOf(x.item_id, r + 1), [[imgOf(x.item_id, r), FUSE_QTY, `${GRADE[x.grade].name} ${n}`, true]], true, pin === fuseKey(x)); }).join('')
     + known.map(id => recipeLine(id, list[id].name, imgOf(id, 0), Object.entries(need[id]).map(([m, n]) => [imgOf(m, 0), n, ITEMS[m].raw, stock(m, k) >= n]), enough(id, k), pin === id)).join('') + `<p>${word.note}</p>`);
 }
+/* 제작 도구: 맨 앞 칸을 누르면 조합법 자리에 도구함이 펼쳐진다 */
+const RIG_TEXT = { dur: ['내구도 +', ''], slot: ['보석 칸 하나 더 ', ''], luck: ['한 등급 높게 ', ''], back: ['재료 한 장 돌려받기 ', ''], twin: ['두 개 나오기 ', ''] }, RIG_SHORT = { dur: '내구도 +', slot: '보석 칸 ', luck: '등급 오름 ', back: '재료 반환 ', twin: '두 개 ' };
+const rigText = (r, short) => `${short ? RIG_SHORT[RIGS[r.item_id].key] : RIG_TEXT[RIGS[r.item_id].key][0]}<em>${pct(rigPower(r))}</em>`;
+const forgeOf = id => EQUIPS[id] || RIGS[id];
+let rigBox = false;
+function openRigs(on = !rigBox) { rigBox = on; touch(); }
+function rigLines() {
+  const K = S.kit, order = Object.keys(RIGS), mine = Object.keys(K.own).map(key => ({ key, ...rigOf(key) })).sort((a, b) => order.indexOf(a.item_id) - order.indexOf(b.item_id) || rankOf(b.grade) - rankOf(a.grade));
+  const name = r => `${GRADE[r.grade].name} ${RIGS[r.item_id].name}`;
+  return rigTrios().map(key => { const r = rigOf(key), up = GRADES[rankOf(r.grade) + 1]; return `<button type="button" data-rise="${key}" class="can rise" aria-label="${name(r)} 셋을 ${GRADE[up].name}로 합치기">${imgOf(r.item_id, rankOf(up))}<b>${GRADE[up].name} ${RIGS[r.item_id].name}</b><span><i>${FUSE_QTY}개 합치기</i></span></button>`; }).join('')
+    + mine.map(r => `<button type="button" data-rig="${r.key}" class="can" data-g="${r.grade}" aria-pressed="${K.kind === r.kind && K.on[r.kind] === r.key}" aria-label="${name(r)} 올리기">${imgOf(r.item_id, rankOf(r.grade))}<b>${RIGS[r.item_id].name}${K.own[r.key] > 1 ? ` ×${K.own[r.key]}` : ''}</b><span><i>${rigText(r, true)}</i></span></button>`).join('')
+    + bookOf('cell').filter(id => id in RIGS).map(id => recipeLine(id, `${RIGS[id].name} 만들기`, imgOf(id, 0), Object.entries(FORGE[id]).map(([m, n]) => [imgOf(m, 0), n, ITEMS[m].raw, stock(m) >= n]), enough(id), false)).join('')
+    + order.filter(id => RIGS[id].boss && !mine.some(r => r.item_id === id) && placeOpen(RIGS[id].boss)).map(id => `<button type="button" data-foe="${RIGS[id].boss}" aria-label="${RIGS[id].name}: 우두머리에게서 받아요">${imgOf(`s_${id}`)}<b>${RIGS[id].name}</b><span><i>${PLACES[RIGS[id].boss].name} 우두머리 ${RIGS[id].at[0]}단계</i></span></button>`).join('')
+    + `<p>같은 도구, 같은 등급 ${FUSE_QTY}개는 한 등급 위로 합쳐요</p>`;
+}
 function renderForge() {
-  paintBench('cell', UI.cells, ['#forgeOut', '#fName', '#fText', '#btnForge', '#btnClear', '#book'], EQUIPS, gearText,
-    { type: 'WEAPON', go: '제작', ask: '무엇을 만들까요?', book: '아래 조합법에서 고르세요', none: '맞는 조합이 없어요', note: `같은 장비, 같은 등급 ${FUSE_QTY}개를 넣으면 한 등급 올라가요` });
+  const K = S.kit, now = rigNow(), lack = kindLack(), pin = S.forge.pin, el = $('#rig'), word = RIG_KIND[K.kind], known = bookOf('cell').filter(id => id === pin || !(id in RIGS) && kindOf(id) === K.kind || id in RIGS && !now && RIGS[id].kind === K.kind);
+  if (!now) known.sort((a, b) => (b in RIGS) - (a in RIGS));
+  setHTML(el, `<span class="pic"${now ? ` data-g="${now.grade}"` : ''}>${now ? imgOf(now.item_id, rankOf(now.grade)) : imgOf(`s_${{ WEAPON: 'anvil_wood', ARMOR: 'rack_wood', ACCESSORY: 'bench_stone' }[K.kind]}`)}</span><span class="t"><b>${now ? `${GRADE[now.grade].name} ${RIGS[now.item_id].name}` : `${josa(word, '이', '가')} 없어요`}</b><i>${now ? rigText(now) : '눌러서 도구함 보기'}</i></span>`);
+  const label = `제작 도구: ${now ? RIGS[now.item_id].name : `${word} 없음`}`; if (el.title !== label) { el.title = label; el.setAttribute('aria-label', label); } el.setAttribute('aria-expanded', rigBox); el.classList.toggle('none', !now); el.classList.toggle('todo', !rigBox && (rigTrios().length > 0 || rigNew()));
+  paintBench('cell', UI.cells, ['#forgeOut', '#fName', '#fText', '#btnForge', '#btnClear', '#book'], { ...EQUIPS, ...RIGS }, (id, g) => id in RIGS ? rigText({ item_id: id, grade: g }) : gearText(id, g),
+    { type: K.kind, go: '제작', known, ask: rigBox ? '어떤 도구를 쓸까요?' : now ? RIGS[now.item_id].name : `${josa(word, '이', '가')} 없어요`, book: rigBox ? '고르면 앞 칸에 올라가요' : now ? rigText(now) : '아래에서 먼저 만드세요', none: '맞는 조합이 없어요', note: `같은 장비, 같은 등급 ${FUSE_QTY}개를 넣으면 한 등급 올라가요` });
+  if (lack) { setText($('#fName'), `${josa(RIG_KIND[lack], '이', '가')} 필요해요`); setHTML($('#fText'), S.kit.on[lack] ? '앞 칸의 도구를 바꾸세요' : '도구함에서 만드세요'); }
+  if (rigBox) setHTML($('#book'), rigLines());
+  setText($('#matForge .recipebook h3'), rigBox ? '도구함' : '조합법');
   /* 큰 PC 화면: 장비마다 등급별 능력치 */
-  setHTML($('#gradeTable'), `<tr><th></th>${GRADES.map(g => `<th data-g="${g}"><span class="tag">${GRADE[g].name}</span></th>`).join('')}</tr>` + bookOf('cell').map(id => `<tr><td>${imgOf(id, 0)}</td>${GRADES.map(g => `<td>${Math.round((EQUIPS[id].atk || EQUIPS[id].hp) * GRADE[g].stat)}</td>`).join('')}</tr>`).join('') + `<tr><td>칸</td>${GRADES.map(g => `<td>${GRADE[g].slots}</td>`).join('')}</tr>`);
+  setHTML($('#gradeTable'), `<tr><th></th>${GRADES.map(g => `<th data-g="${g}"><span class="tag">${GRADE[g].name}</span></th>`).join('')}</tr>` + bookOf('cell').filter(id => id in EQUIPS).map(id => `<tr><td>${imgOf(id, 0)}</td>${GRADES.map(g => `<td>${Math.round((EQUIPS[id].atk || EQUIPS[id].hp) * GRADE[g].stat)}</td>`).join('')}</tr>`).join('') + `<tr><td>칸</td>${GRADES.map(g => `<td>${GRADE[g].slots}</td>`).join('')}</tr>`);
 }
 /** 빈칸을 누르면 그림자가 가리키는 카드를 하나 넣는다 */
 function fillCell(i, k = 'cell') {
@@ -6875,7 +7154,7 @@ function fillCell(i, k = 'cell') {
   else { Sfx.play('deny'); toast(id ? `${josa((EQUIPS[id] || SKINS[id] || FURNITURE[id])?.name || ITEMS[id].raw, '이', '가')} 모자라요` : TABLE[k].at().pin || inCells(k).length ? '넣을 카드를 먼저 골라 주세요' : `${k === 'pot' ? '요리법' : '조합법'}을 고르면 넣을 재료가 보여요`); }
 }
 /** 대장간을 펼치고 조합법을 짚어 준다 */
-function openForge(pin) { setTab('forge'); if (S.forge.pin !== pin) pinRecipe(pin); render(); $(`#book [data-pin="${pin}"]`)?.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+function openForge(pin) { setTab('forge'); rigBox = false; if (S.forge.pin !== pin) pinRecipe(pin); render(); $(`#book [data-pin="${pin}"]`)?.scrollIntoView({ block: 'nearest', inline: 'center' }); }
 
 /* ── 텃밭과 부엌 ── */
 const LOOKS = ['sprout1', 'sprout2'];               // 새싹, 줄기. 다 자라면 작물 그림
@@ -7115,12 +7394,13 @@ function renderJunk() {
 /* ── 도감: 화면 위에 펼치는 책 ── */
 const Dex = (() => {
   const box = $('#dex'), news = new Set(); let page = 'mat', pickId = null, back = null;
-  const nameOf = id => ITEMS[id]?.raw || (EQUIPS[id] || OPTION_KINDS[id] || DISHES[id] || SKINS[id] || FURNITURE[id] || PETS[id] || MONSTERS[id]).name;
+  const nameOf = id => ITEMS[id]?.raw || (EQUIPS[id] || OPTION_KINDS[id] || DISHES[id] || SKINS[id] || FURNITURE[id] || PETS[id] || MONSTERS[id] || RIGS[id]).name;
   const list = a => a.join(', ');
   /** 어디서 얻는지 */
   function hint(id) {
     const p = DEX_PAGE[id], spots = k => Object.values(PLACES).filter(x => x[k][id]).map(x => x.name), tail = open => open ? '' : ' (아직 잠겨 있어요)';
     const from = Object.keys(BOSSES).find(k => BOSSES[k].skin === id || BOSSES[k].furn === id); if (from) return `${PLACES[from].name}의 우두머리 ${josa(BOSSES[from].name, '을', '를')} 이기면 받아요`;
+    if (p === 'rig') return RIGS[id].boss ? `${PLACES[RIGS[id].boss].name}의 우두머리를 ${RIGS[id].at[0]}단계까지 이기면 받아요` : `대장간의 도구함에서 만들어요${tail(bookOf('cell').includes(id))}`;
     return p === 'mon' ? `${list(spots('monsters'))}에 나타나요. 이기면 찍혀요` : p === 'cat' ? '펫룸에서 알을 부화하면 만나요' : p === 'dish' ? `부엌에서 요리해요${tail(yardOpen())}` : p === 'skin' ? `펫룸의 꾸미기에서 만들어요${tail(roomOpen())}`
       : p === 'furn' ? `내 집의 목공에서 만들어요${tail(homeOpen())}` : p === 'opt' ? '공방에서 만들거나 옵션 원석을 감정하면 나와요' : p === 'gear' ? `대장간에서 만들어요${tail(bookOf('cell').includes(id))}`
       : id in CROPS ? `텃밭에서 길러요${tail(yardOpen())}` : id === 'junk' ? `고물상에서 분해하면 나와요${tail(junkOpen())}` : `${list(spots('reel'))}에서 주워 와요`;
@@ -7185,7 +7465,7 @@ const Pack = (() => {
 })();
 
 /** 단계 보상 한 줄 */
-const prizeText = d => d.gold ? `${fmt(d.gold)}G` : `${GRADE[d.grade].name} ${cardName(d)}`;
+const prizeText = d => [d.gold ? `${fmt(d.gold)}G` : `${GRADE[d.grade].name} ${cardName(d)}`, d.rig && `${GRADE[d.rig.grade].name} ${RIGS[d.rig.item_id].name}`].filter(Boolean).join(', ');
 const World = (() => {
   const box = $('#map'); let foe = null;                                // foe: 자세히 보고 있는 우두머리의 장소
   const go = id => { if (!placeOpen(id)) return tryUnlock(id); if (id !== S.at || S.going) travel(id); close(); Drag.clear(); };
@@ -7235,7 +7515,7 @@ function renderTabs() {
   const inv = Object.values(S.inv), next = nextUnlock();
   const todo = {
     lens: !S.lens.card && inv.some(c => c.type === 'RAW'),
-    forge: !!planOf('cell') || !!trioOf() || bookOf('cell').some(id => !S.book[id] && enough(id)),
+    forge: !!planOf('cell') || !!trioOf() || rigTrios().length > 0 || !!forgeNew(),
     work: !!S.unlocked.workshop && (canMerge() || Object.keys(WORKSHOP).some(m => benchGrade(m)) || GRADES.slice(0, -1).some(g => inv.filter(c => isOption(c) && c.grade === g).length >= MERGE_QTY) || !S.work.feed.ore && !S.work.feed.gem && inv.some(c => c.type === 'MATERIAL' && c.item_id === 'ore' && c.qty > 1) && inv.some(c => c.type === 'MATERIAL' && c.item_id === 'gem')),
     garden: yardOpen() && (ripeOnes().length > 0 || !!planOf('pot') || S.garden.plots.includes(null) && inv.some(c => c.type === 'SEED') || Object.keys(COOK).some(id => !S.book[id] && enough(id, 'pot'))),
     room: roomOpen() && Object.values(nookTodo()).some(Boolean),
@@ -7261,7 +7541,7 @@ function describe(c) {
   if (c.type === 'RAW') out.push(`미가공 카드 <em>${fmt(c.qty)}장</em>`, `돋보기로 감정하면 ${{ gold_pouch: '골드가 나와요', option_stone: '옵션 카드가 돼요', seed: `${Object.values(CROPS).map(x => x.name).join(', ')} 가운데 한 가지 씨앗이 돼요`, egg: '등급이 정해지고, 둥지에서 품을 수 있어요' }[c.item_id] || '등급이 정해져요'}`);
   else if (c.type === 'MATERIAL') {
     out.push(`재료 <em>${fmt(c.qty)}장</em>`);
-    const made = bookOf('cell').filter(id => RECIPES[id][c.item_id]).map(id => EQUIPS[id].name);
+    const made = bookOf('cell').filter(id => RECIPES[id]?.[c.item_id]).map(id => EQUIPS[id].name);
     if (made.length) out.push(`대장간 재료: ${made.join(', ')}`);
     if (c.item_id === 'gem') out.push(`무기에 꽂으면 공격 <em>+${Math.round(GEM_STAT.WEAPON.atk * GRADE[c.grade].stat)}</em>, 방어구는 HP <em>+${Math.round(GEM_STAT.ARMOR.hp * GRADE[c.grade].stat)}</em>${homeOpen() ? `, 장신구는 HP <em>+${Math.round(GEM_STAT.ACCESSORY.hp * GRADE[c.grade].stat)}</em>` : ''}`);
     if (c.item_id in FEED) out.push(S.unlocked.workshop ? '공방에서 옵션 카드 재료로 써요' : c.item_id === 'ore' ? `공방을 열면(${fmt(UNLOCKS.find(u => u.id === 'workshop').cost)}G) 써요` : '');
@@ -7354,8 +7634,8 @@ function guide() {
   if (soup && S.fsm.state === 'RESTING') { const more = dishText('porridge', soup.grade); return tip([`버섯죽을 ${me}에게 끌어다 주면 바로 일어나요.`, more], ['죽을 먹이면 바로 일어나요.', more, '먹이기', send(soup, 'pet')]); }
   if (soup && S.pet.hp < petStats().maxHp * 0.35) { const more = dishText('porridge', soup.grade); return tip([`HP가 얼마 남지 않았어요. 버섯죽을 ${me}에게 끌어다 주세요.`, more], ['HP가 얼마 남지 않았어요.', `버섯죽 ${more}`, '먹이기', send(soup, 'pet')]); }
   /* 아직 안 만들어 본 장비의 재료가 다 모였을 때 */
-  const plan = planOf('cell'), fresh = bookOf('cell').find(id => !S.book[id] && enough(id)), list = id => Object.entries(RECIPES[id]).map(([m, n]) => `${ITEMS[m].raw.split(' ')[0]} ${n}`).join(', ');
-  if (plan) { const t = `${GRADE[plan.grade].name} ${josa(EQUIPS[plan.item_id].name, '을', '를')} 만들 수 있어요.`, go = plan.fuse ? '합치기' : '제작'; return tip([t, `대장간에서 ${josa(go, '을', '를')} 누르세요`], [t, '', go, () => { setTab('forge'); render(); craft(); }]); }
+  const plan = planOf('cell'), fresh = forgeNew(), list = id => Object.entries(FORGE[id]).map(([m, n]) => `${ITEMS[m].raw.split(' ')[0]} ${n}`).join(', ');
+  if (plan) { const t = `${GRADE[plan.grade].name} ${josa(forgeOf(plan.item_id).name, '을', '를')} 만들 수 있어요.`, go = plan.fuse ? '합치기' : '제작'; return tip([t, `대장간에서 ${josa(go, '을', '를')} 누르세요`], [t, '', go, () => { setTab('forge'); render(); craft(); }]); }
   /* 의뢰판: 처음 한 번만 알려 준다 */
   if (askOpen() && !S.stat.served) {
     const i = S.ask.list.findIndex(canServe), q = S.ask.list[i], seen = tab === 'shop' && S.junk.mode === 'ASK';
@@ -7371,7 +7651,7 @@ function guide() {
     if (seed && S.garden.plots.includes(null)) { const crop = CROPS[cropOf(seed)], more = `${growSpan(crop)} 뒤 ${crop.name} ${crop.qty}장`; return tip([`${josa(cardName(seed), '을', '를')} 텃밭의 빈 밭에 놓아 보세요.`, `${more}을 거둬요`], [`${josa(cardName(seed), '을', '를')} 심을 수 있어요.`, more, '심기', send(seed, `plot:${S.garden.plots.indexOf(null)}`, 'garden')]); }
   }
   if (fresh && S.forge.pin === fresh) return tip(['대장간 빈칸의 그림자를 눌러 재료를 채워 보세요.', '카드를 끌어다 넣어도 돼요'], ['빈칸의 그림자를 눌러 채우세요.', '한 번에 한 장씩 들어가요', ...(tab === 'forge' ? [] : ['대장간', () => setTab('forge')])]);
-  if (fresh) { const t = `${josa(EQUIPS[fresh].name, '을', '를')} 만들 재료가 모였어요.`; return tip([t, `대장간 조합법: ${list(fresh)}`], [t, list(fresh), '대장간', () => openForge(fresh)]); }
+  if (fresh) { const t = `${josa(forgeOf(fresh).name, '을', '를')} 만들 재료가 모였어요.`; return tip([t, `대장간${fresh in RIGS ? '' : ' 조합법'}: ${list(fresh)}`], [t, list(fresh), '대장간', () => openForge(fresh)]); }
   /* 아직 안 만들어 본 요리의 재료가 다 모였을 때 */
   const dish = yardOpen() && Object.keys(COOK).find(id => !S.book[id] && enough(id, 'pot'));
   if (dish && S.pot.pin === dish) return tip(['부엌 빈칸의 그림자를 눌러 재료를 채워 보세요.', '카드를 끌어다 넣어도 돼요'], ['빈칸의 그림자를 눌러 채우세요.', '한 번에 한 장씩 들어가요', ...(tab === 'garden' ? [] : ['부엌', () => setTab('garden')])]);
@@ -7751,7 +8031,10 @@ show('booked', id => toast(id ? `지금 조우가 끝나면 ${ro(PLACES[id].name
 
 /* 제작·강화·해금 */
 /* 대장간: 칸에 놓인 카드가 모루로 날아들어 하나가 된다. fresh 는 처음 만든 장비나 등급 */
-show('forged', (c, used, fresh, fuse) => {
+show('rigOn', key => { const r = rigOf(key), p = Fx.center($('#rig .pic')); Sfx.play('snap'); Fx.replay($('#rig'), 'in'); if (p.w) Fx.burst(p.x, p.y, 10, { colors: SPARK[r.grade], v: 160, life: 0.5 }); });
+show('rigUp', key => { const r = rigOf(key), p = Fx.center($('#rig .pic')), t = `${GRADE[r.grade].name} ${josa(RIGS[r.item_id].name, '이', '가')} 됐어요!`; Sfx.play('merge', rankOf(r.grade)); if (p.w) Fx.graded(p.x, p.y, r.grade, 0.8); toast(t); log(`도구 ${FUSE_QTY}개를 합쳐 ${t}`, r.grade); });
+const PERK = { slot: '보석 칸이 하나 더 생겼어요', luck: '한 등급 높게 나왔어요', back: '재료 한 장을 돌려받았어요', twin: '두 개가 나왔어요' };
+show('forged', (c, used, fresh, fuse, perk) => {
   const r = rankOf(c.grade), out = $('#forgeOut'), o = Fx.center(out), kids = used.reduce((n, x) => n + (x.slots || []).filter(Boolean).length, 0), name = josa(cardName(c), '을', '를');
   if (o.w) used.forEach((x, i) => { const a = Fx.center(UI.cells[i]); Fx.ring(a.x, a.y, SPARK[x.grade][0], { r1: 30 }); Fx.flyTo(a, out, imgOf(...spriteOf(x)), { delay: i * 55, dur: 380 }); });
   Sfx.play('craft', r);
@@ -7760,7 +8043,8 @@ show('forged', (c, used, fresh, fuse) => {
     if (!o.w) return;
     Fx.replay($('#matForge'), 'whiteout'); Fx.burst(o.x, o.y, fresh ? 44 : 22, { colors: ['#ffd25e', '#ffa94d', '#ffffff'], kind: fuse ? 'star' : 'dot', v: fresh ? 360 : 300, life: fresh ? 0.9 : 0.5 }); popOut(c, $('#matForge'), out);
   });
-  if (fresh) toast(`${GRADE[c.grade].name} ${name} 처음 만들었어요!`);
+  if (fresh) toast(`${GRADE[c.grade].name} ${name} 처음 만들었어요!${c.type === 'RIG' ? ' 앞 칸에서 골라 쓰세요' : ''}`);
+  if (perk) { const t = `${RIGS[rigNow().item_id].name} 덕분에 ${PERK[perk]}`; later(fresh ? 2600 : 700, () => { toast(t); Sfx.play('levelup', 1); }); log(t, c.grade); }
   log(fuse ? `${GRADE[used[0].grade].name} ${cardName(c)} ${FUSE_QTY}개를 합쳐 ${josa(GRADE[c.grade].name, '이', '가')} 됐어요${kids ? `. 꽂혀 있던 ${kids}장은 돌려받았어요` : ''}` : `${GRADE[c.grade].name} ${name} 만들었어요`, c.grade);
 });
 show('upgraded', t => {
@@ -8692,7 +8976,7 @@ function adopt(g) {
     S = g; Drag.clear(); render(); live();
   } catch { S = was; render(); return false; }
   goldShown = S.gold; setText($('#goldNum'), goldText(S.gold)); recent.length = sales.length = 0; $('#log').textContent = '';
-  Enc.hide(); World.close(); Dex.close(); Pack.close(); Machine.sync(); if (was.at !== S.at) Scene.go(was.at); if (S.fsm.enc) Enc.show(S.fsm.enc);
+  Enc.hide(); World.close(); Dex.close(); Pack.close(); openRigs(false); Machine.sync(); if (was.at !== S.at) Scene.go(was.at); if (S.fsm.enc) Enc.show(S.fsm.enc);
   $('#app').dataset.craft = 'forge'; $('#app').dataset.side = 'work'; setTab('lens'); paintWide(); fitRows(true); fitGarden(); Scene.resize();
   backlog = 0; wake(); Save.write(); touch();
   return true;
@@ -8762,7 +9046,7 @@ const store = () => { if (!Cloud.stopped) Save.write(); };       // 다른 곳�
 setInterval(store, 3000);
 /* 되돌아가면 아까운 일은 바로 저장한다. 새로고침할 때는 마지막 저장이 늦게 닿을 수 있다 */
 let saveSoon = 0;
-for (const k of ['unlocked', 'forged', 'made', 'merged', 'upgraded', 'travel', 'cooked', 'harvested', 'ate', 'hatched', 'sewn', 'swapped', 'stoked', 'built', 'widened', 'pressed', 'scrapped', 'traded', 'restocked', 'dexUp', 'bagUp', 'bossWin']) Bus.on(k, () => { clearTimeout(saveSoon); saveSoon = setTimeout(store, 60); });
+for (const k of ['unlocked', 'forged', 'made', 'merged', 'upgraded', 'travel', 'cooked', 'harvested', 'ate', 'hatched', 'sewn', 'swapped', 'stoked', 'built', 'widened', 'pressed', 'scrapped', 'traded', 'restocked', 'dexUp', 'bagUp', 'bossWin', 'rigUp']) Bus.on(k, () => { clearTimeout(saveSoon); saveSoon = setTimeout(store, 60); });
 addEventListener('pagehide', store);
 document.addEventListener('visibilitychange', () => { if (document.hidden) { store(); Cloud.leave(); } else { Cloud.back(); tick(); } });
 Cloud.build();

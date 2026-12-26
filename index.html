@@ -79,7 +79,7 @@ img,canvas{display:block}
 .key{display:flex;align-items:center;gap:7px;height:30px;padding:0 10px;background:var(--lift);color:#fff;white-space:nowrap;box-shadow:0 3px 0 #120e1f}
 .key:active{transform:translateY(2px);box-shadow:0 1px 0 #120e1f}
 .key[aria-expanded=true]{background:var(--moon);color:var(--ink)}
-.sound{display:flex;align-items:center;gap:10px}#btnDex{position:relative;margin-left:auto}#btnDex img{flex:none}#btnDex.todo::before{content:'';position:absolute;right:-2px;top:-2px;width:8px;height:8px;background:var(--moon);box-shadow:0 0 0 2px var(--deep)}
+.sound{display:flex;align-items:center;gap:10px}#btnDex{position:relative;margin-left:auto}#btnDex img,#btnRecipe img{flex:none}#btnDex.todo::before{content:'';position:absolute;right:-2px;top:-2px;width:8px;height:8px;background:var(--moon);box-shadow:0 0 0 2px var(--deep)}
 #btnSound[aria-pressed=false]{color:var(--soft)}
 input[type=range]{appearance:none;-webkit-appearance:none;width:96px;height:24px;margin:0;background:none;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:6px;background:linear-gradient(var(--moon),var(--moon)) 0/var(--v,60%) 100% no-repeat #4d4470}
@@ -406,6 +406,13 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
 
 /* ── 월드맵 ── */
 .map{position:absolute;z-index:30;width:max-content;padding:10px 12px 9px;background:var(--night);box-shadow:0 0 0 3px var(--moon),0 7px 0 3px #0007}
+.recipes{position:absolute;z-index:28;display:flex;flex-direction:column;padding:8px 10px 0;background:var(--night);box-shadow:inset 0 0 0 3px var(--moon),0 7px 0 #0007}.recipes[hidden]{display:none}.unroll{animation:unroll .28s steps(7)}@keyframes unroll{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 -10px 0)}}
+.r-tabs{display:flex;gap:4px;flex:none;overflow:auto hidden;scrollbar-width:none;margin-bottom:7px}.r-tabs button{flex:1 0 auto;height:28px;padding:0 9px;color:var(--soft);background:var(--deep);white-space:nowrap}.r-tabs [aria-pressed=true]{color:var(--ink);background:var(--moon)}
+.r-list{flex:1;min-height:0;overflow:hidden auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:5px;align-content:start;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.r-item{display:grid;grid-template:"pic name" 20px "pic mats" 22px/40px minmax(0,1fr);gap:0 8px;align-items:center;padding:5px 8px 5px 5px;text-align:left;color:var(--soft);background:var(--deep)}.r-item .pic{grid-area:pic;display:grid;place-items:center;width:40px;height:40px;background:var(--gw);box-shadow:inset 0 0 0 3px var(--g)}.r-item .pic img{width:32px;height:32px;image-rendering:pixelated}.r-item:not(.can) .pic{opacity:.6}
+.r-item b{grid-area:name;font-weight:400;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.r-item em{color:var(--soft)}.r-item b em em{color:var(--moon)}.mats{grid-area:mats;display:flex;gap:8px;white-space:nowrap}.mats i{display:flex;align-items:center;gap:3px;font-style:normal;color:#fff}.mats img{flex:none;width:16px;height:16px;image-rendering:pixelated}.mats .lack{color:#ff8fa6}
+.r-item[aria-pressed=true]{background:var(--lift);box-shadow:inset 0 0 0 2px var(--moon)}.r-item[aria-pressed=true] .mats{gap:3px}.r-item[aria-pressed=true] .mats i{padding:1px;background:var(--deep)}.mats .wait img{opacity:.38}.mats .wait.lack{box-shadow:inset 0 0 0 1px #8c4a5e}.mats .in{box-shadow:0 0 0 1px var(--moon)}
+.r-need{grid-column:1/-1;min-height:28px;padding:4px 8px;text-align:left;color:var(--moon);background:var(--deep)}.r-end{flex:none;display:grid;place-items:center;height:22px;margin:0 -10px}.r-end i{border:6px solid transparent;border-top:0;border-bottom-color:var(--moon)}
 .map[hidden]{display:none}.map>p{margin-bottom:9px;color:#fff;font:var(--f15);text-align:center}
 .map>div{display:flex;gap:10px}.map>div p{padding-top:5px;line-height:16px;text-align:center;color:var(--soft)}.map>div p span{color:#a297c6}
 .map .card{cursor:pointer}.map .c-tag{background:#6f6b66}.map .here .c-tag{background:var(--moon);color:var(--ink)}.map .here p{color:#fff}
@@ -508,7 +515,7 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
 /* ── 좁은 PC·태블릿 ── */
 @media (max-width:1449px){.track .lk{display:none}}
 @media (min-width:1240px) and (max-width:1319px),(min-width:2200px){.sound input[type=range]{width:52px}}   /* 해금 비용이 다 보이게 */
-@media (min-width:1240px) and (max-width:1579px),(min-width:2200px){#txtSound,#txtCloud,#btnDex span{display:none}}
+@media (min-width:1240px) and (max-width:1579px),(min-width:2200px){#txtSound,#txtCloud,#btnDex span,#btnRecipe span{display:none}}
 @media (min-width:1240px) and (max-width:1279px){.top{gap:13px}}
 @media (max-width:1239px){.track li:not(.next){display:none}.track i{display:inline}}
 @media (max-width:1180px) and (min-width:821px) and (min-height:481px){
@@ -729,7 +736,9 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
 @media (max-height:480px) and (max-width:719px){.deal .job{display:none}.has-junk[data-tab=shop] .mat.shop{column-gap:6px}.shop .cells .slot{--cw:32px}#junkOut{--cw:46px}[data-nook=JUNK] .n-junk{grid-template-columns:minmax(0,1fr) auto 52px}#btnJunk{font:var(--f12)}.has-junk .shelf{grid-template-columns:repeat(6,minmax(0,1fr))}.has-junk .shelf .slot{--cw:36px}}
 @media (max-height:480px) and (max-width:599px){.shop .cells{gap:2px}.shop .cells .slot{--cw:28px}#junkOut{--cw:42px}[data-nook=JUNK] .n-junk{grid-template-columns:minmax(0,1fr) auto 46px}.has-junk .shelf .slot{--cw:32px}.trader img{display:none}.deal{column-gap:4px;grid-template-columns:28px minmax(0,1fr) auto 40px}.cost img{display:none}.deal.ask{grid-template-columns:28px minmax(0,1fr) auto 50px 26px;column-gap:4px}.ask .no{width:26px}}
 @media (max-height:480px) and (max-width:719px){.forge .cells .slot{--cw:38px}}
+@media (max-height:480px) and (max-width:639px){.recipes .r-list{grid-template-columns:1fr}}
 @media (max-height:480px) and (max-width:599px){[data-tab=forge] .mat.forge{grid-template-columns:38px minmax(0,1fr) auto 32px 48px;column-gap:4px}.rig,.rig .pic{width:38px}.forge .cells .slot{--cw:31px}#forgeOut{--cw:48px}.space{display:none}.home .pot .slot{--cw:33px}.spot .slot{--cw:50px}.spot .c-win img,.oven img,.spot .ph img{width:32px;height:32px;margin:-24px 0 0 -16px}#btnNest{padding:0 2px}}
+@media (max-width:599px),(max-height:480px){.recipes{padding:7px 8px 0}.r-tabs{margin-bottom:5px}.r-list{grid-template-columns:1fr 1fr;gap:4px}.r-item{grid-template:"pic name" 17px "pic mats" 20px/32px minmax(0,1fr);gap:0 5px;padding:4px 4px 4px 4px}.r-item .pic{width:32px;height:32px}.r-item .pic img{width:24px;height:24px}.r-item b>em{display:none}.mats{gap:7px}.mats i{gap:2px}.mats i:not(.lack) .have{display:none}.r-end{height:20px}}
 @media (max-width:389px){#btnTool{font:var(--f12)}.toolopts{gap:0;justify-content:space-between}.toolopts .tiny{--cw:37px}.pity>span{display:none}[data-n='3'] .reel{width:35px}[data-n='3'] .strip img{width:35px;padding:4px 1px 16px 2px}[data-n='3'].machine{gap:2px;padding:3px}}
 @media (max-width:430px){.key span{display:none}input[type=range]{width:54px}}
 @media (max-width:389px){#vol{display:none}}   /* 도감 단추가 들어오면서 자리가 없다. 켜고 끄기는 남는다 */
@@ -751,6 +760,7 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
     <p class="gold" id="gold"><img class="px" data-spr="coin" width="24" height="24" alt=""><b id="goldNum">0</b><span>G</span></p>
     <ol class="track" id="track" aria-label="골드 해금 순서"></ol>
     <button type="button" class="key" id="btnDex" aria-expanded="false" aria-controls="dex" aria-label="도감"><img class="px" data-spr="dexbook" width="22" height="22" alt=""><span>도감</span></button>
+    <button type="button" class="key" id="btnRecipe" aria-expanded="false" aria-controls="recipes" aria-label="제작법"><img class="px" data-spr="scroll" width="22" height="22" alt=""><span>제작법</span></button>
     <button type="button" class="key" id="btnCloud" aria-expanded="false" aria-controls="cloud"><img class="px" id="icoCloud" width="26" height="14" alt=""><span id="txtCloud">저장</span></button>
     <div class="sound">
       <button type="button" class="key" id="btnSound" aria-pressed="true"><img class="px" id="icoSound" width="22" height="16" alt=""><span id="txtSound">사운드 ON</span></button>
@@ -955,6 +965,11 @@ body.picking .hall .slot.ok.full::before{inset:8px 5px 4px}
     </section>
   </main>
   <button type="button" class="dodge" id="btnDodge" hidden><b>피하기!</b><i></i></button>
+  <section class="recipes" id="recipes" aria-label="제작법" hidden>
+    <div class="r-tabs" id="rTabs" role="group" aria-label="제작법 종류"></div>
+    <div class="r-list" id="rList"></div>
+    <button type="button" class="r-end" id="btnRecipeEnd" aria-label="제작법 접기"><i></i></button>
+  </section>
   <div class="map" id="map" role="dialog" aria-label="월드맵" hidden></div>
 </div>
 
@@ -4145,6 +4160,19 @@ const ART = {
     '.KhKttttKgK.',
     '.KhKttttKgK.',
     '.KKKKKKKKKK.' ] },
+  scroll: { pal: { w: '#f6eedc', d: '#d6c8ae', r: '#cf3a57', n: '#8b7b66' }, px: [
+    '.KKKKKKKKK..',
+    'KdwwwwwwwdK.',
+    'KKdddddddKK.',
+    '.KwwwwwwwK..',
+    '.KwnnwrwwK..',
+    '.KwwwwwwwK..',
+    '.KwnnnnwwK..',
+    '.KwwwwwwwK..',
+    '.KwnnwrwwK..',
+    '.KKKKKKKKKK.',
+    '.KdwwwwwwwdK',
+    '..KKKKKKKKK.' ] },
   dexbook: { pal: { r: '#cf3a57', q: '#8c1f35', w: '#f6eedc', d: '#d6c8ae' }, px: [
     '.KKKKKKKKKK.',
     'KqrrrrrrrrrK',
@@ -6842,7 +6870,7 @@ function buildUI() {
   $('#rig').onclick = () => { Sfx.play('ui'); openRigs(); if (rigBox) { render(); $('#book').scrollTo(0, 0); } };
   $('#asks').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.give) serve(+b.dataset.give); else decline(+b.dataset.no); };
   $('#deals').onclick = e => { const b = e.target.closest('[data-deal]'); if (b) trade(+b.dataset.deal); };
-  Dex.build(); Pack.build(); $('#btnDodge').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); dodge(); }); $('#btnDodge').onclick = dodge;
+  Dex.build(); Pack.build(); Recipes.build(); $('#btnDodge').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); dodge(); }); $('#btnDodge').onclick = dodge;
   $('#btnTool').onclick = upgradeTool;
   $('#filters').innerHTML = Object.entries(FILTERS).map(([k, f]) => `<button type="button" data-k="${k}" aria-pressed="${k === filter}">${f.name}</button>`).join('');
   $('#filters').onclick = e => { const b = e.target.closest('button'); if (b) setFilter(b.dataset.k); };
@@ -7391,6 +7419,66 @@ function renderJunk() {
     return `<div class="deal${d.done ? ' done' : ''}" data-g="${d.grade}"><span class="ware">${imgOf(...spriteOf(d))}</span><p><b>${GRADE[d.grade].name} ${name}</b><span>${dealText(d)}</span></p><span class="cost${ok || d.done ? '' : ' lack'}" title="${cost}">${imgOf('junk', rankOf(d.grade))}<b>${Math.min(have, 99)}</b>/${d.pay}</span><button type="button" class="btn" data-deal="${i}" aria-label="${GRADE[d.grade].name} ${name}, ${cost} ${d.pay}장"${ok ? '' : ' disabled'}>${d.done ? '끝' : '교환'}</button></div>`; }).join(''));
 }
 
+/* ── 제작법: 위에서 펼쳐지는 두루마리. 조합 칸과 인벤토리는 가리지 않아서, 펴 놓은 채로 보면서 넣는다 ── */
+const Recipes = (() => {
+  const box = $('#recipes'); let page = null;
+  const forge = kind => () => bookOf('cell').filter(id => id in EQUIPS && kindOf(id) === kind);
+  const go = { cell: openForge, pot: openKitchen, sew: pin => openRoom('SEW', pin), join: pin => openHome('JOIN', pin) };
+  const PAGES = {
+    WEAPON:    { name: '무기', k: 'cell', ids: forge('WEAPON'), kind: 'WEAPON', tell: id => statText(id, 'NORMAL') },
+    ARMOR:     { name: '방어구', k: 'cell', ids: forge('ARMOR'), kind: 'ARMOR', tell: id => statText(id, 'NORMAL') },
+    ACCESSORY: { name: '장신구', k: 'cell', ids: forge('ACCESSORY'), kind: 'ACCESSORY', tell: id => statText(id, 'NORMAL') },
+    RIG:       { name: '도구', k: 'cell', ids: () => bookOf('cell').filter(id => id in RIGS), tell: id => rigText({ item_id: id, grade: 'NORMAL' }, true) },
+    DISH:      { name: '요리', k: 'pot', ids: () => bookOf('pot'), tell: id => dishText(id, 'NORMAL', true) },
+    SKIN:      { name: '스킨', k: 'sew', ids: () => bookOf('sew'), tell: id => shortText(SKINS[id], skinPower({ item_id: id, grade: 'NORMAL' })) },
+    FURNITURE: { name: '가구', k: 'join', ids: () => bookOf('join'), tell: id => furnShort(id, 'NORMAL') },
+  };
+  const open = p => TABLE[PAGES[p].k].open() && PAGES[p].ids().length > 0;
+  const nameOf = id => (EQUIPS[id] || RIGS[id] || DISHES[id] || SKINS[id] || FURNITURE[id]).name;
+  /** 지금 보는 작업대에 맞는 쪽 */
+  function fit() {
+    const t = $('#app').dataset.tab, side = small() ? t : 'forge', p = { garden: 'DISH', room: 'SKIN', home: 'FURNITURE' }[side] || (S.forge.pin?.split('__')[0].replace('fuse:', '') in RIGS ? 'RIG' : S.kit.kind);
+    return open(p) ? p : 'WEAPON';
+  }
+  /** 재료 줄. 고른 조합법은 한 장씩 늘어놓고, 칸에 넣은 것부터 밝아진다 */
+  function mats(id, k, on) {
+    const need = Object.entries(TABLE[k].book[id]); if (!on) return need.map(([m, n]) => { const have = stock(m, k); return `<i class="${have >= n ? '' : 'lack'}" title="${ITEMS[m].raw}">${imgOf(m, 0)}<span class="have">${Math.min(have, 99)}/</span>${n}</i>`; }).join('');
+    const put = countBy(inCells(k)); return need.map(([m, n]) => Array.from({ length: n }, (_, i) => `<i class="${i < (put[m] || 0) ? 'in' : stock(m, k) > i ? 'wait' : 'wait lack'}" title="${ITEMS[m].raw}">${imgOf(m, 0)}</i>`).join('')).join('');
+  }
+  function render() {
+    if (box.hidden) return;
+    if (!page || !open(page)) page = fit();
+    const P = PAGES[page], { k } = P, pin = TABLE[k].at().pin, sets = page === 'DISH' || page === 'RIG' ? [] : fuseSets(k).filter(x => x.cards.length >= FUSE_QTY && (!P.kind || kindOf(x.item_id) === P.kind));
+    setHTML($('#rTabs'), Object.keys(PAGES).filter(open).map(p => `<button type="button" data-page="${p}" aria-pressed="${p === page}">${PAGES[p].name}</button>`).join(''));
+    const none = P.kind && !S.kit.on[P.kind];
+    setHTML($('#rList'), (none ? `<button type="button" class="r-need" data-page="RIG">${josa(RIG_KIND[P.kind], '이', '가')} 있어야 만들 수 있어요. 눌러서 도구 보기</button>` : '')
+      + sets.map(x => { const key = fuseKey(x), r = rankOf(x.grade), up = GRADES[r + 1]; return `<button type="button" class="r-item can" data-pin="${key}" data-g="${up}" aria-pressed="${pin === key}"><span class="pic">${imgOf(x.item_id, r + 1)}</span><b>${GRADE[up].name} ${nameOf(x.item_id)}</b><span class="mats"><i>${imgOf(x.item_id, r)}${GRADE[x.grade].name} ${FUSE_QTY}개 합치기</i></span></button>`; }).join('')
+      + P.ids().map(id => { const on = pin === id, can = enough(id, k); return `<button type="button" class="r-item${can ? ' can' : ''}" data-pin="${id}" data-g="NORMAL" aria-pressed="${on}" aria-label="${nameOf(id)}: ${Object.entries(TABLE[k].book[id]).map(([m, n]) => `${ITEMS[m].raw} ${n}`).join(', ')}"><span class="pic">${imgOf(id, 0)}</span><b>${nameOf(id)} <em>${P.tell(id)}</em></b><span class="mats">${mats(id, k, on)}</span></button>`; }).join(''));
+  }
+  /** 고양이 화면 자리에 편다. 자리가 낮으면 탭 줄까지 덮고, 작업대는 가리지 않는다 */
+  function place() {
+    if (box.hidden) return;
+    const app = $('#app').getBoundingClientRect(), s = $('#stage').getBoundingClientRect(), k = uiScale(), bench = $$('.mat:not(.inv)').map(m => m.getBoundingClientRect()).filter(r => r.height && r.top >= s.bottom - 1).map(r => r.top), end = small() && s.height / k < 180 && bench.length ? Math.min(...bench) : s.bottom;
+    Object.assign(box.style, { left: `${(s.left - app.left) / k}px`, top: `${(s.top - app.top) / k}px`, width: `${s.width / k}px`, maxHeight: `${(end - s.top) / k}px` });
+  }
+  function toggle(on = box.hidden) {
+    if (on === !box.hidden) return;
+    box.hidden = !on; $('#btnRecipe').setAttribute('aria-expanded', on); Sfx.play('ui'); if (!on) return;
+    World.close(); page = fit(); render(); place(); Fx.replay(box, 'unroll'); $('#rList').scrollTop = 0; $('[aria-pressed=true].r-item', box)?.scrollIntoView({ block: 'nearest' });
+  }
+  function build() {
+    $('#btnRecipe').onclick = () => toggle(); $('#btnRecipeEnd').onclick = () => toggle(false);
+    box.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.page) { page = b.dataset.page; Sfx.play('ui'); render(); $('#rList').scrollTop = 0; return; }
+      if (!b.dataset.pin) return;
+      const { k } = PAGES[page]; Sfx.play('pick'); if (k === 'cell') { rigBox = false; if (S.forge.pin === b.dataset.pin) useKind(kindOf(b.dataset.pin.replace('fuse:', '').split('__')[0])); }
+      go[k](b.dataset.pin); render(); place();
+    });
+  }
+  return { build, render, place, toggle, get shown() { return !box.hidden; }, get page() { return page; } };
+})();
+
 /* ── 도감: 화면 위에 펼치는 책 ── */
 const Dex = (() => {
   const box = $('#dex'), news = new Set(); let page = 'mat', pickId = null, back = null;
@@ -7766,7 +7854,7 @@ let dirty = true;
 Bus.on('dirty', () => { dirty = true; });
 function render() {
   dirty = false;
-  renderInv(); renderPet(); renderLens(); renderForge(); renderWork(); renderGarden(); renderRoom(); renderHome(); renderShop(); renderJunk(); Dex.render(); Pack.paint(); renderTabs(); renderInfo(); World.render();
+  renderInv(); renderPet(); renderLens(); renderForge(); renderWork(); renderGarden(); renderRoom(); renderHome(); renderShop(); renderJunk(); Recipes.render(); Dex.render(); Pack.paint(); renderTabs(); renderInfo(); World.render();
   Enc.update();
   Drag.refresh();
 }
@@ -8059,6 +8147,7 @@ function popOut(c, host, out, stay) {
   const half = made.offsetWidth / 2 + 4, x = (slot.x - box.x + box.w / 2) / k;
   made.style.left = `${Math.max(half, Math.min(box.w / k - half, x))}px`; made.style.top = `${(slot.y - box.y + box.h / 2) / k}px`;     // 판 밖으로 잘리지 않게
   made.addEventListener('animationend', e => { if (e.target === made) made.remove(); });
+  setTimeout(() => made.remove(), 4000);                              // 그사이 다른 작업대로 넘어가면 끝났다는 신호가 오지 않는다
   later(300, () => { const q = Fx.center(out); Fx.graded(q.x, q.y, c.grade, 0.8); });
 }
 show('made', (type, c) => {
@@ -8638,7 +8727,7 @@ const Drag = (() => {
   });
   document.addEventListener('keydown', e => {
     if ((e.key === ' ' || e.key === 'Enter') && !$('#btnDodge').hidden) { e.preventDefault(); return dodge(); }        // 우두머리가 힘을 모을 때는 스페이스로 피한다
-    if (e.key === 'Escape') { if (d) finish(true); World.close(); select(null); return; }
+    if (e.key === 'Escape') { if (d) finish(true); if (World.shown) World.close(); else if (!sel) Recipes.toggle(false); select(null); return; }
     if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.card,.slot,.glass,.mat')) { e.preventDefault(); tap(e.target); }
   });
   document.addEventListener('pointerover', e => {
@@ -9039,7 +9128,7 @@ goldShown = S.gold; setText($('#goldNum'), goldText(S.gold)); paintWide();
 render(); fitRows(true); fitGarden(); Scene.resize();
 if (S.fsm.enc) Enc.show(S.fsm.enc);
 Machine.sync();
-addEventListener('resize', () => { fitWidth(); paintWide(); fitRows(); fitGarden(); Scene.resize(); Enc.fit(); touch(); });
+addEventListener('resize', () => { fitWidth(); paintWide(); fitRows(); fitGarden(); Scene.resize(); Enc.fit(); Recipes.place(); touch(); });
 document.fonts?.ready.then(Scene.resize);
 setInterval(tick, STEP);
 const store = () => { if (!Cloud.stopped) Save.write(); };       // 다른 곳에서 이어서 하는 동안에는 이 창의 오래된 상태로 덮지 않는다
